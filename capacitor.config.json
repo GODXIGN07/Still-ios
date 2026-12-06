@@ -1,0 +1,6 @@
+{
+  "appId": "com.still.focus",
+  "appName": "STILL",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

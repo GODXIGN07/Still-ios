@@ -1,0 +1,10 @@
+{
+  "name": "still. 집중 사운드",
+  "short_name": "still.",
+  "description": "집중 타이머와 생성형 앰비언트 사운드",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101522",
+  "theme_color": "#101522",
+  "lang": "ko"
+}

@@ -1,0 +1,39 @@
+workflows:
+  still-ios-unsigned:
+    name: STILL iOS (unsigned personal-install build)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      node: latest
+      xcode: latest
+    scripts:
+      - name: Install Capacitor dependencies
+        script: npm install
+      - name: Generate iOS project and sync STILL
+        script: npm run build:ios
+      - name: Build iOS app without Apple signing
+        script: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Package unsigned IPA
+        script: |
+          set -e
+          APP_PATH="$(find build/ios/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' -print -quit)"
+          if [ -z "$APP_PATH" ]; then
+            echo "Built .app not found"
+            exit 1
+          fi
+          mkdir -p build/ipa/Payload
+          cp -R "$APP_PATH" build/ipa/Payload/
+          cd build/ipa
+          zip -r ../STILL-unsigned.ipa Payload
+    artifacts:
+      - build/STILL-unsigned.ipa
+      - /tmp/xcodebuild_logs/*.log

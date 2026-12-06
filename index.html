@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
+  <title>Still — 집중 사운드</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true"><img class="theme-logo theme-logo--sage" src="moon-logo.png" alt="" /><img class="theme-logo theme-logo--lavender" src="moon-logo.png" alt="" /><img class="theme-logo theme-logo--ocean" src="moon-logo.png" alt="" /><img class="theme-logo theme-logo--sand" src="moon-logo.png" alt="" /></div>
+      <div>
+        <p class="eyebrow" data-ko="당신만의 방식으로 집중하세요." data-en="FOCUS, YOUR WAY">FOCUS, YOUR WAY</p>
+        <h1>still<span>.</span></h1>
+      </div>
+      <button id="premiumBtn" class="premium-chip" type="button">✦ Premium</button>
+    </header>
+
+    <div class="app-screen active" data-screen="focus">
+    <section class="greeting">
+      <p class="muted">지금 이 순간에 집중하세요.</p>
+      <h2>오늘의 집중 시간을<br><em>만들어 볼까요?</em></h2>
+    </section>
+
+
+
+    <section class="subject-section panel" aria-label="과목 설정">
+      <div class="section-heading"><div><h3 data-ko="오늘 공부할 과목" data-en="Your study subjects">오늘 공부할 과목</h3></div><span class="tiny muted">과목별로 시간을 모아요</span></div>
+      <div id="subjectChoices" class="subject-choices" role="group" aria-label="기록할 과목"></div>
+      <button id="addSubjectBtn" class="subject-add-round" type="button" aria-expanded="false" aria-controls="subjectForm" title="과목 추가"><span aria-hidden="true">＋</span><span class="sr-only">과목 추가</span></button>
+      <form id="subjectForm" class="subject-form" hidden>
+        <label class="sr-only" for="subjectNameInput">새 과목 이름</label>
+        <input id="subjectNameInput" type="text" maxlength="30" placeholder="예: 수학, 영어, 과학" autocomplete="off">
+        <button class="subject-add-btn" type="submit">과목 만들기</button>
+      </form>
+      <select id="subjectSelect" class="subject-select-hidden" aria-hidden="true" tabindex="-1"></select>
+    </section>
+
+    <section class="timer-card panel" aria-label="타이머 및 스톱워치">
+      <div class="timer-topline">
+        <span class="live-dot"></span><span id="timerStatus">집중할 준비가 됐어요</span>
+        <span id="sessionLabel" class="session-label" data-ko="집중 세션" data-en="FOCUS SESSION">집중 세션</span>
+      </div>
+      <div class="mode-switch" role="group" aria-label="시간 측정 방식">
+        <button id="timerModeBtn" class="mode-btn active" type="button" aria-pressed="true">타이머</button>
+        <button id="stopwatchModeBtn" class="mode-btn" type="button" aria-pressed="false">스톱워치</button>
+      </div>
+      <div id="moonStage" class="moon-stage" aria-label="달을 둘러싼 원형 집중 진행 표시">
+        <div class="moon-orbit">
+          <svg class="moon-ring" viewBox="0 0 160 160" aria-hidden="true">
+            <circle class="moon-ring-track" cx="80" cy="80" r="73" />
+            <circle id="timerProgress" class="moon-ring-progress" cx="80" cy="80" r="73" />
+          </svg>
+          <div class="moon-disc" aria-label="실제 달의 위상처럼 변하는 달">
+            <svg class="moon-phase-svg" viewBox="0 0 160 160" role="img" aria-label="달의 위상">
+              <defs>
+                <radialGradient id="moonNight" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#0D2638"/><stop offset="1" stop-color="#03101F"/></radialGradient>
+                <linearGradient id="moonDay" x1=".08" y1=".05" x2=".9" y2=".95"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".32" stop-color="#D9FFF5"/><stop offset=".68" stop-color="#91FFF0"/><stop offset="1" stop-color="#55DDE0"/></linearGradient>
+                <radialGradient id="moonAtmosphere" cx="25%" cy="20%" r="85%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/><stop offset=".38" stop-color="#E8FFFC" stop-opacity=".20"/><stop offset=".76" stop-color="#C8FFF8" stop-opacity=".07"/><stop offset="1" stop-color="#163B43" stop-opacity=".03"/></radialGradient>
+                <clipPath id="moonSurfaceClip"><circle cx="80" cy="80" r="80"/></clipPath>
+                <clipPath id="moonLitClip" clipPathUnits="userSpaceOnUse"><path id="moonLitClipPath" d="M80 0 A80 80 0 0 0 80 160 C0 140 0 20 80 0 Z"/></clipPath>
+                <filter id="moonEdgeSoft"><feGaussianBlur stdDeviation=".42"/></filter>
+              </defs>
+              <g clip-path="url(#moonSurfaceClip)">
+                <g clip-path="url(#moonLitClip)">
+                <circle cx="80" cy="80" r="80" fill="url(#moonDay)"/>
+                <circle cx="80" cy="80" r="80" fill="url(#moonAtmosphere)"/>
+
+                </g>
+              </g>
+              <path id="moonLitPath" d="M80 0 A80 80 0 0 0 80 160 C0 140 0 20 80 0 Z" fill="url(#moonDay)" opacity=".42" filter="url(#moonEdgeSoft)"/>
+              
+            </svg>
+          </div>
+        </div>
+        <p id="moonCaption" class="moon-caption">달이 차오를수록 집중도 쌓여요</p>
+        <p id="breathMessage" class="breath-message" hidden></p>
+      </div>
+      <div id="timerDisplay" class="timer-display" role="timer" aria-live="off">25:00</div>
+      <div class="timer-controls">
+        <button id="resetBtn" class="icon-btn" type="button" aria-label="시간 초기화">↺</button>
+        <button id="startBtn" class="start-btn" type="button"><span id="startIcon">▶</span> <span id="startText">집중 시작</span></button>
+        <button id="skipBtn" class="icon-btn" type="button" aria-label="세션 종료 및 기록">■</button>
+      </div>
+      <div class="duration-total" id="durationTotal" aria-live="polite">선택한 시간 · 0분</div>
+      <div id="durationRow" class="duration-row" aria-label="집중 시간 선택">
+        <button class="duration-btn" data-preset-minutes="5" type="button">5분</button>
+        <button class="duration-btn" data-preset-minutes="10" type="button">10분</button>
+        <button class="duration-btn" data-preset-minutes="30" type="button">30분</button>
+        <button class="duration-btn" data-preset-minutes="60" type="button">60분</button>
+        <button id="addDurationPresetBtn" class="duration-add-btn" type="button" aria-label="사용자 지정 시간 추가">＋</button>
+      </div>
+      <form id="customDurationForm" class="custom-duration-form" hidden>
+        <input id="presetNameInput" type="text" maxlength="20" placeholder="시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요." aria-label="시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요.">
+        <input id="presetMinutesInput" type="number" min="1" max="600" placeholder="분" aria-label="시간(분)" required>
+        <button class="subject-add-btn" type="submit">버튼 만들기</button>
+      </form>
+      <div id="customPresetRow" class="duration-row custom-preset-row" aria-label="사용자 지정 시간"></div>
+      <p id="modeHint" class="mode-hint">타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요.</p>
+    </section>
+
+    </div>
+
+    <div class="app-screen" data-screen="sound">
+    <section class="sound-section">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-ko="당신만의 분위기를 만들어 보세요." data-en="YOUR ATMOSPHERE">YOUR ATMOSPHERE</p><h3>집중 사운드</h3></div>
+        <span class="sound-note">소리는 기기에서 생성돼요</span>
+      </div>
+      <div class="sound-grid">
+        <button class="sound-card selected" data-sound="rain" type="button">
+          <span class="sound-icon rain-icon">☂</span><span class="sound-name">빗소리</span><span class="sound-desc">차분한 빗방울</span><span class="selected-check">✓</span>
+        </button>
+        <button class="sound-card" data-sound="airplane" type="button">
+          <span class="sound-icon plane-icon">✈</span><span class="sound-name">비행기</span><span class="sound-desc">일정한 저음</span><span class="selected-check">✓</span>
+        </button>
+        <button class="sound-card" data-sound="library" type="button">
+          <span class="sound-icon library-icon">▤</span><span class="sound-name">도서관</span><span class="sound-desc">부드러운 룸 노이즈</span><span class="selected-check">✓</span>
+        </button>
+        <button class="sound-card" data-sound="white" type="button">
+          <span class="sound-icon white-icon">〰</span><span class="sound-name">화이트 노이즈</span><span class="sound-desc">일정한 배경음</span><span class="selected-check">✓</span>
+        </button>
+      </div>
+      <div class="sound-mixer panel">
+        <div class="mixer-title"><div><span class="equalizer">≋</span><strong id="selectedSoundTitle">빗소리</strong></div><button id="soundToggleBtn" class="sound-play-btn" type="button">▶ 사운드 재생</button></div>
+        <label for="volumeSlider" class="volume-label"><span>볼륨</span><span id="volumeValue">35%</span></label>
+        <input id="volumeSlider" type="range" min="0" max="100" value="35">
+        <p class="tiny muted">실제 녹음 음원이 아닌 생성형 사운드 효과예요. 이어폰 사용 시 볼륨을 낮게 시작하세요.</p>
+      </div>
+    </section>
+
+    </div>
+
+    <div class="app-screen" data-screen="records">
+    <section class="stats-section">
+      <div class="section-heading"><div><p class="eyebrow" data-ko="작은 걸음들이 모여 큰 변화를 만듭니다." data-en="SMALL STEPS ADD UP">SMALL STEPS ADD UP</p><h3>오늘의 기록</h3></div><span class="date-label" id="todayLabel"></span></div>
+      <div class="stats-grid">
+        <div class="stat-card panel"><span class="stat-icon">◷</span><strong id="todayMinutes">0분</strong><span class="muted">오늘 집중</span></div>
+        <div class="stat-card panel"><span class="stat-icon">✓</span><strong id="sessionCount">0회</strong><span class="muted">완료 세션</span></div>
+        <div class="stat-card panel"><span class="stat-icon">✦</span><strong id="streakCount">0일</strong><span class="muted">연속 기록</span></div>
+      </div>
+      <div class="day-timeline panel">
+        <div class="records-title"><strong>24시간 공부 타임라인</strong><span class="tiny muted">00:00–24:00</span></div>
+        <div class="timeline-hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+        <div id="studyTimeline" class="study-timeline" role="img" aria-label="오늘 과목별 공부 시간대"></div>
+        <div id="timelineLegend" class="timeline-legend"></div>
+        <p class="tiny muted">공부한 시간만 표시돼요. 일시정지한 시간은 제외됩니다.</p>
+      </div>
+      <div class="subject-records panel"><div class="records-title"><strong>과목별 누적</strong><span class="tiny muted">오늘 기록</span></div><div id="subjectRecords" class="subject-record-list"><p class="empty-record muted">아직 기록이 없어요. 첫 집중을 시작해 보세요.</p></div></div>
+    </section>
+
+    </div>
+
+    <div class="app-screen" data-screen="footprint">
+      <section class="footprint-section">
+        <div class="section-heading"><div><p class="eyebrow">YOUR DAILY PROGRESS, YOUR ART</p><h3>FOCUS FOOTPRINT</h3></div><span class="tiny muted" id="footprintProgress">0 / 9</span></div>
+        <p class="muted footprint-intro">매일의 공부 기록을 모아 나만의 9일 작품을 완성해 보세요.</p>
+        <div class="panel footprint-panel">
+          <label class="footprint-label" for="footprintPhoto">작품 배경 사진</label>
+          <input id="footprintPhoto" type="file" accept="image/*">
+          <div class="footprint-presets">
+            <button type="button" data-footprint-bg="sage">SAGE</button><button type="button" data-footprint-bg="night">NIGHT</button><button type="button" data-footprint-bg="ocean">OCEAN</button><button type="button" data-footprint-bg="sand">SAND</button>
+          </div>
+          <label class="footprint-label" for="footprintStart">작품 시작일</label>
+          <input id="footprintStart" type="date">
+          <div class="footprint-grid" id="footprintGrid" aria-label="9일 작품 전체 미리보기"></div><p class="tiny muted">인스타그램 프로필은 최신 게시물이 왼쪽 위에 표시됩니다. 따라서 9일 차가 왼쪽 위, 1일 차가 오른쪽 아래에 배치된 미리보기입니다. 칸을 누르면 해당 날짜의 표지와 상세 리포트를 편집·다운로드할 수 있습니다.</p>
+          <div class="footprint-actions"><button id="footprintRest" type="button">오늘을 휴식일로 표시</button><button id="footprintNew" type="button">새 작품 시작</button></div>
+        </div>
+        <div class="panel footprint-panel">
+          <div class="records-title"><strong id="footprintDayTitle">오늘의 타일</strong><span class="tiny muted" id="footprintDayState">게시 대기</span></div>
+          <div class="footprint-previews"><div><canvas id="footprintCover" width="1080" height="1440"></canvas><span>1. 표지 이미지</span><button id="downloadCover" type="button">표지 다운로드</button></div><div><canvas id="footprintReport" width="1080" height="1440"></canvas><span>2. 상세 공부 리포트</span><button id="downloadReport" type="button">리포트 다운로드</button></div></div>
+          <button id="downloadBoth" class="start-btn full-width" type="button">두 이미지 다운로드</button>
+          <label class="footprint-check"><input id="footprintPosted" type="checkbox"> 인스타그램 게시 완료 표시</label>
+        </div>
+        <p class="tiny muted">이미지는 기기에서 생성됩니다. 자동 게시 기능은 포함되지 않습니다.</p>
+      </section>
+    </div>
+
+    <div class="app-screen" data-screen="settings">
+    <section class="theme-section" aria-label="앱 테마 선택">
+      <div class="theme-heading"><span data-ko="언어" data-en="Language">언어</span><span class="tiny muted" data-ko="앱 표시 언어" data-en="App language">앱 표시 언어</span></div>
+      <div class="theme-options language-options" role="group" aria-label="언어 선택">
+        <button class="theme-option language-option active" type="button" data-language="ko" aria-pressed="true"><img class="language-flag" src="flag-kr.svg" alt="" aria-hidden="true"><span>한국어</span></button>
+        <button class="theme-option language-option" type="button" data-language="en" aria-pressed="false"><img class="language-flag" src="flag-us.svg" alt="" aria-hidden="true"><span>English</span></button>
+        <button class="theme-option language-option" type="button" data-language="ja" aria-pressed="false"><img class="language-flag" src="flag-ja.svg" alt="" aria-hidden="true"><span>日本語</span></button>
+        <button class="theme-option language-option" type="button" data-language="zh" aria-pressed="false"><img class="language-flag" src="flag-zh.svg" alt="" aria-hidden="true"><span>中文</span></button>
+      </div>
+      <div class="theme-heading"><span data-ko="분위기 테마" data-en="Color theme">분위기 테마</span><span class="tiny muted" data-ko="편안한 색으로 집중해요" data-en="Choose a calming color">편안한 색으로 집중해요</span></div>
+      <div class="theme-options" role="group" aria-label="테마 선택">
+        <button class="theme-option" type="button" data-theme="sage" aria-pressed="false"><span class="theme-swatch sage-swatch"></span><span data-ko="세이지" data-en="Sage">세이지</span></button>
+        <button class="theme-option" type="button" data-theme="lavender" aria-pressed="false"><span class="theme-swatch lavender-swatch"></span><span data-ko="라벤더" data-en="Lavender">라벤더</span></button>
+        <button class="theme-option" type="button" data-theme="ocean" aria-pressed="false"><span class="theme-swatch ocean-swatch"></span><span data-ko="오션" data-en="Ocean">오션</span></button>
+        <button class="theme-option active" type="button" data-theme="sand" aria-pressed="true"><span class="theme-swatch sand-swatch"></span><span data-ko="샌드" data-en="Sand">샌드</span></button>
+      </div>
+    </section>
+    <section class="theme-section reset-section">
+      <div class="theme-heading"><span data-ko="기록 관리" data-en="Record management">기록 관리</span><span class="tiny muted" data-ko="저장된 공부 기록 관리" data-en="Manage saved study records">저장된 공부 기록 관리</span></div>
+      <button id="clearDataBtn" class="reset-records-btn" type="button" data-ko="기록 초기화" data-en="Reset records">기록 초기화</button>
+    </section>
+
+    </div>
+
+    <nav class="floating-nav" aria-label="메인 메뉴">
+      <button class="nav-item active" type="button" data-target="focus" aria-current="page"><span class="nav-icon">◷</span><span>집중</span></button>
+      <button class="nav-item" type="button" data-target="sound"><span class="nav-icon">♫</span><span>사운드</span></button>
+      <button class="nav-item" type="button" data-target="records"><span class="nav-icon">▥</span><span>기록</span></button>
+      <button class="nav-item" type="button" data-target="footprint"><span class="nav-icon">▧</span><span>작품</span></button>
+      <button class="nav-item" type="button" data-target="settings"><span class="nav-icon">⚙</span><span>설정</span></button>
+    </nav>
+  </main>
+
+  <dialog id="premiumDialog" class="premium-dialog">
+    <button id="closePremiumBtn" class="dialog-close" type="button" aria-label="닫기">×</button>
+    <div class="premium-symbol">✦</div>
+    <p class="eyebrow">STILL PREMIUM</p>
+    <h2>나만의 집중 루틴을<br><em>더 깊게</em></h2>
+    <p class="dialog-copy">이 MVP에서는 결제 기능이 아직 연결되지 않았어요. 먼저 무료 버전으로 사용성을 확인하고, 실제 구독 결제는 사용자 검증 후 추가하세요.</p>
+    <ul><li>나만의 사운드 프리셋 저장</li><li>주간·월간 집중 리포트</li><li>추가 환경 사운드 팩</li></ul>
+    <button id="premiumOkayBtn" class="start-btn full-width" type="button">알겠어요</button>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script src="footprint.js"></script>
+</body>
+</html>
