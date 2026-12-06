@@ -6,7 +6,7 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       node: latest
-      xcode: latest
+      xcode: 26.6
     scripts:
       - name: Install Capacitor dependencies
         script: npm install
