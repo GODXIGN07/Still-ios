@@ -7,7 +7,7 @@
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20261208g">
+  <link rel="stylesheet" href="styles.css?v=20261208h">
 </head>
 <body data-theme="sand" data-active-screen="focus">
   <section id="introScreen" class="intro-screen" aria-label="시작 화면">
@@ -129,7 +129,7 @@
               <button id="addDurationPresetBtn" class="duration-add-btn" type="button" aria-label="사용자 지정 시간 추가">＋</button>
             </div>
             <form id="customDurationForm" class="custom-duration-form" hidden>
-              <input id="presetNameInput" type="text" maxlength="20" placeholder="시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요." aria-label="시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요.">
+              <input id="presetNameInput" type="text" maxlength="20" placeholder="버튼 이름 (미입력 시 시간 표시)" aria-label="버튼 이름 (미입력 시 시간 표시)">
               <input id="presetMinutesInput" type="number" min="1" max="600" placeholder="분" aria-label="시간(분)" required>
               <button class="subject-add-btn" type="submit">버튼 만들기</button>
             </form>
@@ -262,7 +262,7 @@
     <button id="premiumOkayBtn" class="start-btn full-width" type="button">알겠어요</button>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261208g"></script>
-  <script src="footprint.js?v=20261208g"></script>
+  <script src="app.js?v=20261208h"></script>
+  <script src="footprint.js?v=20261208h"></script>
 </body>
 </html>
