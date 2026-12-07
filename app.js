@@ -16,10 +16,9 @@
     en: {
       "당신만의 방식으로 집중하세요.": "Focus in your own way.",
       "당신만의 분위기를 만들어 보세요.": "Create your own atmosphere.",
-      "빗소리는 자연 녹음(오프라인 시 기기 생성), 나머지는 기기에서 직접 생성돼요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "Rain uses a real recording (with generated fallback offline); other sounds are generated on your device. Start at a low volume with headphones.",
-      "대기 중": "Standby", "불러오는 중...": "Loading...", "재생 중": "Playing", "재생 중 (기기 생성)": "Playing (generated)",
+      "모든 사운드는 기기에서 직접 생성되어 끊김 없이 재생돼요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "All sounds are generated seamlessly on your device for uninterrupted playback. Start at a low volume with headphones.",
+      "대기 중": "Standby", "불러오는 중...": "Loading...", "재생 중": "Playing",
       "음소거 전환": "Toggle mute", "집중 시작 시 자동 재생": "Auto-play on focus start", "켜짐": "On", "꺼짐": "Off",
-      "네트워크 연결이 불안정해 기기에서 생성한 빗소리로 재생해요.": "Using device-generated rain due to connection.",
       "실제 녹음 음원이 아닌 생성형 사운드 효과예요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "These are generated sound effects, not actual recordings. Start at a low volume when using headphones.",
       "작은 걸음들이 모여 큰 변화를 만듭니다.": "Small steps add up to big changes.",
       "사운드 정지": "Stop sound", "집중 사운드": "Focus sounds", "일정한 배경음": "Steady background noise",
@@ -32,10 +31,9 @@
     ja: {
       "당신만의 방식으로 집중하세요.": "自分らしい方法で集中しましょう。",
       "당신만의 분위기를 만들어 보세요.": "自分だけの雰囲気を作りましょう。",
-      "빗소리는 자연 녹음(오프라인 시 기기 생성), 나머지는 기기에서 직접 생성돼요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "雨音は自然録音（オフライン時は端末生成）、その他は端末で直接生成されます。イヤホン使用時は小さい音量から始めてください。",
-      "대기 중": "待機中", "불러오는 중...": "読み込み中...", "재생 중": "再生中", "재생 중 (기기 생성)": "再生中（端末生成）",
+      "모든 사운드는 기기에서 직접 생성되어 끊김 없이 재생돼요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "すべてのサウンドは端末上で直接生成され、途切れなく再生されます。イヤホン使用時は小さい音量から始めてください。",
+      "대기 중": "待機中", "불러오는 중...": "読み込み中...", "재생 중": "再生中",
       "음소거 전환": "ミュート切替", "집중 시작 시 자동 재생": "集中開始時に自動再生", "켜짐": "オン", "꺼짐": "オフ",
-      "네트워크 연결이 불안정해 기기에서 생성한 빗소리로 재생해요.": "接続が不安定なため、端末で生成した雨音を再生します。",
       "실제 녹음 음원이 아닌 생성형 사운드 효과예요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "実際の録音ではなく、生成されたサウンドエフェクトです。イヤホン使用時は音量を小さくして始めてください。",
       "작은 걸음들이 모여 큰 변화를 만듭니다.": "小さな一歩が集まって大きな変化になります。",
       "사운드 정지": "サウンドを停止", "집중 사운드": "集中サウンド", "일정한 배경음": "一定の環境音",
@@ -48,10 +46,9 @@
     zh: {
       "당신만의 방식으로 집중하세요.": "用自己的方式专注。",
       "당신만의 분위기를 만들어 보세요.": "营造属于自己的氛围。",
-      "빗소리는 자연 녹음(오프라인 시 기기 생성), 나머지는 기기에서 직접 생성돼요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "雨声采用实景录音（离线时由设备生成），其余音效均由设备直接生成。使用耳机时请从较低音量开始。",
-      "대기 중": "待机中", "불러오는 중...": "加载中...", "재생 중": "播放中", "재생 중 (기기 생성)": "播放中（设备生成）",
+      "모든 사운드는 기기에서 직접 생성되어 끊김 없이 재생돼요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "所有音效均由设备直接生成，播放流畅不中断。使用耳机时请从较低音量开始。",
+      "대기 중": "待机中", "불러오는 중...": "加载中...", "재생 중": "播放中",
       "음소거 전환": "切换静音", "집중 시작 시 자동 재생": "开始专注时自动播放", "켜짐": "开启", "꺼짐": "关闭",
-      "네트워크 연결이 불안정해 기기에서 생성한 빗소리로 재생해요.": "网络连接不稳定，已切换为设备生成的雨声。",
       "실제 녹음 음원이 아닌 생성형 사운드 효과예요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "这些是生成式音效，并非真实录音。使用耳机时请从较低音量开始。",
       "작은 걸음들이 모여 큰 변화를 만듭니다.": "点滴积累，成就巨大改变。",
       "사운드 정지": "停止播放", "집중 사운드": "专注音效", "일정한 배경음": "稳定背景音",
@@ -584,8 +581,6 @@
   const SOUND_KEY = "still-focus-sound-v1";
   let audioCtx = null, sourceNode = null, filterNode = null, gainNode = null;
   let soundOn = false;
-  let soundLoading = false;
-  let rainUsingFallback = false;
   let soundRequestId = 0;
   function loadSoundPrefs() {
     try {
@@ -610,75 +605,6 @@
         autoPlayWithTimer: soundPrefs.autoPlayWithTimer
       }));
     } catch {}
-  }
-  // Real field-recorded rain. Instead of replaying the same short clip in order,
-  // stitch randomized sections together with overlap fades. A rolling look-ahead
-  // keeps the audio timeline filled even when browser timers are briefly delayed.
-  const rainRecordingUrl = "https://rjzledhnojofyyjtvrzq.supabase.co/storage/v1/object/public/sounds/yt_6cv_Y425UlA_calming_rain_sounds.mp3";
-  let rainBufferPromise = null, rainBuffer = null, rainSource = null, rainGain = null;
-  let rainSources = [], rainSchedulerTimer = null, rainScheduledUntil = 0;
-  const rainCrossfadeSeconds = 2.2;
-  const rainLookAheadSeconds = 100;
-  async function loadRainBuffer() {
-    if (rainBuffer) return rainBuffer;
-    if (!rainBufferPromise) rainBufferPromise = (async () => {
-      const controller = typeof AbortController === "function" ? new AbortController() : null;
-      const timeoutId = controller ? setTimeout(() => controller.abort(), 9000) : null;
-      try {
-        const response = await fetch(rainRecordingUrl, controller ? { signal: controller.signal } : undefined);
-        if (!response.ok) throw new Error("빗소리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.");
-        rainBuffer = await audioCtx.decodeAudioData(await response.arrayBuffer());
-        return rainBuffer;
-      } finally {
-        if (timeoutId !== null) clearTimeout(timeoutId);
-      }
-    })();
-    try { return await rainBufferPromise; } catch (err) { rainBufferPromise = null; throw err; }
-  }
-  function scheduleRainSections() {
-    if (!audioCtx || !rainBuffer || !rainGain || !soundOn || selectedSound !== "rain" || rainUsingFallback) return;
-    const now = audioCtx.currentTime;
-    if (rainScheduledUntil < now) rainScheduledUntil = now + 0.04;
-    const duration = rainBuffer.duration;
-    const overlap = Math.min(rainCrossfadeSeconds, Math.max(0.25, duration / 8));
-    // Fill a rolling window with differently chosen portions of the real recording.
-    while (rainScheduledUntil < now + rainLookAheadSeconds) {
-      const sectionLength = Math.min(18 + Math.random() * 16, Math.max(4, duration - 0.2));
-      const maxOffset = Math.max(0, duration - sectionLength);
-      const offset = Math.random() * maxOffset;
-      const when = Math.max(now + 0.04, rainScheduledUntil || now + 0.04);
-      const source = audioCtx.createBufferSource();
-      const sectionGain = audioCtx.createGain();
-      source.buffer = rainBuffer;
-      source.connect(sectionGain); sectionGain.connect(rainGain);
-      const fade = Math.min(overlap, sectionLength / 3);
-      sectionGain.gain.setValueAtTime(0, when);
-      sectionGain.gain.linearRampToValueAtTime(1, when + fade);
-      sectionGain.gain.setValueAtTime(1, when + sectionLength - fade);
-      sectionGain.gain.linearRampToValueAtTime(0, when + sectionLength);
-      source.start(when, offset, sectionLength);
-      source.stop(when + sectionLength + 0.03);
-      rainSources.push(source);
-      source.onended = () => { rainSources = rainSources.filter(item => item !== source); if (rainSource === source) rainSource = rainSources[0] || null; };
-      rainSource = rainSources[0] || source;
-      rainScheduledUntil = when + sectionLength - fade;
-    }
-  }
-  function startRainBuffer() {
-    rainSources.forEach(source => { try { source.stop(); } catch {} });
-    rainSources = []; rainSource = null; rainScheduledUntil = audioCtx.currentTime + 0.04;
-    rainGain = audioCtx.createGain(); rainGain.gain.value = 0;
-    rainGain.connect(audioCtx.destination);
-    scheduleRainSections();
-    rainGain.gain.setTargetAtTime((Number($("volumeSlider").value) / 100) * soundConfig.rain.gain, audioCtx.currentTime, 0.2);
-    if (rainSchedulerTimer) clearInterval(rainSchedulerTimer);
-    rainSchedulerTimer = setInterval(scheduleRainSections, 12000);
-  }
-  function stopRainBuffer(delay = 0.7) {
-    if (rainSchedulerTimer) { clearInterval(rainSchedulerTimer); rainSchedulerTimer = null; }
-    const oldSources = [...rainSources];
-    rainSources = []; rainSource = null; rainScheduledUntil = 0;
-    oldSources.forEach(source => { try { source.stop(audioCtx.currentTime + delay); } catch {} });
   }
   let selectedSubjectId = state.subjects[0]?.id || "other";
   const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch { return null; } })();
@@ -848,26 +774,35 @@
       $("timerStatus").textContent = translateText(textOrFormatter);
     }
   }
+  function updateMediaSession() {
+    if (typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
+    try {
+      navigator.mediaSession.playbackState = soundOn ? "playing" : "none";
+      if (soundOn && typeof MediaMetadata === "function") {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: translateText(soundNames[selectedSound]),
+          artist: "still."
+        });
+      }
+      navigator.mediaSession.setActionHandler("play", () => { if (!soundOn) startSound(); });
+      navigator.mediaSession.setActionHandler("pause", () => { if (soundOn) stopSound(); });
+      navigator.mediaSession.setActionHandler("stop", () => { if (soundOn) stopSound(); });
+    } catch {}
+  }
   function updateSoundUi() {
     const button = $("soundToggleBtn");
     if (button) {
-      button.disabled = soundLoading;
-      button.textContent = soundLoading
-        ? translateText("불러오는 중...")
-        : soundOn ? `Ⅱ ${translateText("사운드 정지")}` : `▶ ${translateText("사운드 재생")}`;
+      button.disabled = false;
+      button.textContent = soundOn ? `Ⅱ ${translateText("사운드 정지")}` : `▶ ${translateText("사운드 재생")}`;
       button.style.color = soundOn ? "var(--theme-accent)" : "";
     }
     if ($("selectedSoundTitle")) $("selectedSoundTitle").textContent = translateText(soundNames[selectedSound]);
     const badge = $("soundStateBadge");
     if (badge) {
-      badge.textContent = soundLoading
-        ? translateText("불러오는 중...")
-        : soundOn
-          ? translateText(selectedSound === "rain" && rainUsingFallback ? "재생 중 (기기 생성)" : "재생 중")
-          : translateText("대기 중");
-      badge.classList.toggle("is-playing", soundOn && !soundLoading);
+      badge.textContent = translateText(soundOn ? "재생 중" : "대기 중");
+      badge.classList.toggle("is-playing", soundOn);
     }
-    $("soundEqualizer")?.classList.toggle("is-playing", soundOn && !soundLoading);
+    $("soundEqualizer")?.classList.toggle("is-playing", soundOn);
     document.querySelectorAll(".sound-card").forEach(card => card.classList.toggle("selected", card.dataset.sound === selectedSound));
     const slider = $("volumeSlider");
     if (slider && Number(slider.value) !== soundPrefs.volume) slider.value = String(soundPrefs.volume);
@@ -885,6 +820,7 @@
       autoBtn.setAttribute("aria-pressed", String(soundPrefs.autoPlayWithTimer));
       autoBtn.textContent = translateText(soundPrefs.autoPlayWithTimer ? "켜짐" : "꺼짐");
     }
+    updateMediaSession();
   }
   function ensureDaySubject(day, subjectId) {
     if (!state.subjectDays[day]) state.subjectDays[day] = {};
@@ -1366,33 +1302,80 @@
       startIdleCaptionRotation();
     }
   }
-  function makeNoiseBuffer(ctx, seconds = 9.7, color = "white") {
-    const length = Math.floor(ctx.sampleRate * seconds);
-    const buffer = ctx.createBuffer(2, length, ctx.sampleRate);
+  function makeNoiseBuffer(ctx, seconds = 15.7, color = "white") {
+    const sr = ctx.sampleRate;
+    const length = Math.floor(sr * seconds);
+    const warmup = Math.floor(sr * 0.5);
+    const crossLen = Math.min(Math.floor(sr * 1.2), Math.floor(length / 4));
+    const total = warmup + length + crossLen;
+    const buffer = ctx.createBuffer(2, length, sr);
+    if (color === "droplets") {
+      for (let ch = 0; ch < 2; ch++) {
+        const out = buffer.getChannelData(ch);
+        const dropCount = Math.floor(seconds * 26);
+        for (let d = 0; d < dropCount; d++) {
+          const startSample = Math.floor(Math.random() * length);
+          const amp = 0.04 + Math.random() * 0.13;
+          const freq = 1100 + Math.random() * 2500;
+          const decaySamples = Math.floor(sr * (0.009 + Math.random() * 0.015));
+          const twoPiF = (2 * Math.PI * freq) / sr;
+          for (let n = 0; n < decaySamples; n++) {
+            const idx = (startSample + n) % length;
+            const env = Math.exp((-4.5 * n) / decaySamples) * Math.sin((Math.PI * Math.min(n, 24)) / 48);
+            out[idx] += amp * env * Math.sin(twoPiF * n);
+          }
+        }
+        // Blend subtle fine mist underneath so droplets feel airy and continuous.
+        let pink0 = 0, pink1 = 0, pink2 = 0;
+        for (let i = 0; i < length; i++) {
+          const w = Math.random() * 2 - 1;
+          pink0 = 0.99765 * pink0 + w * 0.0990460;
+          pink1 = 0.96300 * pink1 + w * 0.2965164;
+          pink2 = 0.57000 * pink2 + w * 1.0526913;
+          out[i] = Math.max(-0.95, Math.min(0.95, out[i] + (pink0 + pink1 + pink2 + w * 0.1848) * 0.028));
+        }
+      }
+      return buffer;
+    }
     for (let ch = 0; ch < 2; ch++) {
-      const data = buffer.getChannelData(ch);
+      const stream = new Float32Array(total);
       let brown = 0, pink0 = 0, pink1 = 0, pink2 = 0;
-      for (let i = 0; i < length; i++) {
+      for (let i = 0; i < total; i++) {
         const w = Math.random() * 2 - 1;
         brown = (brown + 0.018 * w) / 1.018;
         pink0 = 0.99765 * pink0 + w * 0.0990460;
         pink1 = 0.96300 * pink1 + w * 0.2965164;
         pink2 = 0.57000 * pink2 + w * 1.0526913;
         const pink = (pink0 + pink1 + pink2 + w * 0.1848) * 0.11;
-        data[i] = color === "brown" ? brown * 3.2 : color === "pink" ? pink : w * 0.65 + pink * 0.35;
+        stream[i] = color === "brown" ? brown * 3.2 : color === "pink" ? pink : w * 0.62 + pink * 0.38;
+      }
+      const out = buffer.getChannelData(ch);
+      for (let i = 0; i < length; i++) out[i] = stream[warmup + i];
+      // Equal-power tail-to-head foldback eliminates any DC/step click at the loop boundary.
+      for (let i = 0; i < crossLen; i++) {
+        const t = i / (crossLen - 1);
+        const fadeIn = Math.sin(t * Math.PI * 0.5);
+        const fadeOut = Math.cos(t * Math.PI * 0.5);
+        out[i] = stream[warmup + i] * fadeIn + stream[warmup + length + i] * fadeOut;
       }
     }
     return buffer;
   }
-  function makeLayer(ctx, color, filterType, frequency, q = 0.7, level = 1, loopSeconds = 9.7, extraHighCut = 0) {
+  function makeLayer(ctx, color, filterType, frequency, q = 0.7, level = 1, loopSeconds = 15.7, extraHighCut = 0, peakHz = 0, peakDb = 0) {
     const source = ctx.createBufferSource();
     source.buffer = makeNoiseBuffer(ctx, loopSeconds, color); source.loop = true;
     const filter = ctx.createBiquadFilter(); filter.type = filterType; filter.frequency.value = frequency; filter.Q.value = q;
     let tail = filter;
+    if (peakHz > 0 && peakDb !== 0) {
+      const peak = ctx.createBiquadFilter();
+      peak.type = "peaking"; peak.frequency.value = peakHz; peak.Q.value = 1.3; peak.gain.value = peakDb;
+      tail.connect(peak);
+      tail = peak;
+    }
     if (extraHighCut > 0) {
       const softCut = ctx.createBiquadFilter();
       softCut.type = "lowpass"; softCut.frequency.value = extraHighCut; softCut.Q.value = 0.5;
-      filter.connect(softCut);
+      tail.connect(softCut);
       tail = softCut;
     }
     const gain = ctx.createGain(); gain.gain.value = level;
@@ -1407,92 +1390,75 @@
       gainNode = audioCtx.createGain(); gainNode.gain.value = 0; gainNode.connect(audioCtx.destination);
       sourceNode = [];
       const add = (...args) => { const layer = makeLayer(audioCtx, ...args); layer.gain.connect(gainNode); sourceNode.push(layer); return layer; };
-      // Coprime buffer durations avoid synced 8-second loop seams; stereo channels add spaciousness.
-      const rainBed = add("pink", "lowpass", 1950, 0.5, 0.60, 7.3); // rain bed
-      const rainDrops = add("white", "bandpass", 3200, 0.8, 0.08, 11.1); // fine droplets
-      const rainLow = add("brown", "lowpass", 380, 0.5, 0.22, 13.7);
-      const planeLow = add("brown", "lowpass", 185, 0.65, 0.90, 9.7); // cabin/engine rumble
-      const planeMid = add("pink", "lowpass", 580, 0.6, 0.26, 11.3);
-      const libAir = add("pink", "lowpass", 1150, 0.5, 0.16, 10.9); // distant room tone
-      const libHigh = add("white", "lowpass", 3200, 0.5, 0.025, 7.9);
-      const whiteWide = add("white", "highpass", 150, 0.5, 0.70, 12.7, 4800);
-      // Slow, subtle changes in texture make the loops feel less mechanical.
-      const lfo = audioCtx.createOscillator(); const lfoGain = audioCtx.createGain();
-      lfo.type = "sine"; lfo.frequency.value = 0.075; lfoGain.gain.value = 0.035;
-      lfo.connect(lfoGain); lfoGain.connect(rainDrops.gain.gain); lfo.start();
-      sourceNode.sceneLayers = { rainBed, rainDrops, rainLow, planeLow, planeMid, libAir, libHigh, whiteWide };
-      sourceNode.lfo = lfo;
+      // Seamless boundary-folded coprime buffers + sculpted stereo layers per atmosphere.
+      const rainBed = add("pink", "lowpass", 1750, 0.5, 0.62, 17.3, 0, 280, 2.5);
+      const rainShower = add("pink", "bandpass", 900, 0.45, 0.28, 13.9);
+      const rainDrops = add("droplets", "lowpass", 4200, 0.5, 0.34, 19.7);
+      const rainLow = add("brown", "lowpass", 320, 0.5, 0.28, 23.1);
+
+      const planeLow = add("brown", "lowpass", 155, 0.6, 0.90, 19.3, 0, 70, 3);
+      const planeMid = add("pink", "bandpass", 420, 0.55, 0.30, 15.7);
+      const planeAir = add("white", "bandpass", 1600, 0.5, 0.06, 11.3);
+
+      const libSub = add("brown", "lowpass", 190, 0.55, 0.26, 21.1);
+      const libRoom = add("pink", "bandpass", 480, 0.5, 0.42, 16.3);
+      const libAir = add("pink", "lowpass", 1900, 0.5, 0.16, 13.1);
+
+      const whiteSoft = add("white", "highpass", 130, 0.5, 0.62, 18.1, 4600);
+      const whiteWarm = add("pink", "lowpass", 2400, 0.5, 0.30, 14.9);
+
+      const attachLfo = (hz, amount, targetParam) => {
+        const osc = audioCtx.createOscillator();
+        const modGain = audioCtx.createGain();
+        osc.type = "sine"; osc.frequency.value = hz; modGain.gain.value = amount;
+        osc.connect(modGain); modGain.connect(targetParam); osc.start();
+        return osc;
+      };
+      const rainLfo = attachLfo(0.06, 0.055, rainShower.gain.gain);
+      const planeLfo = attachLfo(0.04, 45, planeMid.filter.frequency);
+      const libLfo = attachLfo(0.055, 90, libRoom.filter.frequency);
+
+      sourceNode.sceneLayers = {
+        rainBed, rainShower, rainDrops, rainLow,
+        planeLow, planeMid, planeAir,
+        libSub, libRoom, libAir,
+        whiteSoft, whiteWarm
+      };
+      sourceNode.lfos = [rainLfo, planeLfo, libLfo];
     }
     if (audioCtx.state === "suspended") await audioCtx.resume();
   }
   function applyLiveVolume(timeConstant = 0.08) {
-    if (!audioCtx || !soundOn) return;
+    if (!audioCtx || !soundOn || !gainNode) return;
     const volume = soundPrefs.volume / 100;
-    if (selectedSound === "rain" && !rainUsingFallback && rainGain) {
-      rainGain.gain.setTargetAtTime(volume * soundConfig.rain.gain, audioCtx.currentTime, timeConstant);
-    } else if (gainNode) {
-      const cfg = soundConfig[selectedSound] || soundConfig.rain;
-      gainNode.gain.setTargetAtTime(volume * cfg.gain, audioCtx.currentTime, timeConstant);
-    }
+    const cfg = soundConfig[selectedSound] || soundConfig.rain;
+    gainNode.gain.setTargetAtTime(volume * cfg.gain, audioCtx.currentTime, timeConstant);
   }
   function startSynthesizedScene(sceneKey, volume) {
-    if (rainGain && audioCtx) {
-      rainGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.12);
-      stopRainBuffer(0.7);
-    }
     const layers = sourceNode.sceneLayers;
     const scenes = {
-      rain: { rainBed: 0.58, rainDrops: 0.13, rainLow: 0.27 },
-      airplane: { planeLow: 0.75, planeMid: 0.30 },
-      library: { libAir: 0.40, libHigh: 0.055 },
-      white: { whiteWide: 0.72 }
+      rain: { rainBed: 0.58, rainShower: 0.26, rainDrops: 0.32, rainLow: 0.28 },
+      airplane: { planeLow: 0.72, planeMid: 0.34, planeAir: 0.06 },
+      library: { libSub: 0.28, libRoom: 0.44, libAir: 0.18 },
+      white: { whiteSoft: 0.58, whiteWarm: 0.34 }
     };
     const scene = scenes[sceneKey] || scenes.rain;
     Object.entries(layers).forEach(([name, layer]) => {
-      layer.gain.gain.setTargetAtTime(scene[name] || 0, audioCtx.currentTime, 0.22);
+      layer.gain.gain.setTargetAtTime(scene[name] || 0, audioCtx.currentTime, 0.28);
     });
-    gainNode.gain.setTargetAtTime(volume * (soundConfig[sceneKey] || soundConfig.rain).gain, audioCtx.currentTime, 0.22);
+    gainNode.gain.setTargetAtTime(volume * (soundConfig[sceneKey] || soundConfig.rain).gain, audioCtx.currentTime, 0.28);
   }
   async function startSound() {
     const reqId = ++soundRequestId;
     try {
-      soundLoading = selectedSound === "rain" && !rainBuffer;
-      rainUsingFallback = false;
-      updateSoundUi();
       await ensureAudio();
       if (reqId !== soundRequestId) return;
       const volume = soundPrefs.volume / 100;
-      if (selectedSound === "rain") {
-        gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.12);
-        try {
-          await loadRainBuffer();
-          if (reqId !== soundRequestId || selectedSound !== "rain") return;
-          rainUsingFallback = false;
-          soundLoading = false;
-          soundOn = true;
-          if (!rainGain || !rainSchedulerTimer) startRainBuffer();
-          else rainGain.gain.setTargetAtTime(volume * soundConfig.rain.gain, audioCtx.currentTime, 0.2);
-          updateSoundUi();
-          return;
-        } catch {
-          if (reqId !== soundRequestId || selectedSound !== "rain") return;
-          rainUsingFallback = true;
-          soundLoading = false;
-          soundOn = true;
-          startSynthesizedScene("rain", volume);
-          updateSoundUi();
-          showToast(translateText("네트워크 연결이 불안정해 기기에서 생성한 빗소리로 재생해요."));
-          return;
-        }
-      }
-      soundLoading = false;
-      rainUsingFallback = false;
       soundOn = true;
       startSynthesizedScene(selectedSound, volume);
       updateSoundUi();
     } catch (err) {
       if (reqId !== soundRequestId) return;
-      soundLoading = false;
       soundOn = false;
       updateSoundUi();
       showToast(translateText(err?.message || "사운드를 재생하지 못했어요. 다시 눌러 주세요."));
@@ -1500,11 +1466,7 @@
   }
   function stopSound() {
     soundRequestId += 1;
-    soundLoading = false;
-    rainUsingFallback = false;
-    if (audioCtx && gainNode) gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.16);
-    if (rainGain && audioCtx) rainGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.16);
-    if (audioCtx && rainGain) stopRainBuffer(0.7);
+    if (audioCtx && gainNode) gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.18);
     soundOn = false; updateSoundUi();
   }
   const THEME_PALETTES = {
@@ -1708,7 +1670,7 @@
     selectedSound = sound;
     saveSoundPrefs();
     updateSoundUi();
-    if (soundOn || soundLoading) startSound(); else showToast(formatSoundSelectedToast(sound));
+    if (soundOn) startSound(); else showToast(formatSoundSelectedToast(sound));
   }
   function addSubject(name) {
     const clean = name.trim();
@@ -2009,7 +1971,7 @@
   });
   const resumeSoundIfActive = () => {
     if (soundOn && audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().then(() => scheduleRainSections()).catch(() => {});
+      audioCtx.resume().catch(() => {});
     }
   };
   document.addEventListener("visibilitychange", () => {
@@ -2017,6 +1979,7 @@
     if (!document.hidden) resumeSoundIfActive();
   });
   window.addEventListener("pageshow", resumeSoundIfActive);
+  window.addEventListener("focus", resumeSoundIfActive);
   window.addEventListener("pagehide", () => { if (audioCtx && audioCtx.state === "running") audioCtx.suspend().catch(() => {}); });
   function updateFocusFit() {
     const subjectForm = $("subjectForm");
