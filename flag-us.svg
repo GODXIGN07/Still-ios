@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path fill="#b22234" d="M0 0h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30V7.7H0zm0 3.08h30v1.54H0zm0 3.08h30v1.54H0zm0 3.08h30v1.54H0z"/><rect width="13" height="10.8" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="2" r=".6"/><circle cx="5" cy="2" r=".6"/><circle cx="8" cy="2" r=".6"/><circle cx="11" cy="2" r=".6"/><circle cx="3.5" cy="5" r=".6"/><circle cx="6.5" cy="5" r=".6"/><circle cx="9.5" cy="5" r=".6"/><circle cx="2" cy="8" r=".6"/><circle cx="5" cy="8" r=".6"/><circle cx="8" cy="8" r=".6"/><circle cx="11" cy="8" r=".6"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 52">
+  <defs>
+    <polygon id="s" points="0,-1.2 0.28,-0.38 1.14,-0.38 0.44,0.14 0.71,0.97 0,0.46 -0.71,0.97 -0.44,0.14 -1.14,-0.38 -0.28,-0.38" fill="#ffffff"/>
+    <g id="r6">
+      <use href="#s" x="4.5"/><use href="#s" x="9.9"/><use href="#s" x="15.3"/><use href="#s" x="20.7"/><use href="#s" x="26.1"/><use href="#s" x="31.5"/>
+    </g>
+    <g id="r5">
+      <use href="#s" x="7.2"/><use href="#s" x="12.6"/><use href="#s" x="18.0"/><use href="#s" x="23.4"/><use href="#s" x="28.8"/>
+    </g>
+  </defs>
+  <rect width="78" height="52" fill="#ffffff"/>
+  <path fill="#b22234" d="M0 0h78v4H0zm0 8h78v4H0zm0 8h78v4H0zm0 8h78v4H0zm0 8h78v4H0zm0 8h78v4H0zm0 8h78v4H0z"/>
+  <rect width="36" height="28" fill="#3c3b6e"/>
+  <use href="#r6" y="2.8"/>
+  <use href="#r5" y="5.6"/>
+  <use href="#r6" y="8.4"/>
+  <use href="#r5" y="11.2"/>
+  <use href="#r6" y="14.0"/>
+  <use href="#r5" y="16.8"/>
+  <use href="#r6" y="19.6"/>
+  <use href="#r5" y="22.4"/>
+  <use href="#r6" y="25.2"/>
+</svg>
