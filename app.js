@@ -656,6 +656,36 @@
     if (stopwatchStartedAt !== null) return stopwatchBaseSeconds + Math.floor((Date.now() - stopwatchStartedAt) / 1000);
     return stopwatchBaseSeconds;
   }
+  function triggerHaptic(style = "MEDIUM") {
+    try {
+      const haptics = window.Capacitor?.Plugins?.Haptics;
+      if (haptics && typeof haptics.impact === "function") {
+        haptics.impact({ style }).catch(() => {});
+        return;
+      }
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        const ms = style === "LIGHT" ? 12 : style === "HEAVY" ? 26 : 18;
+        navigator.vibrate(ms);
+      }
+    } catch {}
+  }
+  function bindButtonHaptic(button, shouldTrigger, style = "MEDIUM") {
+    if (!button) return;
+    let fired = false;
+    button.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      fired = !shouldTrigger || shouldTrigger();
+      if (fired) triggerHaptic(style);
+    });
+    ["pointercancel", "lostpointercapture"].forEach((type) => {
+      button.addEventListener(type, () => { fired = false; });
+    });
+    button.addEventListener("click", () => {
+      const hadPointer = fired;
+      fired = false;
+      if (!hadPointer && (!shouldTrigger || shouldTrigger())) triggerHaptic(style);
+    });
+  }
   let lastMoonCaption = "";
   function renderMoonPhaseVisual({ progress, litPathId, clipPathId, surfaceClipId, ringId }) {
     const amount = Math.min(1, Math.max(0, progress));
@@ -1709,6 +1739,7 @@
   const startButton = $("startBtn");
   let holdTimer = null;
   let holdTriggered = false;
+  let startPressHapticFired = false;
   let suppressHoldClick = false;
   let suppressHoldTimer = null;
   function armClickSuppression() {
@@ -1722,8 +1753,11 @@
   startButton.addEventListener("pointerdown", (event) => {
     suppressHoldClick = false;
     if (suppressHoldTimer !== null) { clearTimeout(suppressHoldTimer); suppressHoldTimer = null; }
-    if (mode !== "timer" || timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    const needsDurationFirst = mode === "timer" && timerInterval === null && !sessionActive && breathingStartedAt === null && !breathingPaused && selectedMinutes <= 0;
+    startPressHapticFired = !needsDurationFirst;
+    if (startPressHapticFired) triggerHaptic("MEDIUM");
+    if (mode !== "timer" || timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) return;
     holdTriggered = false;
     holdTimer = setTimeout(() => {
       holdTimer = null;
@@ -1735,7 +1769,9 @@
   function finishStartPress() {
     if (holdTriggered) {
       holdTriggered = false;
+      startPressHapticFired = false;
       armClickSuppression();
+      triggerHaptic("MEDIUM");
       return;
     }
     if (holdTimer !== null) {
@@ -1749,23 +1785,32 @@
   startButton.addEventListener("pointercancel", () => {
     if (holdTimer !== null) clearTimeout(holdTimer);
     holdTimer = null;
+    startPressHapticFired = false;
     if (holdTriggered) { holdTriggered = false; armClickSuppression(); }
   });
   startButton.addEventListener("lostpointercapture", () => {
     if (holdTimer !== null) clearTimeout(holdTimer);
     holdTimer = null;
+    startPressHapticFired = false;
     if (holdTriggered) { holdTriggered = false; armClickSuppression(); }
   });
   startButton.addEventListener("contextmenu", (event) => event.preventDefault());
   startButton.addEventListener("click", (event) => {
+    const hadPointerHaptic = startPressHapticFired;
+    startPressHapticFired = false;
     if (suppressHoldClick) {
       suppressHoldClick = false;
       if (suppressHoldTimer !== null) { clearTimeout(suppressHoldTimer); suppressHoldTimer = null; }
       event.preventDefault();
       return;
     }
+    if (!hadPointerHaptic && !(mode === "timer" && timerInterval === null && !sessionActive && breathingStartedAt === null && !breathingPaused && selectedMinutes <= 0)) {
+      triggerHaptic("MEDIUM");
+    }
     startTimer();
   });
+  bindButtonHaptic($("resetBtn"), () => sessionActive || timerInterval !== null || breathingStartedAt !== null || breathingPaused || (mode === "timer" && remainingSeconds !== selectedMinutes * 60) || (mode === "stopwatch" && stopwatchBaseSeconds > 0), "LIGHT");
+  bindButtonHaptic($("skipBtn"), () => sessionActive || breathingStartedAt !== null || breathingPaused, "MEDIUM");
   $("resetBtn").addEventListener("click", resetTimer);
   $("skipBtn").addEventListener("click", () => {
     if (breathingStartedAt !== null || breathingPaused) {
