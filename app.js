@@ -1210,6 +1210,7 @@
     if (breathingStartedAt !== null || breathingPaused) { showToast(translateText("심호흡을 마치거나 건너뛴 뒤 모드를 바꿔 주세요.")); return; }
     if (timerInterval !== null) { showToast(translateText("모드를 바꾸려면 먼저 일시정지해 주세요.")); return; }
     if (sessionActive) { showToast(translateText("진행 중인 세션을 먼저 종료하거나 초기화해 주세요.")); return; }
+    const prevMode = mode;
     mode = nextMode;
     $("timerModeBtn").classList.toggle("active", mode === "timer");
     $("stopwatchModeBtn").classList.toggle("active", mode === "stopwatch");
@@ -1220,10 +1221,11 @@
     $("modeHint").textContent = translateText(mode === "timer" ? "타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요." : "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.");
     $("startText").textContent = translateText(mode === "timer" ? "집중 시작" : "스톱워치 시작");
     $("resetBtn").setAttribute("aria-label", translateText(mode === "timer" ? "타이머 초기화" : "스톱워치 초기화"));
+    if (mode === "stopwatch") stopIdleCaptionRotation();
     resetTimer(); updateStatus(mode === "timer" ? "집중할 준비가 됐어요" : "스톱워치 준비 완료");
-    if (mode === "timer" && $("moonCaption")) {
+    if (mode === "timer" && prevMode !== "timer") {
       lastMoonCaption = "";
-      $("moonCaption").textContent = translateText(idleBreathingTips[idleTipIndex]);
+      startIdleCaptionRotation();
     }
   }
   function makeNoiseBuffer(ctx, seconds = 8, color = "white") {
@@ -1529,9 +1531,14 @@
     "심호흡하는 도중에 스킵할 수 있어요."
   ];
   let idleTipIndex = 0;
-  function startIdleCaptionRotation() {
-    if (homeCaptionInterval !== null) clearInterval(homeCaptionInterval);
+  function stopIdleCaptionRotation() {
+    if (homeCaptionInterval !== null) { clearInterval(homeCaptionInterval); homeCaptionInterval = null; }
     if (homeCaptionFadeTimeout !== null) { clearTimeout(homeCaptionFadeTimeout); homeCaptionFadeTimeout = null; }
+    const caption = $("moonCaption");
+    if (caption) caption.classList.remove("is-fading");
+  }
+  function startIdleCaptionRotation() {
+    stopIdleCaptionRotation();
     idleTipIndex = 0;
     const caption = $("moonCaption");
     if (caption) {
