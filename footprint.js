@@ -138,20 +138,24 @@
     scrim.addColorStop(1, 'rgba(0,0,0,.34)');
     x.fillStyle = scrim;
     x.fillRect(0, 0, w, h);
-    const mins = Math.round(d.seconds / 60), fmt = n => `${String(Math.floor(n / 60)).padStart(2, '0')}h ${String(n % 60).padStart(2, '0')}m`;
+    const mins = Math.round(d.seconds / 60);
+    const fmt = n => {
+      const total = Math.max(0, Math.round(Number(n) || 0));
+      return `${String(Math.floor(total / 60)).padStart(2, '0')}H ${String(total % 60).padStart(2, '0')}M`;
+    };
     x.fillStyle = '#fff';
     x.textAlign = 'left';
     x.shadowColor = 'rgba(0,0,0,.78)';
     x.shadowBlur = 18;
     x.shadowOffsetY = 4;
-    x.font = `700 44px ${COVER_FONT}`;
-    x.fillText(`DAY ${String(selected + 1).padStart(2, '0')}  ·  ${reportDateLabel(d.day).toUpperCase()}`, 70, 130);
-    x.font = `800 148px ${COVER_FONT}`;
-    x.fillText(d.rest ? 'REST DAY' : fmt(mins), 70, 305);
+    x.font = `700 50px ${COVER_FONT}`;
+    x.fillText(`DAY ${String(selected + 1).padStart(2, '0')}  ·  ${reportDateLabel(d.day).toUpperCase()}`, 70, 134);
+    x.font = `800 176px ${COVER_FONT}`;
+    x.fillText(d.rest ? 'REST DAY' : fmt(mins), 70, 326);
+    x.font = `700 46px ${COVER_FONT}`;
+    const longest = Math.max(0, ...d.segments.map(s => (Number(s.end) - Number(s.start)) / 60000));
+    x.fillText(d.rest ? 'TAKE A BREATH' : `LONGEST FOCUS  ${fmt(longest)}`, 70, 412);
     x.font = `700 40px ${COVER_FONT}`;
-    const longest = Math.max(0, ...d.segments.map(s => (Number(s.end) - Number(s.start)) / 1000 / 60));
-    x.fillText(d.rest ? 'TAKE A BREATH' : `LONGEST FOCUS  ${fmt(longest)}`, 70, 385);
-    x.font = `700 34px ${COVER_FONT}`;
     x.fillText(`${d.rows.length} SUBJECTS  ·  STILL`, 70, h - 68);
     x.shadowOffsetY = 0;
   }
@@ -166,7 +170,8 @@
     x.font = '28px Arial';
     x.fillText(reportDateLabel(d.day), 70, 155);
     x.font = '600 72px Arial';
-    x.fillText(`${Math.floor(d.seconds / 3600)}h ${Math.floor(d.seconds % 3600 / 60)}m`, 70, 270);
+    const reportMins = Math.max(0, Math.round(d.seconds / 60));
+    x.fillText(`${Math.floor(reportMins / 60)}H ${reportMins % 60}M`, 70, 270);
     x.font = '24px Arial';
     x.fillText('TOTAL STUDY TIME', 70, 315);
     x.fillStyle = '#879b88';
@@ -185,7 +190,7 @@
       x.fillRect(330, y - 25, 650 * r.seconds / total, 24);
       x.fillStyle = '#26372e';
       x.textAlign = 'right';
-      x.fillText(`${Math.round(r.seconds / 60)} min`, 1010, y);
+      x.fillText(`${Math.round(r.seconds / 60)} MIN`, 1010, y);
       x.textAlign = 'left';
     });
     const base = 1030;
@@ -195,7 +200,7 @@
     d.segments.slice(0, 5).forEach((s, i) => {
       const y = base + 65 + i * 48;
       x.font = '24px Arial';
-      x.fillText(`${new Date(s.start).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}  —  ${Math.round((s.end - s.start) / 60000)} min`, 70, y);
+      x.fillText(`${new Date(s.start).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}  —  ${Math.round((s.end - s.start) / 60000)} MIN`, 70, y);
     });
     if (!d.rows.length) {
       x.font = '26px Arial';
@@ -260,11 +265,11 @@
     x.fillStyle = '#fff';
     x.shadowColor = 'rgba(0,0,0,.78)';
     x.shadowBlur = 8;
-    x.font = `700 28px ${COVER_FONT}`;
+    x.font = `700 30px ${COVER_FONT}`;
     x.textAlign = 'left';
-    x.fillText(`DAY ${String(dayIndex + 1).padStart(2, '0')}`, 16, 38);
-    x.font = `800 34px ${COVER_FONT}`;
-    const mins = Math.round(d.seconds / 60), value = d.rest ? 'REST' : `${Math.floor(mins / 60)}h ${mins % 60}m`;
+    x.fillText(`DAY ${String(dayIndex + 1).padStart(2, '0')}`, 16, 40);
+    x.font = `800 36px ${COVER_FONT}`;
+    const mins = Math.round(d.seconds / 60), value = d.rest ? 'REST' : `${Math.floor(mins / 60)}H ${mins % 60}M`;
     x.fillText(value, 16, h - 22);
     if (d.posted) {
       x.fillStyle = '#fff';
