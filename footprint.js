@@ -109,6 +109,7 @@
   function artworkTileIndex(dayIndex) { return 8 - dayIndex; }
 
   // Keep English text inside generated Cover and Report PNG images.
+  const COVER_FONT = '"DIN Alternate", "Bahnschrift", "DIN Condensed", "Arial Narrow", sans-serif';
   function drawCover() {
     const c = $('footprintCover'), x = c.getContext('2d'), d = tileData(selected), i = artworkTileIndex(selected), w = c.width, h = c.height;
     x.clearRect(0, 0, w, h);
@@ -128,22 +129,31 @@
         x.fill();
       }
     }
-    x.fillStyle = 'rgba(0,0,0,.22)';
+    x.fillStyle = 'rgba(0,0,0,.26)';
+    x.fillRect(0, 0, w, h);
+    const scrim = x.createLinearGradient(0, 0, 0, h);
+    scrim.addColorStop(0, 'rgba(0,0,0,.38)');
+    scrim.addColorStop(0.36, 'rgba(0,0,0,.04)');
+    scrim.addColorStop(0.78, 'rgba(0,0,0,.04)');
+    scrim.addColorStop(1, 'rgba(0,0,0,.34)');
+    x.fillStyle = scrim;
     x.fillRect(0, 0, w, h);
     const mins = Math.round(d.seconds / 60), fmt = n => `${String(Math.floor(n / 60)).padStart(2, '0')}h ${String(n % 60).padStart(2, '0')}m`;
     x.fillStyle = '#fff';
     x.textAlign = 'left';
-    x.shadowColor = '#000';
-    x.shadowBlur = 12;
-    x.font = '500 34px Arial';
-    x.fillText(`DAY ${String(selected + 1).padStart(2, '0')}  ·  ${reportDateLabel(d.day).toUpperCase()}`, 70, 125);
-    x.font = '600 100px Arial';
-    x.fillText(d.rest ? 'REST DAY' : fmt(mins), 70, 285);
-    x.font = '32px Arial';
+    x.shadowColor = 'rgba(0,0,0,.78)';
+    x.shadowBlur = 18;
+    x.shadowOffsetY = 4;
+    x.font = `700 44px ${COVER_FONT}`;
+    x.fillText(`DAY ${String(selected + 1).padStart(2, '0')}  ·  ${reportDateLabel(d.day).toUpperCase()}`, 70, 130);
+    x.font = `800 148px ${COVER_FONT}`;
+    x.fillText(d.rest ? 'REST DAY' : fmt(mins), 70, 305);
+    x.font = `700 40px ${COVER_FONT}`;
     const longest = Math.max(0, ...d.segments.map(s => (Number(s.end) - Number(s.start)) / 1000 / 60));
-    x.fillText(d.rest ? 'TAKE A BREATH' : `LONGEST FOCUS  ${fmt(longest)}`, 70, 355);
-    x.font = '26px Arial';
-    x.fillText(`${d.rows.length} SUBJECTS  ·  STILL`, 70, h - 65);
+    x.fillText(d.rest ? 'TAKE A BREATH' : `LONGEST FOCUS  ${fmt(longest)}`, 70, 385);
+    x.font = `700 34px ${COVER_FONT}`;
+    x.fillText(`${d.rows.length} SUBJECTS  ·  STILL`, 70, h - 68);
+    x.shadowOffsetY = 0;
   }
 
   function drawReport() {
@@ -245,17 +255,17 @@
       x.fillStyle = g;
       x.fillRect(0, 0, w, h);
     }
-    x.fillStyle = 'rgba(0,0,0,.27)';
+    x.fillStyle = 'rgba(0,0,0,.29)';
     x.fillRect(0, 0, w, h);
     x.fillStyle = '#fff';
-    x.shadowColor = '#000';
-    x.shadowBlur = 5;
-    x.font = 'bold 25px Arial';
+    x.shadowColor = 'rgba(0,0,0,.78)';
+    x.shadowBlur = 8;
+    x.font = `700 28px ${COVER_FONT}`;
     x.textAlign = 'left';
-    x.fillText(`DAY ${String(dayIndex + 1).padStart(2, '0')}`, 16, 35);
-    x.font = 'bold 28px Arial';
+    x.fillText(`DAY ${String(dayIndex + 1).padStart(2, '0')}`, 16, 38);
+    x.font = `800 34px ${COVER_FONT}`;
     const mins = Math.round(d.seconds / 60), value = d.rest ? 'REST' : `${Math.floor(mins / 60)}h ${mins % 60}m`;
-    x.fillText(value, 16, h - 20);
+    x.fillText(value, 16, h - 22);
     if (d.posted) {
       x.fillStyle = '#fff';
       x.beginPath();
