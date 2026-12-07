@@ -7,11 +7,11 @@
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20261207z">
+  <link rel="stylesheet" href="styles.css?v=20261208a">
 </head>
 <body data-theme="sand" data-active-screen="focus">
   <section id="introScreen" class="intro-screen" aria-label="시작 화면">
-    <div class="intro-center">
+    <div id="introStage" class="intro-stage">
       <div class="intro-emblem" aria-hidden="true">
         <div class="moon-orbit intro-moon-orbit">
           <svg class="moon-ring" viewBox="0 0 160 160" aria-hidden="true">
@@ -45,10 +45,6 @@
       </div>
     </div>
     <div class="intro-bottom">
-      <button id="introSwipeHint" class="intro-swipe-hint" type="button">
-        <span class="intro-swipe-chevron" aria-hidden="true">⌃</span>
-        <span class="intro-swipe-text">위로 스와이프하여 시작</span>
-      </button>
       <p id="introMakerCredit" class="intro-maker">made by still.</p>
     </div>
   </section>
@@ -273,7 +269,7 @@
     <button id="premiumOkayBtn" class="start-btn full-width" type="button">알겠어요</button>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261207z"></script>
-  <script src="footprint.js?v=20261207z"></script>
+  <script src="app.js?v=20261208a"></script>
+  <script src="footprint.js?v=20261208a"></script>
 </body>
 </html>

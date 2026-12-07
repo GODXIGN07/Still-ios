@@ -1854,6 +1854,23 @@
     if (creditEl) creditEl.textContent = APP_MAKER_CREDIT;
     const typedChars = buildTypedGreeting();
 
+    const syncIntroMoonPosition = () => {
+      if (intro.hidden) return;
+      const targetOrbit = document.querySelector("#moonStage .moon-orbit");
+      if (!targetOrbit) return;
+      const rect = targetOrbit.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      intro.style.setProperty("--intro-moon-size", `${rect.width}px`);
+      intro.style.setProperty("--intro-moon-top", `${rect.top}px`);
+      intro.style.setProperty("--intro-moon-center-x", `${rect.left + rect.width / 2}px`);
+    };
+    syncIntroMoonPosition();
+    requestAnimationFrame(syncIntroMoonPosition);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncIntroMoonPosition).catch(() => {});
+    }
+    window.addEventListener("resize", syncIntroMoonPosition);
+
     const updateIntroMoon = (progress) => renderMoonPhaseVisual({
       progress,
       litPathId: "introMoonLitPath",
@@ -1861,19 +1878,29 @@
       surfaceClipId: "introMoonSurfaceClip",
       ringId: "introRingProgress"
     });
-    let introReady = false;
     let dismissed = false;
-    let dragging = false;
-    let startY = 0;
-    let startTime = 0;
-    let currentDy = 0;
+
+    function dismissIntro() {
+      if (dismissed || intro.hidden) return;
+      dismissed = true;
+      window.removeEventListener("resize", syncIntroMoonPosition);
+      intro.classList.add("is-dismissing");
+      const finish = () => {
+        intro.hidden = true;
+        intro.setAttribute("aria-hidden", "true");
+        updateFocusFit();
+        startIdleCaptionRotation();
+      };
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) finish();
+      else setTimeout(finish, 560);
+    }
 
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) {
       updateIntroMoon(1);
       typedChars.forEach(ch => ch.classList.add("is-visible"));
-      introReady = true;
-      intro.classList.add("is-ready");
+      setTimeout(dismissIntro, 700);
     } else {
       updateIntroMoon(0);
       const animStart = performance.now();
@@ -1882,7 +1909,7 @@
       const typeDuration = 2960;
       let revealed = 0;
       const animateIntroMoon = (now) => {
-        if (intro.hidden) return;
+        if (intro.hidden || dismissed) return;
         const elapsed = now - animStart;
         const t = Math.min(1, elapsed / animDuration);
         // Quartic ease-in-out: starts gently, accelerates strongly through the middle, and settles softly.
@@ -1897,77 +1924,11 @@
         if (t < 1) {
           requestAnimationFrame(animateIntroMoon);
         } else {
-          introReady = true;
-          intro.classList.add("is-ready");
+          setTimeout(dismissIntro, 200);
         }
       };
       requestAnimationFrame(animateIntroMoon);
     }
-
-    function dismissIntro() {
-      if (!introReady || dismissed) return;
-      dismissed = true;
-      intro.classList.remove("is-settling");
-      intro.classList.add("is-dismissing");
-      intro.style.transform = "translateY(-100%)";
-      intro.style.opacity = "0";
-      const finish = () => {
-        intro.hidden = true;
-        intro.setAttribute("aria-hidden", "true");
-        updateFocusFit();
-        startIdleCaptionRotation();
-      };
-      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reducedMotion) finish();
-      else setTimeout(finish, 360);
-    }
-
-    intro.addEventListener("pointerdown", (event) => {
-      if (!introReady || dismissed) return;
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-      if (event.target.closest("#introSwipeHint")) return;
-      dragging = true;
-      startY = event.clientY;
-      startTime = performance.now();
-      currentDy = 0;
-      intro.classList.remove("is-settling");
-      try { intro.setPointerCapture(event.pointerId); } catch {}
-    });
-
-    intro.addEventListener("pointermove", (event) => {
-      if (!dragging || dismissed) return;
-      const dy = Math.min(0, event.clientY - startY);
-      currentDy = dy;
-      intro.style.transform = `translateY(${dy}px)`;
-      intro.style.opacity = String(Math.max(0.25, 1 + dy / 420));
-    });
-
-    function endDrag() {
-      if (!dragging || dismissed) return;
-      dragging = false;
-      const elapsed = Math.max(1, performance.now() - startTime);
-      const velocity = -currentDy / elapsed;
-      if (currentDy <= -68 || (currentDy <= -28 && velocity >= 0.35)) {
-        dismissIntro();
-      } else {
-        intro.classList.add("is-settling");
-        intro.style.transform = "translateY(0)";
-        intro.style.opacity = "1";
-      }
-    }
-
-    intro.addEventListener("pointerup", endDrag);
-    intro.addEventListener("pointercancel", endDrag);
-    intro.addEventListener("wheel", (event) => {
-      if (introReady && !dismissed && event.deltaY > 24) dismissIntro();
-    }, { passive: true });
-    $("introSwipeHint")?.addEventListener("click", dismissIntro);
-    window.addEventListener("keydown", (event) => {
-      if (introReady && !dismissed && !intro.hidden && (event.key === "ArrowUp" || event.key === "Enter" || event.key === " ")) {
-        event.preventDefault();
-        dismissIntro();
-      }
-    });
   }
 
   const savedLanguage = (()=>{try{return localStorage.getItem(LANGUAGE_KEY)||"ko"}catch{return "ko"}})();
