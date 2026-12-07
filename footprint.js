@@ -23,7 +23,8 @@
       loadErr: '이미지를 불러오지 못했습니다.',
       showErr: '저장한 사진을 표시하지 못했습니다.',
       storageErr: '사진 저장 공간이 부족합니다. 더 작은 사진을 선택해 주세요.',
-      newConfirm: '새 작품을 시작할까요? 공부 시간 기록은 유지됩니다.'
+      newConfirm: '새 작품을 시작할까요? 공부 시간 기록은 유지됩니다.',
+      bgNames: { sage: '세이지', night: '나이트', ocean: '오션', sand: '샌드' }
     },
     en: {
       rest: 'Rest day',
@@ -38,7 +39,8 @@
       loadErr: 'Could not load the image.',
       showErr: 'Could not display the saved photo.',
       storageErr: 'Not enough storage space for this photo. Please choose a smaller image.',
-      newConfirm: 'Start a new artwork? Your study records will be kept.'
+      newConfirm: 'Start a new artwork? Your study records will be kept.',
+      bgNames: { sage: 'Sage', night: 'Night', ocean: 'Ocean', sand: 'Sand' }
     },
     ja: {
       rest: '休息日',
@@ -53,7 +55,8 @@
       loadErr: '画像を読み込めませんでした。',
       showErr: '保存した写真を表示できませんでした。',
       storageErr: '保存容量が不足しています。より小さい写真を選択してください。',
-      newConfirm: '新しい作品を始めますか？学習記録は保持されます。'
+      newConfirm: '新しい作品を始めますか？学習記録は保持されます。',
+      bgNames: { sage: 'セージ', night: 'ナイト', ocean: 'オーシャン', sand: 'サンド' }
     },
     zh: {
       rest: '休息日',
@@ -68,7 +71,8 @@
       loadErr: '无法加载图片。',
       showErr: '无法显示已保存的照片。',
       storageErr: '照片存储空间不足，请选择更小的图片。',
-      newConfirm: '要开始新作品吗？学习时间记录将会保留。'
+      newConfirm: '要开始新作品吗？学习时间记录将会保留。',
+      bgNames: { sage: '鼠尾草绿', night: '夜色', ocean: '海洋蓝', sand: '沙色' }
     }
   };
   const uiCopy = () => UI_COPY[getLang()] || UI_COPY.ko;
@@ -244,6 +248,13 @@
     if ($('footprintPhotoName')) {
       $('footprintPhotoName').textContent = fp.photoData ? (fp.photoName || copy.photoSelected) : copy.noFile;
     }
+    if ($('footprintSettingsSummary')) {
+      const bgLabel = fp.photoData ? (fp.photoName || copy.photoSelected) : ((copy.bgNames && copy.bgNames[bg]) || bg);
+      $('footprintSettingsSummary').textContent = `${bgLabel} · ${fp.start}`;
+    }
+    document.querySelectorAll('[data-footprint-bg]').forEach(btn => {
+      btn.classList.toggle('active', !fp.photoData && btn.dataset.footprintBg === bg);
+    });
     drawCover();
     drawReport();
   }
@@ -268,9 +279,9 @@
     x.font = `700 30px ${COVER_FONT}`;
     x.textAlign = 'left';
     x.fillText(`DAY ${String(dayIndex + 1).padStart(2, '0')}`, 16, 40);
-    x.font = `800 36px ${COVER_FONT}`;
+    x.font = `800 40px ${COVER_FONT}`;
     const mins = Math.round(d.seconds / 60), value = d.rest ? 'REST' : `${Math.floor(mins / 60)}H ${mins % 60}M`;
-    x.fillText(value, 16, h - 22);
+    x.fillText(value, 16, 92);
     if (d.posted) {
       x.fillStyle = '#fff';
       x.beginPath();
@@ -322,8 +333,15 @@
     reader.readAsDataURL(f);
   });
 
+  $('footprintSettingsToggle')?.addEventListener('click', () => {
+    const body = $('footprintSettingsBody');
+    const toggle = $('footprintSettingsToggle');
+    if (!body || !toggle) return;
+    body.hidden = !body.hidden;
+    toggle.setAttribute('aria-expanded', String(!body.hidden));
+  });
   $('footprintPhotoBtn')?.addEventListener('click', () => $('footprintPhoto')?.click());
-  document.querySelectorAll('[data-footprint-bg]').forEach(b => b.addEventListener('click', () => { bg = b.dataset.footprintBg; render(); }));
+  document.querySelectorAll('[data-footprint-bg]').forEach(b => b.addEventListener('click', () => { bg = b.dataset.footprintBg; fp.photoData = ''; fp.photoName = ''; persist(); render(); }));
   $('footprintStart').addEventListener('change', e => { if (e.target.value) { fp.start = e.target.value; selected = 0; persist(); render(); } });
   $('footprintRest').addEventListener('click', () => { const d = dayAt(selected); fp.tiles[d] = { ...(fp.tiles[d] || {}), rest: true }; persist(); render(); });
   $('footprintNew').addEventListener('click', () => { if (!confirm(uiCopy().newConfirm)) return; fp = { ...fp, start: today(), tiles: {} }; selected = 0; persist(); render(); });

@@ -7,7 +7,7 @@
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20261208m">
+  <link rel="stylesheet" href="styles.css?v=20261208n">
 </head>
 <body data-theme="sand" data-active-screen="focus">
   <section id="introScreen" class="intro-screen" aria-label="시작 화면">
@@ -214,17 +214,24 @@
         <div class="section-heading"><div><p class="eyebrow" data-ko="매일의 작은 기록이 작품이 됩니다." data-en="YOUR DAILY PROGRESS, YOUR ART">YOUR DAILY PROGRESS, YOUR ART</p><h3>FOCUS FOOTPRINT</h3></div><span class="tiny muted" id="footprintProgress">0 / 9</span></div>
         <p class="muted footprint-intro">매일의 공부 기록을 모아 나만의 9일 작품을 완성해 보세요.</p>
         <div class="panel footprint-panel">
-          <label class="footprint-label" for="footprintPhotoBtn">작품 배경 사진</label>
-          <div class="footprint-file-picker">
-            <input id="footprintPhoto" class="sr-only" type="file" accept="image/*">
-            <button id="footprintPhotoBtn" class="footprint-file-btn" type="button">사진 선택</button>
-            <span id="footprintPhotoName" class="footprint-file-name muted">선택된 파일 없음</span>
+          <button id="footprintSettingsToggle" class="footprint-settings-toggle" type="button" aria-expanded="false" aria-controls="footprintSettingsBody">
+            <span class="footprint-settings-title">배경 · 시작일 설정</span>
+            <span id="footprintSettingsSummary" class="footprint-settings-summary muted">세이지</span>
+            <span class="footprint-settings-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="footprintSettingsBody" class="footprint-settings-body" hidden>
+            <label class="footprint-label" for="footprintPhotoBtn">작품 배경 사진</label>
+            <div class="footprint-file-picker">
+              <input id="footprintPhoto" class="sr-only" type="file" accept="image/*">
+              <button id="footprintPhotoBtn" class="footprint-file-btn" type="button">사진 선택</button>
+              <span id="footprintPhotoName" class="footprint-file-name muted">선택된 파일 없음</span>
+            </div>
+            <div class="footprint-presets">
+              <button type="button" data-footprint-bg="sage" data-ko="세이지" data-en="Sage">SAGE</button><button type="button" data-footprint-bg="night" data-ko="나이트" data-en="Night">NIGHT</button><button type="button" data-footprint-bg="ocean" data-ko="오션" data-en="Ocean">OCEAN</button><button type="button" data-footprint-bg="sand" data-ko="샌드" data-en="Sand">SAND</button>
+            </div>
+            <label class="footprint-label" for="footprintStart">작품 시작일</label>
+            <input id="footprintStart" type="date">
           </div>
-          <div class="footprint-presets">
-            <button type="button" data-footprint-bg="sage" data-ko="세이지" data-en="Sage">SAGE</button><button type="button" data-footprint-bg="night" data-ko="나이트" data-en="Night">NIGHT</button><button type="button" data-footprint-bg="ocean" data-ko="오션" data-en="Ocean">OCEAN</button><button type="button" data-footprint-bg="sand" data-ko="샌드" data-en="Sand">SAND</button>
-          </div>
-          <label class="footprint-label" for="footprintStart">작품 시작일</label>
-          <input id="footprintStart" type="date">
           <div class="footprint-grid" id="footprintGrid" aria-label="9일 작품 전체 미리보기"></div><p class="tiny muted">인스타그램 프로필은 최신 게시물이 왼쪽 위에 표시됩니다. 따라서 9일 차가 왼쪽 위, 1일 차가 오른쪽 아래에 배치된 미리보기입니다. 칸을 누르면 해당 날짜의 표지와 상세 리포트를 편집·다운로드할 수 있습니다.</p>
           <div class="footprint-actions"><button id="footprintRest" type="button">오늘을 휴식일로 표시</button><button id="footprintNew" type="button">새 작품 시작</button></div>
         </div>
@@ -262,6 +269,7 @@
 
     </div>
 
+    <div class="nav-fade-shield" aria-hidden="true"></div>
     <nav class="floating-nav" aria-label="메인 메뉴">
       <button class="nav-item active" type="button" data-target="focus" aria-current="page"><span class="nav-icon">◷</span><span>집중</span></button>
       <button class="nav-item" type="button" data-target="sound"><span class="nav-icon">♫</span><span>사운드</span></button>
@@ -281,7 +289,7 @@
     <button id="premiumOkayBtn" class="start-btn full-width" type="button">알겠어요</button>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261208m"></script>
-  <script src="footprint.js?v=20261208m"></script>
+  <script src="app.js?v=20261208n"></script>
+  <script src="footprint.js?v=20261208n"></script>
 </body>
 </html>

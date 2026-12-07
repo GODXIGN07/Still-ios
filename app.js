@@ -19,6 +19,7 @@
       "모든 사운드는 기기에서 직접 생성되어 끊김 없이 재생돼요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "All sounds are generated seamlessly on your device for uninterrupted playback. Start at a low volume with headphones.",
       "대기 중": "Standby", "불러오는 중...": "Loading...", "재생 중": "Playing",
       "음소거 전환": "Toggle mute", "집중 시작 시 자동 재생": "Auto-play on focus start", "켜짐": "On", "꺼짐": "Off",
+      "배경 · 시작일 설정": "Background & start date",
       "실제 녹음 음원이 아닌 생성형 사운드 효과예요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "These are generated sound effects, not actual recordings. Start at a low volume when using headphones.",
       "작은 걸음들이 모여 큰 변화를 만듭니다.": "Small steps add up to big changes.",
       "사운드 정지": "Stop sound", "집중 사운드": "Focus sounds", "일정한 배경음": "Steady background noise",
@@ -34,6 +35,7 @@
       "모든 사운드는 기기에서 직접 생성되어 끊김 없이 재생돼요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "すべてのサウンドは端末上で直接生成され、途切れなく再生されます。イヤホン使用時は小さい音量から始めてください。",
       "대기 중": "待機中", "불러오는 중...": "読み込み中...", "재생 중": "再生中",
       "음소거 전환": "ミュート切替", "집중 시작 시 자동 재생": "集中開始時に自動再生", "켜짐": "オン", "꺼짐": "オフ",
+      "배경 · 시작일 설정": "背景・開始日設定",
       "실제 녹음 음원이 아닌 생성형 사운드 효과예요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "実際の録音ではなく、生成されたサウンドエフェクトです。イヤホン使用時は音量を小さくして始めてください。",
       "작은 걸음들이 모여 큰 변화를 만듭니다.": "小さな一歩が集まって大きな変化になります。",
       "사운드 정지": "サウンドを停止", "집중 사운드": "集中サウンド", "일정한 배경음": "一定の環境音",
@@ -49,6 +51,7 @@
       "모든 사운드는 기기에서 직접 생성되어 끊김 없이 재생돼요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "所有音效均由设备直接生成，播放流畅不中断。使用耳机时请从较低音量开始。",
       "대기 중": "待机中", "불러오는 중...": "加载中...", "재생 중": "播放中",
       "음소거 전환": "切换静音", "집중 시작 시 자동 재생": "开始专注时自动播放", "켜짐": "开启", "꺼짐": "关闭",
+      "배경 · 시작일 설정": "背景与开始日期",
       "실제 녹음 음원이 아닌 생성형 사운드 효과예요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "这些是生成式音效，并非真实录音。使用耳机时请从较低音量开始。",
       "작은 걸음들이 모여 큰 변화를 만듭니다.": "点滴积累，成就巨大改变。",
       "사운드 정지": "停止播放", "집중 사운드": "专注音效", "일정한 배경음": "稳定背景音",
@@ -422,7 +425,7 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(node => {
-      if(node.parentElement?.closest(".brand-mark, h1, .intro-title, #introGreeting, #introMakerCredit, script, style, [data-ko][data-en], #subjectChoices, #durationRow, #subjectRecords, #timelineLegend, #footprintPhotoName")) return;
+      if(node.parentElement?.closest(".brand-mark, h1, .intro-title, #introGreeting, #introMakerCredit, script, style, [data-ko][data-en], #subjectChoices, #durationRow, #subjectRecords, #timelineLegend, #footprintPhotoName, #footprintSettingsSummary")) return;
       if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
       const source = originalTextNodes.get(node), trimmed = source.trim();
       if (!trimmed) return;
