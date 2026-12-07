@@ -413,7 +413,7 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(node => {
-      if(node.parentElement?.closest(".brand-mark, h1, .intro-title, #introMakerCredit, script, style, [data-ko][data-en], #subjectChoices, #customPresetRow, #subjectRecords, #timelineLegend, #footprintPhotoName")) return;
+      if(node.parentElement?.closest(".brand-mark, h1, .intro-title, #introGreeting, #introMakerCredit, script, style, [data-ko][data-en], #subjectChoices, #customPresetRow, #subjectRecords, #timelineLegend, #footprintPhotoName")) return;
       if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
       const source = originalTextNodes.get(node), trimmed = source.trim();
       if (!trimmed) return;
@@ -1734,30 +1734,69 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && timerInterval !== null) tick(); });
   window.addEventListener("pagehide", () => { if (audioCtx && audioCtx.state === "running") audioCtx.suspend().catch(() => {}); });
   function updateFocusFit() {
-    const greeting = $("focusGreeting");
     const subjectForm = $("subjectForm");
     const durationForm = $("customDurationForm");
-    if (!greeting) return;
     if (document.body.dataset.activeScreen !== "focus") return;
     if ((subjectForm && !subjectForm.hidden) || (durationForm && !durationForm.hidden)) return;
     document.body.classList.remove("focus-compact");
-    greeting.classList.remove("is-hidden-for-fit");
     if (document.documentElement.scrollHeight > window.innerHeight + 2) {
       document.body.classList.add("focus-compact");
-    }
-    if (document.documentElement.scrollHeight > window.innerHeight + 2) {
-      greeting.classList.add("is-hidden-for-fit");
     }
   }
   window.stillUpdateFocusFit = updateFocusFit;
   window.addEventListener("resize", updateFocusFit);
   window.addEventListener("orientationchange", () => setTimeout(updateFocusFit, 60));
 
+  function buildTypedGreeting() {
+    const line1El = $("introGreetingLine1");
+    const line2El = $("introGreetingLine2");
+    if (!line1El || !line2El) return [];
+    const copyByLang = {
+      ko: { sub: "지금 이 순간에 집중하세요.", main: "오늘의 집중 시간을 ", accent: "만들어 볼까요?" },
+      en: { sub: "Focus on this moment.", main: "Your focus time for today, ", accent: "shall we make it?" },
+      ja: { sub: "今この瞬間に集中しましょう。", main: "今日の集中時間を", accent: "始めてみましょうか？" },
+      zh: { sub: "专注于此刻。", main: "今天的专注时长，", accent: "开始吧？" }
+    };
+    const copy = copyByLang[currentLanguage] || copyByLang.ko;
+    const chars = [];
+    const appendChars = (container, text, isAccent) => {
+      const tokens = text.split(/(\s+)/);
+      tokens.forEach(token => {
+        if (!token) return;
+        if (/^\s+$/.test(token)) {
+          const space = document.createElement("span");
+          space.className = "intro-char is-space";
+          space.textContent = "\u00A0";
+          container.appendChild(space);
+          chars.push(space);
+          return;
+        }
+        const word = document.createElement("span");
+        word.className = "intro-word";
+        for (const ch of token) {
+          const span = document.createElement("span");
+          span.className = "intro-char" + (isAccent ? " is-accent" : "");
+          span.textContent = ch;
+          word.appendChild(span);
+          chars.push(span);
+        }
+        container.appendChild(word);
+      });
+    };
+    line1El.replaceChildren();
+    line2El.replaceChildren();
+    appendChars(line1El, copy.sub, false);
+    appendChars(line2El, copy.main, false);
+    appendChars(line2El, copy.accent, true);
+    return chars;
+  }
+
   function initIntroScreen() {
     const intro = $("introScreen");
     if (!intro) return;
     const creditEl = $("introMakerCredit");
     if (creditEl) creditEl.textContent = APP_MAKER_CREDIT;
+    const typedChars = buildTypedGreeting();
 
     const updateIntroMoon = (progress) => renderMoonPhaseVisual({
       progress,
@@ -1776,18 +1815,29 @@
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) {
       updateIntroMoon(1);
+      typedChars.forEach(ch => ch.classList.add("is-visible"));
       introReady = true;
       intro.classList.add("is-ready");
     } else {
       updateIntroMoon(0);
       const animStart = performance.now();
-      const animDuration = 3000;
+      const animDuration = 3500;
+      const typeDelay = 120;
+      const typeDuration = 2960;
+      let revealed = 0;
       const animateIntroMoon = (now) => {
         if (intro.hidden) return;
-        const t = Math.min(1, (now - animStart) / animDuration);
+        const elapsed = now - animStart;
+        const t = Math.min(1, elapsed / animDuration);
         // Quartic ease-in-out: starts gently, accelerates strongly through the middle, and settles softly.
         const eased = t < 0.5 ? 8 * Math.pow(t, 4) : 1 - Math.pow(-2 * t + 2, 4) / 2;
         updateIntroMoon(eased);
+        const typeProgress = Math.min(1, Math.max(0, (elapsed - typeDelay) / typeDuration));
+        const targetCount = t >= 1 ? typedChars.length : Math.floor(typeProgress * typedChars.length);
+        while (revealed < targetCount) {
+          typedChars[revealed].classList.add("is-visible");
+          revealed += 1;
+        }
         if (t < 1) {
           requestAnimationFrame(animateIntroMoon);
         } else {
@@ -1863,10 +1913,10 @@
     });
   }
 
-  initIntroScreen();
   const savedLanguage = (()=>{try{return localStorage.getItem(LANGUAGE_KEY)||"ko"}catch{return "ko"}})();
   document.querySelectorAll(".language-option").forEach(button=>button.addEventListener("click",()=>applyLanguage(button.dataset.language)));
   applyLanguage(savedLanguage, false);
+  initIntroScreen();
   renderSubjectSelect(); applyTheme(savedTheme || "sand", false, true); updateStats(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요"); updateSoundUi();
   requestAnimationFrame(updateFocusFit);
 })();

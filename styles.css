@@ -237,8 +237,8 @@ html,body{overflow-x:hidden;max-width:100%}.footprint-section{margin-top:26px;mi
 @keyframes screenSlidePrev{from{opacity:.5;transform:translateX(-26px)}to{opacity:1;transform:translateX(0)}}
 /* Safe-area top clearance, Focus no-scroll unified card, and swipe-up intro screen */
 .app-shell{
-  padding-top:max(10px,calc(env(safe-area-inset-top,0px) + 4px));
-  padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));
+  padding-top:max(14px,calc(env(safe-area-inset-top,0px) + 6px));
+  padding-bottom:calc(90px + env(safe-area-inset-bottom,0px));
 }
 body[data-active-screen="focus"] .app-shell{
   min-height:100dvh;
@@ -255,15 +255,18 @@ body:not([data-active-screen="focus"]) .app-shell{
   padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));
 }
 body[data-active-screen="focus"] .topbar{
-  display:none;
+  margin-bottom:10px;
 }
 body:not([data-active-screen="focus"]) .topbar{
   margin-bottom:4px;
 }
+body:not([data-active-screen="focus"]) .topbar .premium-chip{
+  display:none;
+}
 @media(min-width:560px){
   .app-shell{
-    padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 6px));
-    padding-bottom:calc(98px + env(safe-area-inset-bottom,0px));
+    padding-top:max(18px,calc(env(safe-area-inset-top,0px) + 8px));
+    padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));
   }
   body:not([data-active-screen="focus"]) .app-shell{
     padding-top:max(34px,calc(env(safe-area-inset-top,0px) + 18px));
@@ -271,31 +274,10 @@ body:not([data-active-screen="focus"]) .topbar{
   }
 }
 
-/* Greeting with inline Premium button, auto-hidden on short viewports */
-.greeting{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:0 2px 8px;
-}
-.greeting-copy{
-  min-width:0;
-}
-.greeting p{
-  font-size:12px;
-  margin:0 0 4px;
-}
-.greeting h2{
-  font-size:clamp(21px,5.6vw,27px);
-  letter-spacing:-0.9px;
-  line-height:1.18;
-  margin:0;
-  font-weight:750;
-}
-.greeting .premium-chip{
+/* Topbar Premium button with subtle glowing border */
+.topbar .premium-chip{
   flex-shrink:0;
-  margin-left:0;
+  margin-left:auto;
   padding:11px 16px;
   font-size:13px;
   font-weight:800;
@@ -314,9 +296,6 @@ body:not([data-active-screen="focus"]) .topbar{
     box-shadow:0 0 20px color-mix(in srgb,var(--theme-accent) 52%,transparent),inset 0 0 10px color-mix(in srgb,var(--theme-accent) 22%,transparent);
   }
 }
-.greeting.is-hidden-for-fit{
-  display:none;
-}
 
 /* Borderless unified Focus area filling viewport height cleanly */
 .focus-card{
@@ -329,13 +308,13 @@ body:not([data-active-screen="focus"]) .topbar{
   box-shadow:none;
 }
 .subject-block{
-  margin-bottom:12px;
-}
-.subject-block .section-heading{
   margin-bottom:8px;
 }
+.subject-block .section-heading{
+  margin-bottom:7px;
+}
 .subject-block .section-heading h3{
-  font-size:16px;
+  font-size:15.5px;
 }
 .subject-row{
   display:flex;
@@ -347,12 +326,12 @@ body:not([data-active-screen="focus"]) .topbar{
   display:contents;
 }
 .subject-choice{
-  padding:8px 14px;
+  padding:7px 14px;
   font-size:12px;
 }
 .subject-add-round{
-  width:34px;
-  height:34px;
+  width:32px;
+  height:32px;
 }
 .subject-add-round span[aria-hidden="true"]{
   font-size:18px;
@@ -369,9 +348,9 @@ body:not([data-active-screen="focus"]) .topbar{
   text-align:center;
 }
 .focus-card .mode-switch{
-  width:min(256px,100%);
+  width:min(268px,100%);
   padding:4px;
-  margin:6px auto 2px;
+  margin:4px auto 2px;
 }
 .focus-card .mode-btn{
   padding:8px 12px;
@@ -381,15 +360,15 @@ body:not([data-active-screen="focus"]) .topbar{
   padding-top:4px;
 }
 .focus-card .moon-orbit{
-  width:clamp(150px,42vw,184px);
+  width:clamp(166px,46vw,204px);
 }
 .focus-card .moon-caption{
-  margin-top:8px;
-  font-size:11.5px;
+  margin-top:9px;
+  font-size:12px;
   line-height:1.45;
-  height:34px;
-  min-height:34px;
-  max-width:300px;
+  height:35px;
+  min-height:35px;
+  max-width:310px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -397,39 +376,39 @@ body:not([data-active-screen="focus"]) .topbar{
   overflow:hidden;
 }
 .focus-card .breath-message{
-  margin:8px auto 0;
-  font-size:11.5px;
+  margin:9px auto 0;
+  font-size:12px;
   line-height:1.45;
-  height:34px;
-  min-height:34px;
-  max-width:300px;
+  height:35px;
+  min-height:35px;
+  max-width:310px;
   font-weight:600;
 }
 .focus-card .timer-display{
-  font-size:clamp(50px,13.5vw,68px);
+  font-size:clamp(54px,14.5vw,72px);
   letter-spacing:-3px;
-  height:clamp(58px,15vw,76px);
-  min-height:clamp(58px,15vw,76px);
+  height:clamp(62px,16vw,80px);
+  min-height:clamp(62px,16vw,80px);
   display:flex;
   align-items:center;
   justify-content:center;
   padding:0;
 }
 .focus-card .timer-display.breathing-countdown{
-  font-size:clamp(52px,14vw,70px);
+  font-size:clamp(56px,15vw,74px);
 }
 .focus-card .timer-controls{
-  gap:18px;
+  gap:20px;
   padding:4px 0;
 }
 .focus-card .icon-btn{
-  width:44px;
-  height:44px;
-  font-size:18px;
+  width:46px;
+  height:46px;
+  font-size:19px;
 }
 .focus-card .start-btn{
-  padding:14px 28px;
-  font-size:14px;
+  padding:15px 30px;
+  font-size:14.5px;
 }
 .focus-card .duration-block{
   display:flex;
@@ -605,12 +584,49 @@ body.focus-compact .focus-card .duration-add-btn{
 .intro-title span{
   color:var(--theme-accent);
 }
-.intro-subtitle{
+.intro-greeting{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  margin-top:2px;
+  max-width:310px;
+}
+.intro-greeting-sub{
   margin:0;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:2.4px;
+  font-size:12.5px;
   color:var(--theme-muted);
+  line-height:1.45;
+  min-height:18px;
+}
+.intro-greeting-main{
+  margin:0;
+  font-size:clamp(21px,5.6vw,26px);
+  font-weight:750;
+  letter-spacing:-0.8px;
+  line-height:1.28;
+  color:var(--theme-text);
+  min-height:34px;
+}
+.intro-word{
+  display:inline-block;
+  white-space:nowrap;
+}
+.intro-char{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(4px) scale(.96);
+  transition:opacity .4s ease,transform .4s cubic-bezier(.22,1,.36,1);
+}
+.intro-char.is-visible{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+.intro-char.is-accent{
+  color:var(--theme-accent);
+}
+.intro-char.is-space{
+  width:0.26em;
 }
 .intro-bottom{
   display:flex;
@@ -641,7 +657,8 @@ body.focus-compact .focus-card .duration-add-btn{
   50%{transform:translateY(-4px);opacity:1}
 }
 @media(prefers-reduced-motion:reduce){
-  .greeting .premium-chip{animation:none}
+  .topbar .premium-chip{animation:none}
+  .intro-char{opacity:1;transform:none;transition:none}
   .intro-swipe-chevron{animation:none}
   .intro-screen.is-settling,.intro-screen.is-dismissing{transition:none}
 }

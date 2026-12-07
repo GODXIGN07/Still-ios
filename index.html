@@ -7,7 +7,7 @@
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20261207l">
+  <link rel="stylesheet" href="styles.css?v=20261207m">
 </head>
 <body data-theme="sand" data-active-screen="focus">
   <section id="introScreen" class="intro-screen" aria-label="시작 화면">
@@ -39,7 +39,10 @@
         </div>
       </div>
       <h2 class="intro-title">still<span>.</span></h2>
-      <p class="intro-subtitle" data-ko="당신만의 방식으로 집중하세요." data-en="FOCUS, YOUR WAY">FOCUS, YOUR WAY</p>
+      <div id="introGreeting" class="intro-greeting" aria-live="off">
+        <p id="introGreetingLine1" class="intro-greeting-sub"></p>
+        <p id="introGreetingLine2" class="intro-greeting-main"></p>
+      </div>
     </div>
     <div class="intro-bottom">
       <button id="introSwipeHint" class="intro-swipe-hint" type="button">
@@ -57,17 +60,10 @@
         <p class="eyebrow" data-ko="당신만의 방식으로 집중하세요." data-en="FOCUS, YOUR WAY">FOCUS, YOUR WAY</p>
         <h1>still<span>.</span></h1>
       </div>
+      <button id="premiumBtn" class="premium-chip" type="button">✦ Premium</button>
     </header>
 
     <div class="app-screen active" data-screen="focus">
-    <section id="focusGreeting" class="greeting">
-      <div class="greeting-copy">
-        <p class="muted">지금 이 순간에 집중하세요.</p>
-        <h2>오늘의 집중 시간을<br><em>만들어 볼까요?</em></h2>
-      </div>
-      <button id="premiumBtn" class="premium-chip" type="button">✦ Premium</button>
-    </section>
-
     <section id="focusCard" class="focus-card" aria-label="집중 설정 및 타이머">
       <div class="subject-block" aria-label="과목 설정">
         <div class="section-heading"><div><h3 data-ko="오늘 공부할 과목" data-en="Your study subjects">오늘 공부할 과목</h3></div><span class="tiny muted">과목별로 시간을 모아요</span></div>
@@ -275,7 +271,7 @@
     <button id="premiumOkayBtn" class="start-btn full-width" type="button">알겠어요</button>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261207l"></script>
-  <script src="footprint.js?v=20261207l"></script>
+  <script src="app.js?v=20261207m"></script>
+  <script src="footprint.js?v=20261207m"></script>
 </body>
 </html>
