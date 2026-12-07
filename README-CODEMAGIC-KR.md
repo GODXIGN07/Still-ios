@@ -14,3 +14,8 @@
 3. Codemagic에서 Add application → GitHub → 해당 저장소 → Other/Capacitor에 해당하는 프로젝트 유형(목록에 없으면 Other)을 선택합니다.
 4. Workflow에서 `still-ios-unsigned`를 실행합니다.
 5. 성공하면 Artifacts에서 `STILL-unsigned.ipa`를 내려받습니다.
+
+## Android 테스트 빌드 (APK 직접 설치)
+1. Codemagic Workflow에서 **`still-android-debug`** 를 실행합니다.
+2. 빌드가 완료되면 Artifacts에서 **`STILL-debug.apk`**(`build/STILL-debug.apk`)를 내려받습니다.
+3. 내려받은 APK 파일을 안드로이드 스마트폰으로 옮겨 실행하면 별도 서명 과정 없이 바로 테스트 설치할 수 있습니다. (보안 안내가 뜨면 "출처를 알 수 없는 앱 설치" 권한을 허용해 주세요.)

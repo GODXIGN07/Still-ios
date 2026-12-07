@@ -43,3 +43,37 @@ workflows:
     artifacts:
       - build/STILL-unsigned.ipa
       - /tmp/xcodebuild_logs/*.log
+
+  still-android-debug:
+    name: STILL Android (debug APK for direct install)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      node: latest
+      java: 21
+    scripts:
+      - name: Install Capacitor dependencies
+        script: npm install
+
+      - name: Generate Android project and sync STILL
+        script: |
+          rm -rf android
+          npm run build:android
+
+      - name: Configure Android SDK location
+        script: |
+          SDK_DIR="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "sdk.dir=$SDK_DIR" > android/local.properties
+
+      - name: Build Android debug APK
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+          cd ..
+          mkdir -p build
+          cp android/app/build/outputs/apk/debug/app-debug.apk build/STILL-debug.apk
+
+    artifacts:
+      - build/STILL-debug.apk
+      - android/app/build/outputs/**/*.apk
