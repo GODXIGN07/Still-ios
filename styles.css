@@ -579,6 +579,24 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
 .focus-card .stopwatch-lap-row::-webkit-scrollbar{
   display:none;
 }
+.subject-row .subject-choices.has-fade-right,
+.focus-card .duration-row.has-fade-right,
+.focus-card .stopwatch-lap-row.has-fade-right{
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),transparent 100%);
+  mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),transparent 100%);
+}
+.subject-row .subject-choices.has-fade-left,
+.focus-card .duration-row.has-fade-left,
+.focus-card .stopwatch-lap-row.has-fade-left{
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 100%);
+}
+.subject-row .subject-choices.has-fade-left.has-fade-right,
+.focus-card .duration-row.has-fade-left.has-fade-right,
+.focus-card .stopwatch-lap-row.has-fade-left.has-fade-right{
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 26px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 26px),transparent 100%);
+}
 .focus-card .stopwatch-lap-chip{
   flex:0 0 auto;
   display:inline-flex;

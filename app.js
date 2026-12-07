@@ -627,6 +627,17 @@
     triggerHaptic("LIGHT");
     showToast(translateText("구간 기록을 삭제했어요."));
   }
+  function syncChipRowFade(row) {
+    if (!row) return;
+    const overflow = row.scrollWidth - row.clientWidth > 2;
+    const fadeLeft = overflow && row.scrollLeft > 2;
+    const fadeRight = overflow && (row.scrollLeft + row.clientWidth < row.scrollWidth - 2);
+    row.classList.toggle("has-fade-left", fadeLeft);
+    row.classList.toggle("has-fade-right", fadeRight);
+  }
+  function syncAllChipRowFades() {
+    [$("subjectChoices"), $("durationRow"), $("stopwatchLapRow")].forEach(syncChipRowFade);
+  }
   function renderStopwatchLaps(scrollToLatest = true) {
     const row = $("stopwatchLapRow");
     if (!row) return;
@@ -667,6 +678,7 @@
     if (latestChip) {
       row.scrollLeft = scrollToLatest ? row.scrollWidth : prevScrollLeft;
     }
+    requestAnimationFrame(() => syncChipRowFade(row));
     updateStopwatchLapUi();
   }
   function recordStopwatchLap() {
@@ -1107,6 +1119,7 @@
     select.value = selectedSubjectId;
     select.disabled = false;
     $("addSubjectBtn").disabled = false;
+    requestAnimationFrame(() => syncChipRowFade(choices));
     if (typeof window.stillUpdateFocusFit === "function") requestAnimationFrame(window.stillUpdateFocusFit);
   }
   function renderSubjectRecords() {
@@ -2144,6 +2157,7 @@
       item.append(button);
       row.appendChild(item);
     });
+    requestAnimationFrame(() => syncChipRowFade(row));
     if (typeof window.stillUpdateFocusFit === "function") requestAnimationFrame(window.stillUpdateFocusFit);
   }
   $("addDurationPresetBtn").addEventListener("click", () => {
@@ -2250,7 +2264,15 @@
     if (document.documentElement.scrollHeight > window.innerHeight + 2) {
       document.body.classList.add("focus-compact");
     }
+    syncAllChipRowFades();
     if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
+  }
+  ["subjectChoices", "durationRow", "stopwatchLapRow"].forEach(id => {
+    const row = $(id);
+    if (row) row.addEventListener("scroll", () => syncChipRowFade(row), { passive: true });
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncAllChipRowFades).catch(() => {});
   }
   window.stillUpdateFocusFit = updateFocusFit;
   window.addEventListener("resize", updateFocusFit);
