@@ -1880,6 +1880,7 @@
     }
     window.addEventListener("load", syncIntroMoonPosition);
     window.addEventListener("resize", syncIntroMoonPosition);
+    window.addEventListener("scroll", syncIntroMoonPosition, { passive: true });
 
     const updateIntroMoon = (progress) => renderMoonPhaseVisual({
       progress,
@@ -1892,10 +1893,12 @@
 
     function dismissIntro() {
       if (dismissed || intro.hidden) return;
+      if (typeof window.stillUpdateFocusFit === "function") window.stillUpdateFocusFit();
       syncIntroMoonPosition();
       dismissed = true;
       window.removeEventListener("load", syncIntroMoonPosition);
       window.removeEventListener("resize", syncIntroMoonPosition);
+      window.removeEventListener("scroll", syncIntroMoonPosition);
       if (moonResizeObserver) { moonResizeObserver.disconnect(); moonResizeObserver = null; }
       intro.classList.add("is-dismissing");
       const finish = () => {
@@ -1984,7 +1987,7 @@
       if (active) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: direction ? 'smooth' : 'auto' });
     window.dispatchEvent(new CustomEvent('still:screen-change', { detail: { target } }));
     if (target === 'focus' && typeof window.stillUpdateFocusFit === 'function') {
       requestAnimationFrame(window.stillUpdateFocusFit);
