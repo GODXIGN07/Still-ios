@@ -251,14 +251,10 @@ body[data-active-screen="focus"] .app-shell{
   flex-direction:column;
 }
 body:not([data-active-screen="focus"]) .app-shell{
-  padding-top:max(28px,calc(env(safe-area-inset-top,0px) + 16px));
   padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));
 }
-body[data-active-screen="focus"] .topbar{
+.topbar{
   margin-bottom:10px;
-}
-body:not([data-active-screen="focus"]) .topbar{
-  margin-bottom:4px;
 }
 body:not([data-active-screen="focus"]) .topbar .premium-chip{
   display:none;
@@ -269,7 +265,6 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
     padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));
   }
   body:not([data-active-screen="focus"]) .app-shell{
-    padding-top:max(34px,calc(env(safe-area-inset-top,0px) + 18px));
     padding-bottom:calc(120px + env(safe-area-inset-bottom,0px));
   }
 }
