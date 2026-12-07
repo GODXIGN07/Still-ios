@@ -934,7 +934,45 @@
       row.append(info, amount); wrap.appendChild(row);
     });
   }
+  let breathingAnimFrame = null;
+  function breathingMoonProgress(elapsed) {
+    const withinCycle = elapsed % 10000;
+    if (withinCycle < 4000) {
+      const t = withinCycle / 4000;
+      return 0.5 - 0.5 * Math.cos(Math.PI * t);
+    }
+    const t = (withinCycle - 4000) / 6000;
+    return 0.5 + 0.5 * Math.cos(Math.PI * t);
+  }
+  function renderBreathingMoonAt(elapsed) {
+    renderMoonPhaseVisual({
+      progress: breathingMoonProgress(elapsed),
+      litPathId: "moonLitPath",
+      clipPathId: "moonLitClip",
+      surfaceClipId: "moonSurfaceClip",
+      ringId: "timerProgress"
+    });
+  }
+  function startBreathingAnimation() {
+    if (breathingAnimFrame !== null) return;
+    const step = () => {
+      if (breathingStartedAt === null || breathingPaused) {
+        breathingAnimFrame = null;
+        return;
+      }
+      const elapsed = Math.min(30000, breathingElapsedMs + (Date.now() - breathingStartedAt));
+      renderBreathingMoonAt(elapsed);
+      if (elapsed < 30000) breathingAnimFrame = requestAnimationFrame(step);
+      else breathingAnimFrame = null;
+    };
+    breathingAnimFrame = requestAnimationFrame(step);
+  }
+  function stopBreathingAnimation() {
+    if (breathingAnimFrame !== null) cancelAnimationFrame(breathingAnimFrame);
+    breathingAnimFrame = null;
+  }
   function stopBreathing() {
+    stopBreathingAnimation();
     if (breathingInterval !== null) clearInterval(breathingInterval);
     breathingInterval = null;
     breathingStartedAt = null;
@@ -1127,6 +1165,8 @@
     $("startText").textContent = translateText("심호흡 건너뛰기");
     $("startIcon").textContent = "↠";
     updateBreathing();
+    renderBreathingMoonAt(0);
+    startBreathingAnimation();
     breathingInterval = setInterval(updateBreathing, 100);
     updateStatus("편안한 속도로 호흡해 보세요.");
   }
@@ -1540,12 +1580,15 @@
         breathingStartedAt = null;
         if (breathingInterval !== null) clearInterval(breathingInterval);
         breathingInterval = null;
+        stopBreathingAnimation();
+        renderBreathingMoonAt(breathingElapsedMs);
         $("breathMessage").textContent = translateText("심호흡이 일시정지됐어요. 네모 버튼을 다시 누르면 이어서 진행해요.");
         updateStatus("심호흡을 일시정지했어요");
       } else {
         breathingPaused = false;
         breathingStartedAt = Date.now();
         breathingInterval = setInterval(updateBreathing, 100);
+        startBreathingAnimation();
         updateBreathing();
         updateStatus("심호흡을 이어서 진행해요");
       }
@@ -1670,7 +1713,12 @@
   });
   $("subjectForm").addEventListener("submit", event => { event.preventDefault(); addSubject($("subjectNameInput").value); });
   $("subjectSelect").addEventListener("change", event => { selectedSubjectId = event.target.value; renderSubjectSelect(); });
-  $("premiumBtn").addEventListener("click", () => $("premiumDialog").showModal());
+  $("premiumBtn").addEventListener("click", () => {
+    const dialog = $("premiumDialog");
+    dialog.showModal();
+    $("closePremiumBtn")?.blur();
+    dialog.focus({ preventScroll: true });
+  });
   $("closePremiumBtn").addEventListener("click", () => $("premiumDialog").close());
   $("premiumOkayBtn").addEventListener("click", () => $("premiumDialog").close());
   $("clearDataBtn").addEventListener("click", () => {
