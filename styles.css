@@ -206,9 +206,9 @@ html,body{overflow-x:hidden;max-width:100%}.footprint-section{margin-top:26px;mi
 /* The start control supports a deliberate 2-second press gesture. */
 .start-btn{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 
-.custom-preset-row{margin-top:8px}.custom-preset-row:empty{display:none}
+.duration-row:empty{display:none}
 .duration-preset-item{position:relative;display:inline-flex;align-items:center}
-.duration-preset-item>.duration-btn{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.duration-preset-item>.duration-btn{touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 
 /* v115: keep the breathing message area at a fixed height */
 .breath-message{
@@ -484,10 +484,6 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
   height:34px;
   flex:0 0 34px;
   font-size:19px;
-}
-.focus-card .custom-preset-row{
-  display:contents;
-  margin-top:0;
 }
 .focus-card .duration-preset-item{
   flex:0 0 auto;
