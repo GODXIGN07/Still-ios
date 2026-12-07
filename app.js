@@ -2416,10 +2416,19 @@
   window.addEventListener("pageshow", resumeSoundIfActive);
   window.addEventListener("focus", resumeSoundIfActive);
   window.addEventListener("pagehide", () => { if (audioCtx && audioCtx.state === "running") audioCtx.suspend().catch(() => {}); });
+  function isWideSplitViewport() {
+    return Boolean(window.matchMedia && window.matchMedia("(min-width: 860px), (orientation: landscape) and (min-width: 560px)").matches);
+  }
   function updateFocusFit() {
     const subjectForm = $("subjectForm");
     const durationForm = $("customDurationForm");
     if (document.body.dataset.activeScreen !== "focus") return;
+    if (isWideSplitViewport()) {
+      document.body.classList.remove("focus-compact");
+      syncAllChipRowFades();
+      if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
+      return;
+    }
     if ((subjectForm && !subjectForm.hidden) || (durationForm && !durationForm.hidden)) return;
     document.body.classList.remove("focus-compact");
     if (document.documentElement.scrollHeight > window.innerHeight + 2) {
@@ -2512,6 +2521,20 @@
       const dx = targetCenterX - actualCenterX;
       if (Math.abs(dy) > 0.2) intro.style.setProperty("--intro-moon-top", `${nextTop + dy}px`);
       if (Math.abs(dx) > 0.2) intro.style.setProperty("--intro-moon-center-x", `${nextCenterX + dx}px`);
+
+      const rightTarget = document.querySelector("#focusCard .timer-display");
+      const focusCardEl = $("focusCard");
+      if (isWideSplitViewport() && rightTarget && focusCardEl) {
+        const rightRect = rightTarget.getBoundingClientRect();
+        const cardRect = focusCardEl.getBoundingClientRect();
+        if (rightRect.width > 0 && cardRect.height > 0) {
+          intro.style.setProperty("--intro-copy-center-x", `${rightRect.left + rightRect.width / 2 - screenRect.left}px`);
+          intro.style.setProperty("--intro-copy-top", `${cardRect.top + cardRect.height / 2 - screenRect.top}px`);
+        }
+      } else {
+        intro.style.removeProperty("--intro-copy-center-x");
+        intro.style.removeProperty("--intro-copy-top");
+      }
     };
     window.stillSyncIntroMoon = syncIntroMoonPosition;
     syncIntroMoonPosition();
