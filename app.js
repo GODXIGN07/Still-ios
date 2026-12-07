@@ -1702,9 +1702,17 @@
       surfaceClipId: "introMoonSurfaceClip",
       ringId: "introRingProgress"
     });
+    let introReady = false;
+    let dismissed = false;
+    let dragging = false;
+    let startY = 0;
+    let startTime = 0;
+    let currentDy = 0;
+
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) {
       updateIntroMoon(1);
+      introReady = true;
       intro.classList.add("is-ready");
     } else {
       updateIntroMoon(0);
@@ -1718,20 +1726,15 @@
         if (t < 1) {
           requestAnimationFrame(animateIntroMoon);
         } else {
+          introReady = true;
           intro.classList.add("is-ready");
         }
       };
       requestAnimationFrame(animateIntroMoon);
     }
 
-    let dismissed = false;
-    let dragging = false;
-    let startY = 0;
-    let startTime = 0;
-    let currentDy = 0;
-
     function dismissIntro() {
-      if (dismissed) return;
+      if (!introReady || dismissed) return;
       dismissed = true;
       intro.classList.remove("is-settling");
       intro.classList.add("is-dismissing");
@@ -1748,7 +1751,7 @@
     }
 
     intro.addEventListener("pointerdown", (event) => {
-      if (dismissed) return;
+      if (!introReady || dismissed) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
       if (event.target.closest("#introSwipeHint")) return;
       dragging = true;
@@ -1784,11 +1787,11 @@
     intro.addEventListener("pointerup", endDrag);
     intro.addEventListener("pointercancel", endDrag);
     intro.addEventListener("wheel", (event) => {
-      if (!dismissed && event.deltaY > 24) dismissIntro();
+      if (introReady && !dismissed && event.deltaY > 24) dismissIntro();
     }, { passive: true });
     $("introSwipeHint")?.addEventListener("click", dismissIntro);
     window.addEventListener("keydown", (event) => {
-      if (!dismissed && !intro.hidden && (event.key === "ArrowUp" || event.key === "Enter" || event.key === " ")) {
+      if (introReady && !dismissed && !intro.hidden && (event.key === "ArrowUp" || event.key === "Enter" || event.key === " ")) {
         event.preventDefault();
         dismissIntro();
       }

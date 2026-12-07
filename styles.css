@@ -528,11 +528,15 @@ body.focus-compact .focus-card .duration-add-btn{
   color:var(--theme-text);
   padding:8px 16px;
   cursor:pointer;
-  opacity:.42;
-  transition:opacity .45s ease;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(8px);
+  transition:opacity .5s ease,transform .5s ease;
 }
 .intro-screen.is-ready .intro-swipe-hint{
   opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
 }
 .intro-title{
   margin:0;
