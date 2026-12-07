@@ -7,7 +7,7 @@
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20261209l">
+  <link rel="stylesheet" href="styles.css?v=20261210a">
 </head>
 <body data-theme="sand" data-active-screen="focus">
   <section id="introScreen" class="intro-screen" aria-label="시작 화면">
@@ -64,7 +64,7 @@
     <div class="app-screen active" data-screen="focus">
     <section id="focusCard" class="focus-card" aria-label="집중 설정 및 타이머">
       <div class="subject-block" aria-label="과목 설정">
-        <div class="section-heading"><div><h3 data-ko="지금 공부할 과목" data-en="Studying now">지금 공부할 과목</h3></div></div>
+        <div class="section-heading"><div><h3 data-ko="지금 공부할 과목" data-en="Studying now">지금 공부할 과목</h3></div><button id="immersionToggleBtn" class="immersion-pill active" type="button" aria-pressed="true"><span class="immersion-dot" aria-hidden="true"></span><span id="immersionToggleLabel">자동 몰입</span></button></div>
         <div class="subject-row">
           <div id="subjectChoices" class="subject-choices" role="group" aria-label="기록할 과목"></div>
           <button id="addSubjectBtn" class="subject-add-round" type="button" aria-expanded="false" aria-controls="subjectForm" title="과목 추가"><span aria-hidden="true">＋</span><span class="sr-only">과목 추가</span></button>
@@ -80,6 +80,7 @@
       <div class="timer-card" aria-label="타이머 및 스톱워치">
         <div class="mode-switch" role="group" aria-label="시간 측정 방식">
           <button id="timerModeBtn" class="mode-btn active" type="button" aria-pressed="true">타이머</button>
+          <button id="pomodoroModeBtn" class="mode-btn" type="button" aria-pressed="false">포모도로</button>
           <button id="stopwatchModeBtn" class="mode-btn" type="button" aria-pressed="false">스톱워치</button>
         </div>
         <div id="moonStage" class="moon-stage" aria-label="달을 둘러싼 원형 집중 진행 표시">
@@ -130,6 +131,19 @@
               <input id="presetMinutesInput" type="number" min="1" max="600" placeholder="분" aria-label="시간(분)" required>
               <select id="presetMinutesSelect" class="preset-minutes-select is-placeholder" aria-label="시간(분)" hidden></select>
               <button class="subject-add-btn" type="submit">버튼 만들기</button>
+            </form>
+          </div>
+          <div id="pomodoroWrap" class="pomodoro-wrap is-hidden" aria-hidden="true">
+            <div class="pomodoro-strip">
+              <div id="pomodoroRow" class="pomodoro-row" aria-label="포모도로 루틴 선택"></div>
+              <button id="addPomodoroPresetBtn" class="duration-add-btn" type="button" aria-label="포모도로 루틴 추가">＋</button>
+              <button id="skipBreakBtn" class="pomodoro-skip-btn" type="button" hidden>휴식 건너뛰기</button>
+            </div>
+            <form id="pomodoroCustomForm" class="custom-duration-form pomodoro-custom-form" hidden>
+              <input id="pomoFocusInput" type="number" min="1" max="180" placeholder="집중(분)" aria-label="집중 시간(분)" required>
+              <input id="pomoBreakInput" type="number" min="1" max="60" placeholder="휴식(분)" aria-label="휴식 시간(분)" required>
+              <input id="pomoRoundsInput" type="number" min="0" max="12" placeholder="횟수(0=∞)" aria-label="라운드 횟수(0은 무한)">
+              <button class="subject-add-btn" type="submit">추가</button>
             </form>
           </div>
           <div id="stopwatchLapWrap" class="stopwatch-lap-wrap is-hidden" aria-hidden="true">
@@ -280,6 +294,7 @@
       <button class="nav-item" type="button" data-target="footprint"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.5 4v16M14.5 4v16M4 9.5h16M4 14.5h16"/></svg></span><span>작품</span></button>
       <button class="nav-item" type="button" data-target="settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span>설정</span></button>
     </nav>
+    <p id="immersionHint" class="immersion-hint" aria-hidden="true">화면을 터치하면 컨트롤이 다시 나타나요</p>
   </main>
 
   <dialog id="premiumDialog" class="premium-dialog" tabindex="-1">
@@ -292,7 +307,7 @@
     <button id="premiumOkayBtn" class="start-btn full-width" type="button">알겠어요</button>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261209l"></script>
-  <script src="footprint.js?v=20261209l"></script>
+  <script src="app.js?v=20261210a"></script>
+  <script src="footprint.js?v=20261210a"></script>
 </body>
 </html>

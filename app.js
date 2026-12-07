@@ -365,9 +365,98 @@
       "집중 설정 및 타이머": "专注设置与计时器"
     }
   };
-  Object.assign(translations, dynamicCopy.en, completeTranslations.en);
-  Object.assign(extraTranslations.ja, dynamicCopy.ja, completeTranslations.ja);
-  Object.assign(extraTranslations.zh, dynamicCopy.zh, completeTranslations.zh);
+  const pomodoroImmersionTranslations = {
+    en: {
+      "자동 몰입": "Immersion",
+      "화면을 터치하면 컨트롤이 다시 나타나요": "Tap anywhere to show controls",
+      "포모도로": "Pomodoro",
+      "포모도로 시작": "Start Pomodoro",
+      "휴식 이어서": "Resume break",
+      "휴식 건너뛰기": "Skip break",
+      "포모도로 루틴 선택": "Choose Pomodoro routine",
+      "포모도로 루틴 추가": "Add Pomodoro routine",
+      "집중(분)": "Focus(m)",
+      "휴식(분)": "Break(m)",
+      "횟수(0=∞)": "Rounds(0=∞)",
+      "집중 시간(분)": "Focus minutes",
+      "휴식 시간(분)": "Break minutes",
+      "라운드 횟수(0은 무한)": "Round count (0 for unlimited)",
+      "추가": "Add",
+      "집중 시작 4초 후 화면이 자동으로 비워져요.": "Controls will fade cleanly 4 seconds after starting.",
+      "자동 몰입 모드를 껐어요.": "Immersion mode turned off.",
+      "잠시 숨을 돌리는 휴식 시간이에요": "Take a quiet break and breathe",
+      "집중 라운드 완료! 휴식을 시작해요.": "Focus round complete! Starting your break.",
+      "휴식 완료! 다음 집중을 시작해요.": "Break is over! Starting the next focus round.",
+      "포모도로 루틴을 추가했어요.": "Pomodoro routine added.",
+      "포모도로 루틴을 삭제했어요.": "Pomodoro routine deleted.",
+      "포모도로 준비 완료": "Pomodoro ready",
+      "휴식을 멈추고 준비 상태로 돌아왔어요": "Stopped break and returned to ready state",
+      "집중 1~180분, 휴식 1~60분, 횟수 0~12회로 입력해 주세요.": "Enter 1–180 focus min, 1–60 break min, and 0–12 rounds.",
+      "기본 루틴은 최소 1개 이상 남겨 주세요.": "Keep at least one Pomodoro routine.",
+      "휴식 중 · 어깨를 풀고 잠시 눈을 쉬어 주세요": "Resting · relax your shoulders and eyes"
+    },
+    ja: {
+      "자동 몰입": "自動没入",
+      "화면을 터치하면 컨트롤이 다시 나타나요": "画面をタップすると操作が表示されます",
+      "포모도로": "ポモドーロ",
+      "포모도로 시작": "ポモドーロ開始",
+      "휴식 이어서": "休憩を再開",
+      "휴식 건너뛰기": "休憩をスキップ",
+      "포모도로 루틴 선택": "ポモドーロルーティン選択",
+      "포모도로 루틴 추가": "ポモドーロルーティン追加",
+      "집중(분)": "集中(分)",
+      "휴식(분)": "休憩(分)",
+      "횟수(0=∞)": "回数(0=∞)",
+      "집중 시간(분)": "集中時間(分)",
+      "휴식 시간(분)": "休憩時間(分)",
+      "라운드 횟수(0은 무한)": "ラウンド回数（0で無制限）",
+      "추가": "追加",
+      "집중 시작 4초 후 화면이 자동으로 비워져요.": "開始4秒後に画面の操作ボタンが自動でフェードアウトします。",
+      "자동 몰입 모드를 껐어요.": "自動没入モードをオフにしました。",
+      "잠시 숨을 돌리는 휴식 시간이에요": "ひと息つく休憩時間です",
+      "집중 라운드 완료! 휴식을 시작해요.": "集中ラウンド完了！休憩を始めます。",
+      "휴식 완료! 다음 집중을 시작해요.": "休憩終了！次の集中を始めます。",
+      "포모도로 루틴을 추가했어요.": "ポモドーロルーティンを追加しました。",
+      "포모도로 루틴을 삭제했어요.": "ポモドーロルーティンを削除しました。",
+      "포모도로 준비 완료": "ポモドーロ準備完了",
+      "휴식을 멈추고 준비 상태로 돌아왔어요": "休憩を終了して準備状態に戻りました",
+      "집중 1~180분, 휴식 1~60분, 횟수 0~12회로 입력해 주세요.": "集中1〜180分、休憩1〜60分、回数0〜12回で入力してください。",
+      "기본 루틴은 최소 1개 이상 남겨 주세요.": "ルーティンは少なくとも1つ残してください。",
+      "휴식 중 · 어깨를 풀고 잠시 눈을 쉬어 주세요": "休憩中 · 肩の力を抜いて目を休めましょう"
+    },
+    zh: {
+      "자동 몰입": "自动沉浸",
+      "화면을 터치하면 컨트롤이 다시 나타나요": "轻触屏幕即可显示控制栏",
+      "포모도로": "番茄钟",
+      "포모도로 시작": "开始番茄钟",
+      "휴식 이어서": "继续休息",
+      "휴식 건너뛰기": "跳过休息",
+      "포모도로 루틴 선택": "选择番茄钟计划",
+      "포모도로 루틴 추가": "添加番茄钟计划",
+      "집중(분)": "专注(分)",
+      "휴식(분)": "休息(分)",
+      "횟수(0=∞)": "轮数(0=∞)",
+      "집중 시간(분)": "专注时间(分)",
+      "휴식 시간(분)": "休息时间(分)",
+      "라운드 횟수(0은 무한)": "轮数（0表示无限）",
+      "추가": "添加",
+      "집중 시작 4초 후 화면이 자동으로 비워져요.": "开始专注 4 秒后将自动淡出界面控件。",
+      "자동 몰입 모드를 껐어요.": "已关闭自动沉浸模式。",
+      "잠시 숨을 돌리는 휴식 시간이에요": "稍微放松一下，进入休息时间",
+      "집중 라운드 완료! 휴식을 시작해요.": "本轮专注完成！开始休息。",
+      "휴식 완료! 다음 집중을 시작해요.": "休息结束！开始下一轮专注。",
+      "포모도로 루틴을 추가했어요.": "已添加番茄钟计划。",
+      "포모도로 루틴을 삭제했어요.": "已删除番茄钟计划。",
+      "포모도로 준비 완료": "番茄钟已准备就绪",
+      "휴식을 멈추고 준비 상태로 돌아왔어요": "已结束休息并返回准备状态",
+      "집중 1~180분, 휴식 1~60분, 횟수 0~12회로 입력해 주세요.": "请输入 1–180 专注分钟、1–60 休息分钟和 0–12 轮数。",
+      "기본 루틴은 최소 1개 이상 남겨 주세요.": "请至少保留一个番茄钟计划。",
+      "휴식 중 · 어깨를 풀고 잠시 눈을 쉬어 주세요": "休息中 · 放松肩膀，闭眼歇一歇"
+    }
+  };
+  Object.assign(translations, dynamicCopy.en, completeTranslations.en, pomodoroImmersionTranslations.en);
+  Object.assign(extraTranslations.ja, dynamicCopy.ja, completeTranslations.ja, pomodoroImmersionTranslations.ja);
+  Object.assign(extraTranslations.zh, dynamicCopy.zh, completeTranslations.zh, pomodoroImmersionTranslations.zh);
   let currentLanguage = "ko";
   window.stillGetLanguage = () => currentLanguage;
   const originalTextNodes = new WeakMap();
@@ -406,6 +495,51 @@
     if (currentLanguage === "ja") return `「${label}」のラップ記録を削除しますか？`;
     if (currentLanguage === "zh") return `要删除“${label}”计次记录吗？`;
     return `'${label}' 구간 기록을 삭제할까요?`;
+  }
+  function formatPomodoroChipLabel(preset) {
+    const f = Number(preset.focusMinutes || 25);
+    const b = Number(preset.breakMinutes || 5);
+    const r = Number(preset.rounds || 0);
+    const roundStr = r === 0 ? "∞" : currentLanguage === "en" ? `${r}x` : currentLanguage === "zh" ? `${r}轮` : `${r}회`;
+    return `${f}/${b} · ${roundStr}`;
+  }
+  function formatPomodoroRoundPrefix(round, rounds, isBreak) {
+    if (currentLanguage === "en") {
+      const noun = isBreak ? "Break" : "Round";
+      return rounds > 0 ? `${noun} ${round}/${rounds}` : `${noun} ${round}`;
+    }
+    if (currentLanguage === "ja") {
+      const noun = isBreak ? "休憩" : "ラウンド";
+      return rounds > 0 ? `${round}/${rounds} ${noun}` : `${round} ${noun}`;
+    }
+    if (currentLanguage === "zh") {
+      const noun = isBreak ? "休息" : "专注";
+      return rounds > 0 ? `${noun} ${round}/${rounds}` : `${noun} 第${round}轮`;
+    }
+    const noun = isBreak ? "휴식" : "라운드";
+    return rounds > 0 ? `${round}/${rounds} ${noun}` : `${round}${noun}`;
+  }
+  function formatPomodoroFocusStartToast(round, rounds) {
+    const prefix = formatPomodoroRoundPrefix(round, rounds, false);
+    if (currentLanguage === "en") return `${prefix} · Starting focus now.`;
+    if (currentLanguage === "ja") return `${prefix} · 集中を始めましょう。`;
+    if (currentLanguage === "zh") return `${prefix} · 开始新一轮专注。`;
+    return `${prefix} · 다음 집중을 시작해요.`;
+  }
+  function formatPomodoroCompleteToast(rounds) {
+    if (rounds > 0) {
+      if (currentLanguage === "en") return `Completed all ${rounds} Pomodoro rounds! 🎉`;
+      if (currentLanguage === "ja") return `ポモドーロ ${rounds}ラウンドを完了しました！🎉`;
+      if (currentLanguage === "zh") return `已完成全部 ${rounds} 轮番茄钟！🎉`;
+      return `포모도로 ${rounds}라운드를 모두 마쳤어요! 🎉`;
+    }
+    return translateText("세션 완료! 잘했어요 🎉");
+  }
+  function formatDeletePomodoroConfirm(label) {
+    if (currentLanguage === "en") return `Delete Pomodoro routine '${label}'?`;
+    if (currentLanguage === "ja") return `「${label}」のポモドーロルーティンを削除しますか？`;
+    if (currentLanguage === "zh") return `要删除“${label}”番茄钟计划吗？`;
+    return `'${label}' 포모도로 루틴을 삭제할까요?`;
   }
   function formatSoundSelectedToast(sound) {
     const label = translateText(soundNames[sound]);
@@ -450,17 +584,22 @@
     updateDurationTotal();
     if (typeof renderPresetMinutesSelectOptions === "function") renderPresetMinutesSelectOptions();
     if (typeof syncModeDurationVisibility === "function") syncModeDurationVisibility();
-    if ($("sessionLabel")) $("sessionLabel").textContent = translateText(mode === "stopwatch" ? "스톱워치" : "집중 세션");
+    if ($("sessionLabel")) $("sessionLabel").textContent = translateText(mode === "stopwatch" ? "스톱워치" : mode === "pomodoro" ? "포모도로" : "집중 세션");
     if ($("startText")) {
       $("startText").textContent = breathingStartedAt !== null || breathingPaused
         ? translateText("심호흡 건너뛰기")
         : timerInterval !== null
           ? translateText("일시정지")
-          : translateText(mode === "timer" ? "집중 시작" : "스톱워치 시작");
+          : mode === "pomodoro"
+            ? translateText(pomodoroPhase === "break" ? "휴식 이어서" : "포모도로 시작")
+            : translateText(mode === "timer" ? "집중 시작" : "스톱워치 시작");
     }
-    if ($("resetBtn")) $("resetBtn").setAttribute("aria-label", translateText(mode === "timer" ? "타이머 초기화" : "스톱워치 초기화"));
+    if ($("resetBtn")) $("resetBtn").setAttribute("aria-label", translateText(mode === "stopwatch" ? "스톱워치 초기화" : "타이머 초기화"));
     if ($("timerStatus")) $("timerStatus").textContent = typeof lastStatusFormatter === "function" ? lastStatusFormatter() : translateText(lastStatusText);
-    if ($("moonCaption") && lastMoonCaption) $("moonCaption").textContent = translateText(lastMoonCaption);
+    if ($("moonCaption") && lastMoonCaption) {
+      lastMoonCaption = "";
+      if (typeof updateTimerDisplay === "function") updateTimerDisplay();
+    }
     if (breathingPaused && $("breathMessage")) {
       $("breathMessage").textContent = translateText("심호흡이 일시정지됐어요. 네모 버튼을 다시 누르면 이어서 진행해요.");
     } else if (breathingStartedAt !== null) {
@@ -473,6 +612,8 @@
       if (alarmStop) alarmStop.textContent = translateText("알람 끄기");
     }
     if (typeof renderDurationPresets === "function") renderDurationPresets();
+    if (typeof renderPomodoroPresets === "function") renderPomodoroPresets();
+    if (typeof syncImmersionUi === "function") syncImmersionUi();
     if (typeof renderSubjectSelect === "function") renderSubjectSelect();
     if (typeof updateStats === "function") updateStats();
     if (typeof updateSoundUi === "function") updateSoundUi();
@@ -499,7 +640,15 @@
   const LEGACY_PRESET_KEY = "still-focus-custom-presets-v1";
   const PRESET_KEY = "still-focus-presets-v2";
   const SUBJECT_PRESETS_KEY = "still-focus-presets-by-subject-v1";
+  const POMODORO_PRESETS_KEY = "still-pomodoro-presets-v1";
+  const POMODORO_ACTIVE_KEY = "still-pomodoro-active-v1";
+  const IMMERSION_KEY = "still-immersion-mode-v1";
   const DEFAULT_PRESET_MINUTES = [5, 10, 30, 60];
+  const DEFAULT_POMODORO_PRESETS = [
+    { focusMinutes: 25, breakMinutes: 5, rounds: 4 },
+    { focusMinutes: 50, breakMinutes: 10, rounds: 4 },
+    { focusMinutes: 25, breakMinutes: 5, rounds: 0 }
+  ];
   const soundNames = { rain: "빗소리", airplane: "비행기", library: "도서관", white: "화이트 노이즈" };
   // Each scene uses its own layered sound design rather than applying one filter to the same noise.
   const soundConfig = {
@@ -619,9 +768,122 @@
   let lastTrackedElapsed = 0;
   let sessionLedger = [];
   let stopwatchLaps = [];
+  function normalizePomodoroPreset(item) {
+    if (!item || typeof item !== "object") return null;
+    const focusMinutes = Number(item.focusMinutes);
+    const breakMinutes = Number(item.breakMinutes);
+    const rounds = Number(item.rounds || 0);
+    if (!Number.isInteger(focusMinutes) || focusMinutes < 1 || focusMinutes > 180) return null;
+    if (!Number.isInteger(breakMinutes) || breakMinutes < 1 || breakMinutes > 60) return null;
+    if (!Number.isInteger(rounds) || rounds < 0 || rounds > 12) return null;
+    return { focusMinutes, breakMinutes, rounds };
+  }
+  function normalizePomodoroPresets(list) {
+    if (!Array.isArray(list)) return DEFAULT_POMODORO_PRESETS.map(p => ({ ...p }));
+    const seen = new Set();
+    const cleaned = [];
+    list.forEach(item => {
+      const normalized = normalizePomodoroPreset(item);
+      if (!normalized) return;
+      const key = `${normalized.focusMinutes}/${normalized.breakMinutes}/${normalized.rounds}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      cleaned.push(normalized);
+    });
+    return cleaned.length ? cleaned : DEFAULT_POMODORO_PRESETS.map(p => ({ ...p }));
+  }
+  function loadPomodoroPresets() {
+    try {
+      const raw = localStorage.getItem(POMODORO_PRESETS_KEY);
+      return raw ? normalizePomodoroPresets(JSON.parse(raw)) : DEFAULT_POMODORO_PRESETS.map(p => ({ ...p }));
+    } catch {
+      return DEFAULT_POMODORO_PRESETS.map(p => ({ ...p }));
+    }
+  }
+  let pomodoroPresets = loadPomodoroPresets();
+  function savePomodoroPresets() {
+    pomodoroPresets = normalizePomodoroPresets(pomodoroPresets);
+    try { localStorage.setItem(POMODORO_PRESETS_KEY, JSON.stringify(pomodoroPresets)); } catch {}
+  }
+  function loadActivePomodoroConfig() {
+    try {
+      const parsed = normalizePomodoroPreset(JSON.parse(localStorage.getItem(POMODORO_ACTIVE_KEY) || "null"));
+      return parsed || { ...pomodoroPresets[0] };
+    } catch {
+      return { ...pomodoroPresets[0] };
+    }
+  }
+  let pomodoroConfig = loadActivePomodoroConfig();
+  function saveActivePomodoroConfig() {
+    try { localStorage.setItem(POMODORO_ACTIVE_KEY, JSON.stringify(pomodoroConfig)); } catch {}
+  }
+  let pomodoroPhase = "focus";
+  let pomodoroRound = 1;
+  let pomodoroSoundPausedForBreak = false;
+
+  function loadImmersionEnabled() {
+    try {
+      const raw = localStorage.getItem(IMMERSION_KEY);
+      return raw === null ? true : raw === "1";
+    } catch {
+      return true;
+    }
+  }
+  let immersionEnabled = loadImmersionEnabled();
+  let immersionIdleTimer = null;
+  let lastImmersionMousePos = { x: -1, y: -1 };
+  function canImmerseNow() {
+    return immersionEnabled &&
+      document.body.dataset.activeScreen === "focus" &&
+      (timerInterval !== null || breathingStartedAt !== null);
+  }
+  function setImmersed(active) {
+    const engaged = Boolean(active && canImmerseNow());
+    document.body.classList.toggle("is-immersed", engaged);
+    const hint = $("immersionHint");
+    if (hint) hint.setAttribute("aria-hidden", String(!engaged));
+  }
+  function cancelImmersion() {
+    if (immersionIdleTimer !== null) {
+      clearTimeout(immersionIdleTimer);
+      immersionIdleTimer = null;
+    }
+    setImmersed(false);
+  }
+  function scheduleImmersion() {
+    if (immersionIdleTimer !== null) {
+      clearTimeout(immersionIdleTimer);
+      immersionIdleTimer = null;
+    }
+    if (!canImmerseNow()) return;
+    immersionIdleTimer = setTimeout(() => {
+      immersionIdleTimer = null;
+      setImmersed(true);
+    }, 4500);
+  }
+  function wakeImmersionControls() {
+    if (document.body.classList.contains("is-immersed")) {
+      setImmersed(false);
+    }
+    if (canImmerseNow()) scheduleImmersion();
+    else if (immersionIdleTimer !== null) {
+      clearTimeout(immersionIdleTimer);
+      immersionIdleTimer = null;
+    }
+  }
+  function syncImmersionUi() {
+    const btn = $("immersionToggleBtn");
+    const label = $("immersionToggleLabel");
+    if (btn) {
+      btn.classList.toggle("active", immersionEnabled);
+      btn.setAttribute("aria-pressed", String(immersionEnabled));
+    }
+    if (label) label.textContent = translateText("자동 몰입");
+  }
   const modeStates = {
-    timer: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [] },
-    stopwatch: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [] }
+    timer: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: 0, timerMinutes: 0 },
+    pomodoro: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: pomodoroConfig.focusMinutes * 60, pomodoroPhase: "focus", pomodoroRound: 1 },
+    stopwatch: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: 0 }
   };
   function saveCurrentModeState() {
     modeStates[mode] = {
@@ -629,7 +891,11 @@
       sessionSubjectId,
       lastTrackedElapsed,
       sessionLedger: [...sessionLedger],
-      stopwatchLaps: [...stopwatchLaps]
+      stopwatchLaps: [...stopwatchLaps],
+      remainingSeconds,
+      timerMinutes: selectedMinutes,
+      pomodoroPhase,
+      pomodoroRound
     };
   }
   function restoreModeState(targetMode) {
@@ -639,6 +905,25 @@
     lastTrackedElapsed = Number(saved.lastTrackedElapsed || 0);
     sessionLedger = Array.isArray(saved.sessionLedger) ? [...saved.sessionLedger] : [];
     stopwatchLaps = Array.isArray(saved.stopwatchLaps) ? [...saved.stopwatchLaps] : [];
+    if (targetMode === "pomodoro") {
+      pomodoroPhase = saved.pomodoroPhase === "break" ? "break" : "focus";
+      pomodoroRound = Math.max(1, Number(saved.pomodoroRound || 1));
+      const targetMins = pomodoroPhase === "break" ? pomodoroConfig.breakMinutes : pomodoroConfig.focusMinutes;
+      selectedMinutes = targetMins;
+      remainingSeconds = (saved.sessionActive || pomodoroPhase === "break" || Number(saved.remainingSeconds) > 0)
+        ? Math.max(0, Number(saved.remainingSeconds))
+        : targetMins * 60;
+      if (!saved.sessionActive && pomodoroPhase === "focus" && remainingSeconds === 0) {
+        remainingSeconds = targetMins * 60;
+      }
+    } else if (targetMode === "timer") {
+      pomodoroPhase = "focus";
+      syncDurationForSelectedSubject();
+      if (saved.sessionActive && Number(saved.timerMinutes) > 0) {
+        selectedMinutes = Number(saved.timerMinutes);
+        remainingSeconds = Math.max(0, Number(saved.remainingSeconds || 0));
+      }
+    }
   }
   function formatLapClock(totalSeconds) {
     const clean = Math.max(0, Math.floor(Number(totalSeconds) || 0));
@@ -683,7 +968,7 @@
     row.classList.toggle("has-fade-right", fadeRight);
   }
   function syncAllChipRowFades() {
-    [$("subjectChoices"), $("durationRow"), $("stopwatchLapRow")].forEach(syncChipRowFade);
+    [$("subjectChoices"), $("durationRow"), $("pomodoroRow"), $("stopwatchLapRow")].forEach(syncChipRowFade);
   }
   function renderStopwatchLaps(scrollToLatest = true) {
     const row = $("stopwatchLapRow");
@@ -799,6 +1084,10 @@
     return seconds ? translateText("1분 미만") : `0${unit.m}`;
   }
   function currentElapsedSeconds() {
+    if (mode === "pomodoro") {
+      if (pomodoroPhase === "break") return 0;
+      return Math.max(0, pomodoroConfig.focusMinutes * 60 - remainingSeconds);
+    }
     if (mode === "timer") return Math.max(0, selectedMinutes * 60 - remainingSeconds);
     if (stopwatchStartedAt !== null) return stopwatchBaseSeconds + Math.floor((Date.now() - stopwatchStartedAt) / 1000);
     return stopwatchBaseSeconds;
@@ -889,6 +1178,25 @@
     const isIdle = !sessionActive && timerInterval === null && breathingStartedAt === null && !breathingPaused;
     const captions = isIdle ? "새로운 집중을 시작해요" : amount < 0.04 ? (sessionActive && mode === "timer" ? "초승달처럼 집중이 차오르고 있어요" : "새로운 집중을 시작해요") : amount < 0.38 ? "초승달처럼 집중이 차오르고 있어요" : amount < 0.62 ? "반달을 지나고 있어요" : amount < 0.96 ? "보름달을 향해 가고 있어요" : "보름달처럼 꽉 채웠어요";
     let caption = captions;
+    if (mode === "pomodoro") {
+      const prefix = formatPomodoroRoundPrefix(pomodoroRound, pomodoroConfig.rounds, pomodoroPhase === "break");
+      if (pomodoroPhase === "break") {
+        caption = `${prefix} · ${translateText("휴식 중 · 어깨를 풀고 잠시 눈을 쉬어 주세요")}`;
+      } else {
+        caption = `${prefix} · ${translateText(captions)}`;
+      }
+      const focusCard = $("focusCard");
+      if (focusCard) focusCard.classList.toggle("is-break", pomodoroPhase === "break");
+      document.body.classList.toggle("pomodoro-break", pomodoroPhase === "break");
+      if (caption !== lastMoonCaption || $("moonCaption").textContent !== caption) {
+        lastMoonCaption = caption;
+        $("moonCaption").textContent = caption;
+      }
+      return;
+    }
+    const focusCard = $("focusCard");
+    if (focusCard) focusCard.classList.remove("is-break");
+    document.body.classList.remove("pomodoro-break");
     if (mode === "stopwatch") {
       const elapsed = currentElapsedSeconds();
       const cycleSecond = elapsed % 3600;
@@ -913,6 +1221,13 @@
     }
   }
   function preciseProgress() {
+    if (mode === "pomodoro") {
+      const targetMins = pomodoroPhase === "break" ? pomodoroConfig.breakMinutes : pomodoroConfig.focusMinutes;
+      const totalMs = Math.max(1, targetMins * 60000);
+      const remainingMs = endAt !== null ? Math.max(0, endAt - Date.now()) : remainingSeconds * 1000;
+      const ratio = Math.min(1, remainingMs / totalMs);
+      return pomodoroPhase === "break" ? ratio : 1 - ratio;
+    }
     if (mode === "timer") {
       const totalMs = Math.max(1, selectedMinutes * 60000);
       const remainingMs = endAt !== null ? Math.max(0, endAt - Date.now()) : remainingSeconds * 1000;
@@ -938,14 +1253,23 @@
   }
   function updateTimerDisplay() {
     let shown;
-    if (mode === "timer") {
+    if (mode === "timer" || mode === "pomodoro") {
       remainingSeconds = Math.max(0, remainingSeconds);
       shown = remainingSeconds;
       const mins = Math.floor(shown / 60), secs = shown % 60;
       $("timerDisplay").classList.remove("is-hours");
       $("timerDisplay").classList.toggle("is-wide", mins >= 100);
       $("timerDisplay").textContent = `${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
-      updateMoon(!sessionActive && timerInterval === null && breathingStartedAt === null && !breathingPaused ? 1 : (selectedMinutes > 0 ? (selectedMinutes * 60 - remainingSeconds) / (selectedMinutes * 60) : 0));
+      const totalSecs = mode === "pomodoro"
+        ? (pomodoroPhase === "break" ? pomodoroConfig.breakMinutes : pomodoroConfig.focusMinutes) * 60
+        : selectedMinutes * 60;
+      const isIdle = !sessionActive && timerInterval === null && breathingStartedAt === null && !breathingPaused && !(mode === "pomodoro" && pomodoroPhase === "break");
+      const progress = isIdle
+        ? 1
+        : totalSecs > 0
+          ? (mode === "pomodoro" && pomodoroPhase === "break" ? remainingSeconds / totalSecs : (totalSecs - remainingSeconds) / totalSecs)
+          : 0;
+      updateMoon(progress);
     } else {
       shown = currentElapsedSeconds();
       const hours = Math.floor(shown / 3600), mins = Math.floor((shown % 3600) / 60), secs = shown % 60;
@@ -1023,7 +1347,7 @@
     return state.subjectDays[day][subjectId];
   }
   function trackElapsed() {
-    if (!sessionActive || !sessionSubjectId) return;
+    if (!sessionActive || !sessionSubjectId || (mode === "pomodoro" && pomodoroPhase === "break")) return;
     const elapsed = currentElapsedSeconds();
     const delta = Math.max(0, elapsed - lastTrackedElapsed);
     if (!delta) return;
@@ -1242,25 +1566,48 @@
     $("moonStage").classList.remove("breathing-active");
     $("timerDisplay").classList.remove("breathing-countdown");
     $("breathMessage").hidden = true;
-    $("startText").textContent = translateText(mode === "timer" ? "집중 시작" : "스톱워치 시작");
+    $("startText").textContent = translateText(
+      mode === "stopwatch"
+        ? "스톱워치 시작"
+        : mode === "pomodoro"
+          ? (pomodoroPhase === "break" ? "휴식 이어서" : "포모도로 시작")
+          : "집중 시작"
+    );
     $("startIcon").textContent = "▶";
+    cancelImmersion();
   }
   function stopClockOnly() {
     if (timerInterval !== null) clearInterval(timerInterval);
     timerInterval = null;
     stopProgressAnimation();
+    cancelImmersion();
     endAt = null;
     stopwatchStartedAt = null;
-    $("startText").textContent = translateText(mode === "timer" ? "집중 시작" : "스톱워치 시작");
+    $("startText").textContent = translateText(
+      mode === "stopwatch"
+        ? "스톱워치 시작"
+        : mode === "pomodoro"
+          ? (pomodoroPhase === "break" ? "휴식 이어서" : "포모도로 시작")
+          : "집중 시작"
+    );
     $("startIcon").textContent = "▶";
     $("subjectSelect").disabled = false;
   }
   function resetTimer() {
     if (breathingStartedAt !== null || breathingPaused) stopBreathing();
     if (timerInterval !== null) { tick(); stopClockOnly(); }
+    cancelImmersion();
     sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; $("subjectSelect").disabled = false;
-    if (mode === "timer") remainingSeconds = selectedMinutes * 60;
-    else {
+    if (mode === "pomodoro") {
+      pomodoroPhase = "focus";
+      pomodoroRound = 1;
+      pomodoroSoundPausedForBreak = false;
+      selectedMinutes = pomodoroConfig.focusMinutes;
+      remainingSeconds = selectedMinutes * 60;
+      syncPomodoroPhaseUi();
+    } else if (mode === "timer") {
+      remainingSeconds = selectedMinutes * 60;
+    } else {
       stopwatchBaseSeconds = 0;
       stopwatchLaps = [];
       renderStopwatchLaps();
@@ -1480,7 +1827,133 @@
       else ring();
     } catch (err) { console.warn("타이머 알람을 재생하지 못했어요.", err); }
   }
+  function playPomodoroChime(kind = "break") {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      const ctx = audioCtx;
+      const playNotes = () => {
+        const now = ctx.currentTime + 0.03;
+        const freqs = kind === "break" ? [659.25, 554.37, 440.00] : [440.00, 554.37, 659.25];
+        freqs.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = now + idx * 0.16;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(0.14, start + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 1.45);
+          osc.onended = () => {
+            try { osc.disconnect(); gain.disconnect(); } catch (_) {}
+          };
+        });
+      };
+      if (ctx.state === "suspended") ctx.resume().then(playNotes).catch(() => {});
+      else playNotes();
+    } catch {}
+  }
+
+  function syncPomodoroPhaseUi() {
+    const isBreak = mode === "pomodoro" && pomodoroPhase === "break";
+    const row = $("pomodoroRow");
+    const addBtn = $("addPomodoroPresetBtn");
+    const customForm = $("pomodoroCustomForm");
+    const skipBtn = $("skipBreakBtn");
+    if (row) row.hidden = isBreak;
+    if (addBtn) addBtn.hidden = isBreak;
+    if (customForm && isBreak) customForm.hidden = true;
+    if (skipBtn) {
+      skipBtn.hidden = !isBreak;
+      skipBtn.disabled = !isBreak;
+    }
+    const focusCard = $("focusCard");
+    if (focusCard) focusCard.classList.toggle("is-break", isBreak);
+    document.body.classList.toggle("pomodoro-break", isBreak);
+  }
+
+  function advancePomodoroToNextFocus(natural = true) {
+    if (mode !== "pomodoro") return;
+    stopClockOnly();
+    playPomodoroChime("focus");
+    pomodoroRound += 1;
+    pomodoroPhase = "focus";
+    selectedMinutes = pomodoroConfig.focusMinutes;
+    remainingSeconds = selectedMinutes * 60;
+    syncPomodoroPhaseUi();
+    lastMoonCaption = "";
+    sessionActive = true;
+    sessionSubjectId = selectedSubjectId;
+    lastTrackedElapsed = 0;
+    sessionLedger = [];
+    endAt = Date.now() + remainingSeconds * 1000;
+    $("startText").textContent = translateText("일시정지");
+    $("startIcon").textContent = "Ⅱ";
+    $("subjectSelect").disabled = false;
+    updateStatus(() => formatStudyingStatus(sessionSubjectId));
+    timerInterval = setInterval(tick, 250);
+    startProgressAnimation();
+    scheduleImmersion();
+    if (!soundOn && (pomodoroSoundPausedForBreak || soundPrefs.autoPlayWithTimer)) startSound();
+    pomodoroSoundPausedForBreak = false;
+    updateTimerDisplay();
+    showToast(natural ? translateText("휴식 완료! 다음 집중을 시작해요.") : formatPomodoroFocusStartToast(pomodoroRound, pomodoroConfig.rounds));
+  }
+
   function completeSession(announce = true) {
+    if (mode === "pomodoro") {
+      if (pomodoroPhase === "focus") {
+        trackElapsed();
+        if (sessionActive && currentElapsedSeconds() >= 0) state.sessions = (state.sessions || 0) + 1;
+        saveState(); updateStats();
+        sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; sessionLedger = [];
+        const cycleDone = pomodoroConfig.rounds > 0 && pomodoroRound >= pomodoroConfig.rounds;
+        if (cycleDone) {
+          stopClockOnly(); stopSound();
+          pomodoroSoundPausedForBreak = false;
+          playTimerAlarm();
+          pomodoroRound = 1;
+          pomodoroPhase = "focus";
+          selectedMinutes = pomodoroConfig.focusMinutes;
+          remainingSeconds = selectedMinutes * 60;
+          syncPomodoroPhaseUi();
+          lastMoonCaption = "";
+          updateTimerDisplay();
+          updateStatus("세션 완료! 잘했어요 🎉");
+          if (announce) showToast(formatPomodoroCompleteToast(pomodoroConfig.rounds));
+          return;
+        }
+        stopClockOnly();
+        if (soundOn) {
+          pomodoroSoundPausedForBreak = true;
+          stopSound();
+        }
+        playPomodoroChime("break");
+        pomodoroPhase = "break";
+        selectedMinutes = pomodoroConfig.breakMinutes;
+        remainingSeconds = selectedMinutes * 60;
+        endAt = Date.now() + remainingSeconds * 1000;
+        $("startText").textContent = translateText("일시정지");
+        $("startIcon").textContent = "Ⅱ";
+        $("subjectSelect").disabled = false;
+        syncPomodoroPhaseUi();
+        lastMoonCaption = "";
+        updateStatus("잠시 숨을 돌리는 휴식 시간이에요");
+        timerInterval = setInterval(tick, 250);
+        startProgressAnimation();
+        scheduleImmersion();
+        updateTimerDisplay();
+        if (announce) showToast(translateText("집중 라운드 완료! 휴식을 시작해요."));
+        return;
+      }
+      advancePomodoroToNextFocus(true);
+      return;
+    }
     const timerNaturallyFinished = mode === "timer" && remainingSeconds <= 0;
     trackElapsed();
     stopClockOnly(); stopSound();
@@ -1495,18 +1968,38 @@
     if (announce) showToast(translateText("공부 시간을 과목 기록에 저장했어요."));
   }
   function tick() {
-    if (endAt !== null && mode === "timer") remainingSeconds = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+    if (endAt !== null && (mode === "timer" || mode === "pomodoro")) remainingSeconds = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
     trackElapsed();
     updateTimerDisplay();
-    if (mode === "timer" && endAt !== null && remainingSeconds <= 0) completeSession(true);
+    if ((mode === "timer" || mode === "pomodoro") && endAt !== null && remainingSeconds <= 0) completeSession(true);
   }
   function startActualTimer() {
     stopTimerAlarm();
     stopBreathing();
     lastMoonCaption = "";
+    if (mode === "pomodoro" && pomodoroPhase === "break") {
+      sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0;
+      selectedMinutes = pomodoroConfig.breakMinutes;
+      if (remainingSeconds <= 0) remainingSeconds = selectedMinutes * 60;
+      endAt = Date.now() + remainingSeconds * 1000;
+      $("startText").textContent = translateText("일시정지"); $("startIcon").textContent = "Ⅱ";
+      $("subjectSelect").disabled = false;
+      syncPomodoroPhaseUi();
+      updateStatus("잠시 숨을 돌리는 휴식 시간이에요");
+      timerInterval = setInterval(tick, 250);
+      startProgressAnimation();
+      scheduleImmersion();
+      tick();
+      return;
+    }
     if (!sessionActive) { sessionActive = true; sessionSubjectId = selectedSubjectId; lastTrackedElapsed = currentElapsedSeconds(); sessionLedger = []; }
     else lastTrackedElapsed = currentElapsedSeconds();
-    if (mode === "timer") {
+    if (mode === "pomodoro") {
+      selectedMinutes = pomodoroConfig.focusMinutes;
+      if (remainingSeconds <= 0) remainingSeconds = selectedMinutes * 60;
+      endAt = Date.now() + remainingSeconds * 1000;
+      syncPomodoroPhaseUi();
+    } else if (mode === "timer") {
       if (remainingSeconds <= 0) remainingSeconds = selectedMinutes * 60;
       endAt = Date.now() + remainingSeconds * 1000;
     } else stopwatchStartedAt = Date.now();
@@ -1516,7 +2009,9 @@
     timerInterval = setInterval(tick, 250);
     if (mode === "stopwatch") updateStopwatchLapUi();
     startProgressAnimation();
-    if (!soundOn && soundPrefs.autoPlayWithTimer) startSound();
+    scheduleImmersion();
+    if (!soundOn && (pomodoroSoundPausedForBreak || soundPrefs.autoPlayWithTimer)) startSound();
+    if (mode === "pomodoro") pomodoroSoundPausedForBreak = false;
     tick();
   }
   function finishBreathingEarly() {
@@ -1538,8 +2033,9 @@
     document.title = `${phaseRemaining}${translateText("초")} · ${translateText(inhale ? "들이마시기" : "내쉬기")} · still.`;
   }
   function startBreathingMode() {
-    if (mode !== "timer" || timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) return;
-    if (selectedMinutes <= 0) { showToast(translateText("먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요.")); return; }
+    const canBreathe = mode === "timer" || (mode === "pomodoro" && pomodoroPhase === "focus");
+    if (!canBreathe || timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) return;
+    if (mode === "timer" && selectedMinutes <= 0) { showToast(translateText("먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요.")); return; }
     lastMoonCaption = "";
     breathingElapsedMs = 0;
     breathingPaused = false;
@@ -1554,6 +2050,7 @@
     renderBreathingMoonAt(0);
     startBreathingAnimation();
     breathingInterval = setInterval(updateBreathing, 100);
+    scheduleImmersion();
     updateStatus("편안한 속도로 호흡해 보세요.");
   }
   function startTimer() {
@@ -1569,12 +2066,35 @@
   }
   function finishSession() {
     if (timerInterval !== null) tick();
+    if (mode === "pomodoro" && !sessionActive && (pomodoroPhase === "break" || timerInterval !== null || pomodoroRound > 1)) {
+      stopClockOnly(); stopSound();
+      pomodoroSoundPausedForBreak = false;
+      pomodoroPhase = "focus";
+      pomodoroRound = 1;
+      selectedMinutes = pomodoroConfig.focusMinutes;
+      remainingSeconds = selectedMinutes * 60;
+      syncPomodoroPhaseUi();
+      lastMoonCaption = "";
+      updateTimerDisplay(); updateStatus("휴식을 멈추고 준비 상태로 돌아왔어요");
+      return;
+    }
     if (!sessionActive) return;
     const elapsed = currentElapsedSeconds();
     if (elapsed <= 30) {
       rollbackTrackedSession();
       stopClockOnly(); stopSound(); sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0;
-      if (mode === "timer") remainingSeconds = selectedMinutes * 60; else { stopwatchBaseSeconds = 0; stopwatchLaps = []; renderStopwatchLaps(); }
+      pomodoroSoundPausedForBreak = false;
+      if (mode === "pomodoro") {
+        pomodoroPhase = "focus";
+        pomodoroRound = 1;
+        selectedMinutes = pomodoroConfig.focusMinutes;
+        remainingSeconds = selectedMinutes * 60;
+        syncPomodoroPhaseUi();
+      } else if (mode === "timer") {
+        remainingSeconds = selectedMinutes * 60;
+      } else {
+        stopwatchBaseSeconds = 0; stopwatchLaps = []; renderStopwatchLaps();
+      }
       lastMoonCaption = "";
       updateTimerDisplay(); updateStopwatchLapUi(); updateStatus("세션을 종료했어요");
       showToast(translateText("30초 이하의 기록은 저장하지 않았어요.")); return;
@@ -1582,7 +2102,18 @@
     trackElapsed(); stopClockOnly(); stopSound();
     state.sessions = (state.sessions || 0) + 1; saveState(); updateStats();
     sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; sessionLedger = [];
-    if (mode === "timer") remainingSeconds = selectedMinutes * 60; else { stopwatchBaseSeconds = 0; stopwatchLaps = []; renderStopwatchLaps(); }
+    pomodoroSoundPausedForBreak = false;
+    if (mode === "pomodoro") {
+      pomodoroPhase = "focus";
+      pomodoroRound = 1;
+      selectedMinutes = pomodoroConfig.focusMinutes;
+      remainingSeconds = selectedMinutes * 60;
+      syncPomodoroPhaseUi();
+    } else if (mode === "timer") {
+      remainingSeconds = selectedMinutes * 60;
+    } else {
+      stopwatchBaseSeconds = 0; stopwatchLaps = []; renderStopwatchLaps();
+    }
     lastMoonCaption = "";
     updateTimerDisplay(); updateStopwatchLapUi(); updateStatus("세션을 기록했어요");
     showToast(translateText("공부 시간을 저장했어요. 잘했어요!"));
@@ -1590,6 +2121,8 @@
   function syncModeDurationVisibility() {
     const wrap = $("durationControlsWrap");
     const isTimer = mode === "timer";
+    const isPomodoro = mode === "pomodoro";
+    const isStopwatch = mode === "stopwatch";
     if (wrap) {
       wrap.classList.toggle("is-stopwatch-hidden", !isTimer);
       wrap.setAttribute("aria-hidden", String(!isTimer));
@@ -1597,17 +2130,27 @@
       if (isTimer && typeof syncDurationInputControlMode === "function") syncDurationInputControlMode();
       if (!isTimer && $("customDurationForm")) $("customDurationForm").hidden = true;
     }
+    const pomoWrap = $("pomodoroWrap");
+    if (pomoWrap) {
+      pomoWrap.classList.toggle("is-hidden", !isPomodoro);
+      pomoWrap.setAttribute("aria-hidden", String(!isPomodoro));
+      pomoWrap.querySelectorAll("button, input").forEach(el => { el.disabled = !isPomodoro; });
+      if (!isPomodoro && $("pomodoroCustomForm")) $("pomodoroCustomForm").hidden = true;
+      if (isPomodoro && typeof syncPomodoroPhaseUi === "function") syncPomodoroPhaseUi();
+      if (isPomodoro && typeof renderPomodoroPresets === "function") renderPomodoroPresets();
+    }
     const lapWrap = $("stopwatchLapWrap");
     if (lapWrap) {
-      lapWrap.classList.toggle("is-hidden", isTimer);
-      lapWrap.setAttribute("aria-hidden", String(isTimer));
-      if (isTimer) {
+      lapWrap.classList.toggle("is-hidden", !isStopwatch);
+      lapWrap.setAttribute("aria-hidden", String(!isStopwatch));
+      if (!isStopwatch) {
         const lapBtn = $("stopwatchLapBtn");
         if (lapBtn) lapBtn.disabled = true;
       } else {
         renderStopwatchLaps();
       }
     }
+    syncAllChipRowFades();
   }
   function setMode(nextMode) {
     if (breathingStartedAt !== null || breathingPaused) { showToast(translateText("심호흡을 마치거나 건너뛴 뒤 모드를 바꿔 주세요.")); return; }
@@ -1616,18 +2159,30 @@
     saveCurrentModeState();
     mode = nextMode;
     restoreModeState(mode);
-    $("timerModeBtn").classList.toggle("active", mode === "timer");
-    $("stopwatchModeBtn").classList.toggle("active", mode === "stopwatch");
-    $("timerModeBtn").setAttribute("aria-pressed", String(mode === "timer"));
-    $("stopwatchModeBtn").setAttribute("aria-pressed", String(mode === "stopwatch"));
+    $("timerModeBtn")?.classList.toggle("active", mode === "timer");
+    $("pomodoroModeBtn")?.classList.toggle("active", mode === "pomodoro");
+    $("stopwatchModeBtn")?.classList.toggle("active", mode === "stopwatch");
+    $("timerModeBtn")?.setAttribute("aria-pressed", String(mode === "timer"));
+    $("pomodoroModeBtn")?.setAttribute("aria-pressed", String(mode === "pomodoro"));
+    $("stopwatchModeBtn")?.setAttribute("aria-pressed", String(mode === "stopwatch"));
     syncModeDurationVisibility();
-    if ($("sessionLabel")) $("sessionLabel").textContent = translateText(mode === "timer" ? "집중 세션" : "스톱워치");
-    $("startText").textContent = translateText(mode === "timer" ? "집중 시작" : "스톱워치 시작");
-    $("resetBtn").setAttribute("aria-label", translateText(mode === "timer" ? "타이머 초기화" : "스톱워치 초기화"));
+    if ($("sessionLabel")) $("sessionLabel").textContent = translateText(mode === "stopwatch" ? "스톱워치" : mode === "pomodoro" ? "포모도로" : "집중 세션");
+    $("startText").textContent = translateText(
+      mode === "stopwatch"
+        ? "스톱워치 시작"
+        : mode === "pomodoro"
+          ? (pomodoroPhase === "break" ? "휴식 이어서" : "포모도로 시작")
+          : "집중 시작"
+    );
+    $("resetBtn").setAttribute("aria-label", translateText(mode === "stopwatch" ? "스톱워치 초기화" : "타이머 초기화"));
     if (mode === "stopwatch") {
       lastMoonCaption = "";
       updateTimerDisplay();
       updateStatus(sessionActive ? "일시정지했어요" : "스톱워치 준비 완료");
+    } else if (mode === "pomodoro") {
+      lastMoonCaption = "";
+      updateTimerDisplay();
+      updateStatus(pomodoroPhase === "break" ? "잠시 숨을 돌리는 휴식 시간이에요" : sessionActive ? "일시정지했어요" : "포모도로 준비 완료");
     } else if (sessionActive) {
       lastMoonCaption = "";
       updateTimerDisplay();
@@ -2047,7 +2602,8 @@
     const needsDurationFirst = mode === "timer" && timerInterval === null && !sessionActive && breathingStartedAt === null && !breathingPaused && selectedMinutes <= 0;
     startPressHapticFired = !needsDurationFirst;
     if (startPressHapticFired) triggerHaptic("MEDIUM");
-    if (mode !== "timer" || timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) return;
+    const canHoldForBreathing = mode === "timer" || (mode === "pomodoro" && pomodoroPhase === "focus");
+    if (!canHoldForBreathing || timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) return;
     holdTriggered = false;
     holdTimer = setTimeout(() => {
       holdTimer = null;
@@ -2099,8 +2655,8 @@
     }
     startTimer();
   });
-  bindButtonHaptic($("resetBtn"), () => sessionActive || timerInterval !== null || breathingStartedAt !== null || breathingPaused || (mode === "timer" && remainingSeconds !== selectedMinutes * 60) || (mode === "stopwatch" && stopwatchBaseSeconds > 0), "LIGHT");
-  bindButtonHaptic($("skipBtn"), () => sessionActive || breathingStartedAt !== null || breathingPaused, "MEDIUM");
+  bindButtonHaptic($("resetBtn"), () => sessionActive || timerInterval !== null || breathingStartedAt !== null || breathingPaused || (mode === "timer" && remainingSeconds !== selectedMinutes * 60) || (mode === "pomodoro" && (pomodoroPhase === "break" || pomodoroRound > 1 || remainingSeconds !== pomodoroConfig.focusMinutes * 60)) || (mode === "stopwatch" && stopwatchBaseSeconds > 0), "LIGHT");
+  bindButtonHaptic($("skipBtn"), () => sessionActive || breathingStartedAt !== null || breathingPaused || (mode === "pomodoro" && (pomodoroPhase === "break" || pomodoroRound > 1)), "MEDIUM");
   $("resetBtn").addEventListener("click", resetTimer);
   $("skipBtn").addEventListener("click", () => {
     if (breathingStartedAt !== null || breathingPaused) {
@@ -2127,7 +2683,145 @@
     finishSession();
   });
   $("timerModeBtn").addEventListener("click", () => setMode("timer"));
+  $("pomodoroModeBtn")?.addEventListener("click", () => setMode("pomodoro"));
   $("stopwatchModeBtn").addEventListener("click", () => setMode("stopwatch"));
+  $("immersionToggleBtn")?.addEventListener("click", () => {
+    immersionEnabled = !immersionEnabled;
+    try { localStorage.setItem(IMMERSION_KEY, immersionEnabled ? "1" : "0"); } catch {}
+    syncImmersionUi();
+    if (!immersionEnabled) cancelImmersion();
+    else if (canImmerseNow()) scheduleImmersion();
+    showToast(translateText(immersionEnabled ? "집중 시작 4초 후 화면이 자동으로 비워져요." : "자동 몰입 모드를 껐어요."));
+  });
+  function isPomodoroBusyForSwitch() {
+    return (mode === "pomodoro" && (timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused || pomodoroPhase === "break" || pomodoroRound > 1)) ||
+      (mode !== "pomodoro" && (modeStates.pomodoro?.sessionActive || modeStates.pomodoro?.pomodoroPhase === "break"));
+  }
+  function selectPomodoroPreset(preset, notify = false) {
+    if (isPomodoroBusyForSwitch()) { showToast(translateText("시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.")); return; }
+    pomodoroConfig = { ...preset };
+    saveActivePomodoroConfig();
+    pomodoroPhase = "focus";
+    pomodoroRound = 1;
+    if (mode === "pomodoro") {
+      selectedMinutes = pomodoroConfig.focusMinutes;
+      remainingSeconds = selectedMinutes * 60;
+      lastMoonCaption = "";
+      syncPomodoroPhaseUi();
+      updateTimerDisplay();
+      updateStatus("포모도로 준비 완료");
+    } else {
+      modeStates.pomodoro = {
+        ...modeStates.pomodoro,
+        sessionActive: false,
+        sessionSubjectId: null,
+        lastTrackedElapsed: 0,
+        sessionLedger: [],
+        remainingSeconds: pomodoroConfig.focusMinutes * 60,
+        pomodoroPhase: "focus",
+        pomodoroRound: 1
+      };
+    }
+    renderPomodoroPresets();
+    if (notify) showToast(formatPomodoroChipLabel(pomodoroConfig));
+  }
+  function renderPomodoroPresets() {
+    const row = $("pomodoroRow");
+    if (!row) return;
+    pomodoroPresets = normalizePomodoroPresets(pomodoroPresets);
+    row.replaceChildren();
+    pomodoroPresets.forEach((preset, index) => {
+      const item = document.createElement("div");
+      item.className = "duration-preset-item";
+      const chip = document.createElement("button");
+      chip.type = "button";
+      const isSelected = preset.focusMinutes === pomodoroConfig.focusMinutes &&
+        preset.breakMinutes === pomodoroConfig.breakMinutes &&
+        preset.rounds === pomodoroConfig.rounds;
+      chip.className = "pomodoro-chip" + (isSelected ? " active" : "");
+      const label = formatPomodoroChipLabel(preset);
+      chip.textContent = label;
+      let holdTimer = null;
+      let holdTriggered = false;
+      let pressX = 0;
+      let pressY = 0;
+      const cancelHold = () => {
+        if (holdTimer !== null) { clearTimeout(holdTimer); holdTimer = null; }
+      };
+      const deleteRoutine = () => {
+        if (pomodoroPresets.length <= 1) { showToast(translateText("기본 루틴은 최소 1개 이상 남겨 주세요.")); return; }
+        triggerHaptic("LIGHT");
+        if (!window.confirm(formatDeletePomodoroConfirm(label))) return;
+        pomodoroPresets.splice(index, 1);
+        savePomodoroPresets();
+        if (isSelected && !isPomodoroBusyForSwitch()) {
+          selectPomodoroPreset(pomodoroPresets[0], false);
+        } else {
+          renderPomodoroPresets();
+        }
+        showToast(translateText("포모도로 루틴을 삭제했어요."));
+      };
+      chip.addEventListener("pointerdown", event => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        holdTriggered = false;
+        pressX = event.clientX;
+        pressY = event.clientY;
+        cancelHold();
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          holdTriggered = true;
+          deleteRoutine();
+        }, 750);
+      });
+      chip.addEventListener("pointermove", event => {
+        if (holdTimer === null) return;
+        if (Math.hypot(event.clientX - pressX, event.clientY - pressY) > 10) cancelHold();
+      });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(type => chip.addEventListener(type, cancelHold));
+      chip.addEventListener("contextmenu", event => event.preventDefault());
+      chip.addEventListener("click", event => {
+        if (holdTriggered) { event.preventDefault(); event.stopPropagation(); holdTriggered = false; return; }
+        selectPomodoroPreset(preset, false);
+      });
+      item.append(chip);
+      row.appendChild(item);
+    });
+    requestAnimationFrame(() => syncChipRowFade(row));
+    if (typeof window.stillUpdateFocusFit === "function") requestAnimationFrame(window.stillUpdateFocusFit);
+  }
+  $("addPomodoroPresetBtn")?.addEventListener("click", () => {
+    const form = $("pomodoroCustomForm");
+    if (!form) return;
+    form.hidden = !form.hidden;
+    if (!form.hidden) $("pomoFocusInput")?.focus();
+  });
+  $("pomodoroCustomForm")?.addEventListener("submit", event => {
+    event.preventDefault();
+    const focusMinutes = Number($("pomoFocusInput")?.value);
+    const breakMinutes = Number($("pomoBreakInput")?.value);
+    const rawRounds = $("pomoRoundsInput")?.value;
+    const rounds = rawRounds === "" || rawRounds === undefined ? 4 : Number(rawRounds);
+    if (!Number.isInteger(focusMinutes) || focusMinutes < 1 || focusMinutes > 180 ||
+        !Number.isInteger(breakMinutes) || breakMinutes < 1 || breakMinutes > 60 ||
+        !Number.isInteger(rounds) || rounds < 0 || rounds > 12) {
+      showToast(translateText("집중 1~180분, 휴식 1~60분, 횟수 0~12회로 입력해 주세요."));
+      return;
+    }
+    const preset = { focusMinutes, breakMinutes, rounds };
+    pomodoroPresets.push(preset);
+    savePomodoroPresets();
+    if ($("pomoFocusInput")) $("pomoFocusInput").value = "";
+    if ($("pomoBreakInput")) $("pomoBreakInput").value = "";
+    if ($("pomoRoundsInput")) $("pomoRoundsInput").value = "";
+    $("pomodoroCustomForm").hidden = true;
+    selectPomodoroPreset(preset, false);
+    showToast(translateText("포모도로 루틴을 추가했어요."));
+  });
+  $("skipBreakBtn")?.addEventListener("click", () => {
+    if (mode !== "pomodoro" || pomodoroPhase !== "break") return;
+    triggerHaptic("LIGHT");
+    advancePomodoroToNextFocus(false);
+  });
   bindButtonHaptic($("stopwatchLapBtn"), () => mode === "stopwatch" && canRecordStopwatchLap(), "LIGHT");
   $("stopwatchLapBtn")?.addEventListener("click", recordStopwatchLap);
   function formatDurationLabel(minutes) {
@@ -2389,17 +3083,22 @@
   $("clearDataBtn").addEventListener("click", () => {
     if (confirm(translateText("이 기기에 저장된 집중 기록과 과목을 모두 초기화할까요?"))) {
       state = defaultState(); selectedSubjectId = state.subjects[0].id; sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; sessionLedger = [];
-      modeStates.timer = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [] };
-      modeStates.stopwatch = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [] };
+      modeStates.timer = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: 0, timerMinutes: 0 };
+      modeStates.pomodoro = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: pomodoroConfig.focusMinutes * 60, pomodoroPhase: "focus", pomodoroRound: 1 };
+      modeStates.stopwatch = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: 0 };
+      pomodoroPhase = "focus"; pomodoroRound = 1; pomodoroSoundPausedForBreak = false;
+      pomodoroPresets = DEFAULT_POMODORO_PRESETS.map(p => ({ ...p }));
+      pomodoroConfig = { ...pomodoroPresets[0] };
+      try { localStorage.removeItem(POMODORO_PRESETS_KEY); localStorage.removeItem(POMODORO_ACTIVE_KEY); } catch {}
       stopwatchLaps = []; renderStopwatchLaps();
       stopClockOnly(); $("subjectSelect").disabled = false; stopSound();
-      selectedMinutes = 0; selectedPresetLabel = "0분"; selectedPresetCustomName = ""; remainingSeconds = 0; stopwatchBaseSeconds = 0;
+      selectedMinutes = mode === "pomodoro" ? pomodoroConfig.focusMinutes : 0; selectedPresetLabel = "0분"; selectedPresetCustomName = ""; remainingSeconds = mode === "pomodoro" ? selectedMinutes * 60 : 0; stopwatchBaseSeconds = 0;
       Object.keys(subjectSelectedPresets).forEach(k => delete subjectSelectedPresets[k]);
       subjectPresetsMap = { [selectedSubjectId]: defaultDurationPresets() };
       try { localStorage.removeItem(SUBJECT_PRESETS_KEY); localStorage.removeItem(PRESET_KEY); localStorage.removeItem(LEGACY_PRESET_KEY); } catch {}
       saveSubjectPresetsMap();
       try { localStorage.removeItem("still-focus-footprint-v1"); } catch {}
-      saveState(); renderSubjectSelect(); renderDurationPresets(); updateStats(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요");
+      saveState(); renderSubjectSelect(); renderDurationPresets(); renderPomodoroPresets(); syncPomodoroPhaseUi(); updateStats(); updateTimerDisplay(); updateStatus(mode === "pomodoro" ? "포모도로 준비 완료" : "집중할 준비가 됐어요");
       window.dispatchEvent(new CustomEvent("still:records-reset"));
       showToast(translateText("기록과 과목을 초기화했어요."));
     }
@@ -2422,6 +3121,7 @@
   function updateFocusFit() {
     const subjectForm = $("subjectForm");
     const durationForm = $("customDurationForm");
+    const pomoForm = $("pomodoroCustomForm");
     if (document.body.dataset.activeScreen !== "focus") return;
     if (isWideSplitViewport()) {
       document.body.classList.remove("focus-compact");
@@ -2429,7 +3129,7 @@
       if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
       return;
     }
-    if ((subjectForm && !subjectForm.hidden) || (durationForm && !durationForm.hidden)) return;
+    if ((subjectForm && !subjectForm.hidden) || (durationForm && !durationForm.hidden) || (pomoForm && !pomoForm.hidden)) return;
     document.body.classList.remove("focus-compact");
     if (document.documentElement.scrollHeight > window.innerHeight + 2) {
       document.body.classList.add("focus-compact");
@@ -2437,7 +3137,7 @@
     syncAllChipRowFades();
     if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
   }
-  ["subjectChoices", "durationRow", "stopwatchLapRow"].forEach(id => {
+  ["subjectChoices", "durationRow", "pomodoroRow", "stopwatchLapRow"].forEach(id => {
     const row = $(id);
     if (row) row.addEventListener("scroll", () => syncChipRowFade(row), { passive: true });
   });
@@ -2632,7 +3332,26 @@
   document.querySelectorAll(".language-option").forEach(button=>button.addEventListener("click",()=>applyLanguage(button.dataset.language)));
   applyLanguage(savedLanguage, false);
   initIntroScreen();
+  syncImmersionUi();
+  renderPomodoroPresets();
+  syncModeDurationVisibility();
   renderSubjectSelect(); applyTheme(savedTheme || "sand", false, true); updateStats(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요"); updateSoundUi();
+  document.addEventListener("pointerdown", () => {
+    if (canImmerseNow() || document.body.classList.contains("is-immersed")) wakeImmersionControls();
+  }, { passive: true });
+  document.addEventListener("keydown", () => {
+    if (canImmerseNow() || document.body.classList.contains("is-immersed")) wakeImmersionControls();
+  });
+  document.addEventListener("mousemove", (event) => {
+    if (!canImmerseNow() && !document.body.classList.contains("is-immersed")) return;
+    if (lastImmersionMousePos.x >= 0 && Math.hypot(event.clientX - lastImmersionMousePos.x, event.clientY - lastImmersionMousePos.y) < 4) return;
+    lastImmersionMousePos = { x: event.clientX, y: event.clientY };
+    wakeImmersionControls();
+  }, { passive: true });
+  window.addEventListener("still:screen-change", (event) => {
+    if (event.detail?.target !== "focus") cancelImmersion();
+    else if (canImmerseNow()) wakeImmersionControls();
+  });
   if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
   requestAnimationFrame(updateFocusFit);
   document.addEventListener("dblclick", (event) => { event.preventDefault(); }, { passive: false });
@@ -2705,7 +3424,7 @@
     const dialog = document.getElementById('premiumDialog');
     if (dialog && dialog.open) return false;
     if (!targetEl) return true;
-    const scrollStrip = targetEl.closest('.subject-choices, .duration-row');
+    const scrollStrip = targetEl.closest('.subject-choices, .duration-row, .pomodoro-row, .stopwatch-lap-row');
     if (scrollStrip && scrollStrip.scrollWidth > scrollStrip.clientWidth + 1) return false;
     if (targetEl.closest('input, textarea, select, option, .start-btn, .duration-preset-item, .floating-nav')) return false;
     return true;
