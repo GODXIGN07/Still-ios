@@ -168,7 +168,7 @@
       "내쉬기": "Exhale",
       "초": "s",
       "이 기기에 저장된 집중 기록과 과목을 모두 초기화할까요?": "Reset all saved focus records, subjects, and Focus Footprint artwork on this device?",
-      "집중 전 잠깐의 심호흡은 집중력을 최대 60%까지 향상시킨다는 연구결과가 있어요.": "Studies suggest a brief deep breath before focusing can boost focus by up to 60%.",
+      "집중 전 잠깐의 심호흡은 집중력을 최대 60%까지\n향상시킨다는 연구결과가 있어요.": "Studies suggest a brief deep breath before focusing can boost focus by up to 60%.",
       "'집중 시작' 버튼을 꾹 누르면 잠깐의 심호흡이 가능해요.": "Press and hold 'Start focusing' to begin a short breathing guide.",
       "심호흡하는 도중에 스킵할 수 있어요.": "You can skip the breathing exercise at any time.",
       "좋아요! 첫 5분을 해냈어요. 이 흐름을 이어가세요.": "Nice! First 5 minutes done. Keep this rhythm going.",
@@ -252,7 +252,7 @@
       "내쉬기": "吐く",
       "초": "秒",
       "이 기기에 저장된 집중 기록과 과목을 모두 초기화할까요?": "この端末に保存された集中記録・科目・Focus Footprint作品をすべてリセットしますか？",
-      "집중 전 잠깐의 심호흡은 집중력을 최대 60%까지 향상시킨다는 연구결과가 있어요.": "集中前の短い深呼吸は、集中力を最大60%高めるという研究結果があります。",
+      "집중 전 잠깐의 심호흡은 집중력을 최대 60%까지\n향상시킨다는 연구결과가 있어요.": "集中前の短い深呼吸は、集中力を最大60%高めるという研究結果があります。",
       "'집중 시작' 버튼을 꾹 누르면 잠깐의 심호흡이 가능해요.": "「集中を始める」ボタンを長押しすると、短い深呼吸を行えます。",
       "심호흡하는 도중에 스킵할 수 있어요.": "深呼吸の途中でもいつでもスキップできます。",
       "좋아요! 첫 5분을 해냈어요. 이 흐름을 이어가세요.": "いいですね！最初の5分を達成しました。この流れを続けましょう。",
@@ -336,7 +336,7 @@
       "내쉬기": "呼气",
       "초": "秒",
       "이 기기에 저장된 집중 기록과 과목을 모두 초기화할까요?": "要重置此设备上保存的所有专注记录、科目及 Focus Footprint 作品吗？",
-      "집중 전 잠깐의 심호흡은 집중력을 최대 60%까지 향상시킨다는 연구결과가 있어요.": "研究表明，专注前短暂的深呼吸最多可将专注力提升 60%。",
+      "집중 전 잠깐의 심호흡은 집중력을 최대 60%까지\n향상시킨다는 연구결과가 있어요.": "研究表明，专注前短暂的深呼吸最多可将专注力提升 60%。",
       "'집중 시작' 버튼을 꾹 누르면 잠깐의 심호흡이 가능해요.": "长按“开始专注”按钮即可进行短暂的深呼吸引导。",
       "심호흡하는 도중에 스킵할 수 있어요.": "深呼吸过程中可随时跳过。",
       "좋아요! 첫 5분을 해냈어요. 이 흐름을 이어가세요.": "太棒了！已完成前 5 分钟，继续保持这个节奏。",
@@ -678,7 +678,8 @@
       surfaceClipId: "moonSurfaceClip",
       ringId: "timerProgress"
     });
-    const captions = amount < 0.04 ? (sessionActive && mode === "timer" ? "초승달처럼 집중이 차오르고 있어요" : "새로운 집중을 시작해요") : amount < 0.38 ? "초승달처럼 집중이 차오르고 있어요" : amount < 0.62 ? "반달을 지나고 있어요" : amount < 0.96 ? "보름달을 향해 가고 있어요" : "보름달처럼 꽉 채웠어요";
+    const isIdle = !sessionActive && timerInterval === null && breathingStartedAt === null && !breathingPaused;
+    const captions = isIdle ? "새로운 집중을 시작해요" : amount < 0.04 ? (sessionActive && mode === "timer" ? "초승달처럼 집중이 차오르고 있어요" : "새로운 집중을 시작해요") : amount < 0.38 ? "초승달처럼 집중이 차오르고 있어요" : amount < 0.62 ? "반달을 지나고 있어요" : amount < 0.96 ? "보름달을 향해 가고 있어요" : "보름달처럼 꽉 채웠어요";
     let caption = captions;
     if (mode === "stopwatch") {
       const elapsed = currentElapsedSeconds();
@@ -738,7 +739,7 @@
       shown = currentElapsedSeconds();
       const hours = Math.floor(shown / 3600), mins = Math.floor((shown % 3600) / 60), secs = shown % 60;
       $("timerDisplay").textContent = hours > 0 ? `${String(hours).padStart(2,"0")}:${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}` : `${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
-      updateMoon((shown % 3600) / 3600);
+      updateMoon(!sessionActive && timerInterval === null && breathingStartedAt === null && !breathingPaused ? 1 : (shown % 3600) / 3600);
     }
     document.title = `${$("timerDisplay").textContent} · still.`;
   }
@@ -1220,6 +1221,10 @@
     $("startText").textContent = translateText(mode === "timer" ? "집중 시작" : "스톱워치 시작");
     $("resetBtn").setAttribute("aria-label", translateText(mode === "timer" ? "타이머 초기화" : "스톱워치 초기화"));
     resetTimer(); updateStatus(mode === "timer" ? "집중할 준비가 됐어요" : "스톱워치 준비 완료");
+    if (mode === "timer" && $("moonCaption")) {
+      lastMoonCaption = "";
+      $("moonCaption").textContent = translateText(idleBreathingTips[idleTipIndex]);
+    }
   }
   function makeNoiseBuffer(ctx, seconds = 8, color = "white") {
     const length = Math.floor(ctx.sampleRate * seconds);
@@ -1519,7 +1524,7 @@
   }
 
   const idleBreathingTips = [
-    "집중 전 잠깐의 심호흡은 집중력을 최대 60%까지 향상시킨다는 연구결과가 있어요.",
+    "집중 전 잠깐의 심호흡은 집중력을 최대 60%까지\n향상시킨다는 연구결과가 있어요.",
     "'집중 시작' 버튼을 꾹 누르면 잠깐의 심호흡이 가능해요.",
     "심호흡하는 도중에 스킵할 수 있어요."
   ];

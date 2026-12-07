@@ -362,13 +362,14 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
   margin-top:9px;
   font-size:12px;
   line-height:1.45;
-  height:35px;
-  min-height:35px;
+  height:36px;
+  min-height:36px;
   max-width:310px;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
+  white-space:pre-line;
   overflow:hidden;
 }
 .focus-card .breath-message{
