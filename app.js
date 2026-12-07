@@ -1523,6 +1523,8 @@
     const subject = { id: `subject-${Date.now()}-${Math.random().toString(36).slice(2,7)}`, name: clean };
     state.subjects.push(subject); selectedSubjectId = subject.id; saveState(); renderSubjectSelect(); updateStats();
     $("subjectNameInput").value = ""; $("subjectForm").hidden = true; $("addSubjectBtn").setAttribute("aria-expanded", "false"); showToast(formatAddedSubjectToast(clean));
+    const activeChip = $("subjectChoices")?.querySelector(".subject-choice.active");
+    activeChip?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
   }
 
   const idleBreathingTips = [
@@ -1720,9 +1722,11 @@
     });
     if (typeof window.stillUpdateFocusFit === "function") requestAnimationFrame(window.stillUpdateFocusFit);
   }
+  $("addDurationPresetBtn").addEventListener("click", () => {
+    $("customDurationForm").hidden = !$("customDurationForm").hidden;
+    if (!$("customDurationForm").hidden) $("presetNameInput")?.focus();
+  });
   $("durationRow").addEventListener("click", event => {
-    const add = event.target.closest("#addDurationPresetBtn");
-    if (add) { $("customDurationForm").hidden = !$("customDurationForm").hidden; return; }
     const btn = event.target.closest("[data-preset-minutes]");
     if (btn) selectDuration(Number(btn.dataset.presetMinutes), formatDurationLabel(Number(btn.dataset.presetMinutes)), false);
   });
@@ -1737,6 +1741,8 @@
     if (existing >= 0) customPresets[existing] = preset; else customPresets.push(preset);
     try { localStorage.setItem(PRESET_KEY, JSON.stringify(customPresets)); } catch {}
     renderCustomPresets(); selectDuration(minutes, name, Boolean(enteredName));
+    const newlyAddedBtn = $("customPresetRow")?.querySelector(`.duration-btn[data-preset-name="${CSS.escape(name)}"]`);
+    newlyAddedBtn?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
     $("presetNameInput").value = ""; $("presetMinutesInput").value = ""; $("customDurationForm").hidden = true;
   });
   renderCustomPresets();
@@ -2022,6 +2028,8 @@
     const dialog = document.getElementById('premiumDialog');
     if (dialog && dialog.open) return false;
     if (!targetEl) return true;
+    const scrollStrip = targetEl.closest('.subject-choices, .duration-row');
+    if (scrollStrip && scrollStrip.scrollWidth > scrollStrip.clientWidth + 1) return false;
     if (targetEl.closest('input, textarea, select, option, .start-btn, .duration-preset-item, .floating-nav')) return false;
     return true;
   }
