@@ -307,10 +307,15 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
   margin-bottom:8px;
 }
 .subject-block .section-heading{
-  margin-bottom:7px;
+  margin-bottom:8px;
 }
 .subject-block .section-heading h3{
-  font-size:15.5px;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-0.4px;
+}
+.subject-block .section-heading .tiny{
+  font-size:11px;
 }
 .subject-row{
   display:flex;
@@ -339,8 +344,8 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
 .subject-choice{
   flex:0 0 auto;
   white-space:nowrap;
-  padding:7px 14px;
-  font-size:12px;
+  padding:7.5px 15px;
+  font-size:13px;
 }
 .subject-add-round{
   flex:0 0 32px;
