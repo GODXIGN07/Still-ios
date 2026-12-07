@@ -1737,7 +1737,8 @@
       const animateIntroMoon = (now) => {
         if (intro.hidden) return;
         const t = Math.min(1, (now - animStart) / animDuration);
-        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        // Quartic ease-in-out: starts gently, accelerates strongly through the middle, and settles softly.
+        const eased = t < 0.5 ? 8 * Math.pow(t, 4) : 1 - Math.pow(-2 * t + 2, 4) / 2;
         updateIntroMoon(eased);
         if (t < 1) {
           requestAnimationFrame(animateIntroMoon);
@@ -1823,17 +1824,28 @@
 })();
 
 
-// v51 bottom floating navigation
+// v51 bottom floating navigation + horizontal swipe between screens
 (() => {
   const nav = document.querySelector('.floating-nav');
   if (!nav) return;
   const buttons = [...nav.querySelectorAll('[data-target]')];
   const screens = [...document.querySelectorAll('.app-screen[data-screen]')];
-  function showScreen(target) {
+  const screenOrder = buttons.map(b => b.dataset.target);
+  let currentTarget = 'focus';
+
+  function showScreen(target, direction = 0) {
+    if (!screenOrder.includes(target)) return;
+    const prevIndex = screenOrder.indexOf(currentTarget);
+    const nextIndex = screenOrder.indexOf(target);
+    const effectiveDir = direction || (nextIndex > prevIndex ? 1 : nextIndex < prevIndex ? -1 : 0);
+    currentTarget = target;
     document.body.dataset.activeScreen = target;
     screens.forEach(screen => {
       const active = screen.dataset.screen === target;
+      screen.classList.remove('is-slide-next', 'is-slide-prev');
       screen.classList.toggle('active', active);
+      if (active && effectiveDir > 0) screen.classList.add('is-slide-next');
+      else if (active && effectiveDir < 0) screen.classList.add('is-slide-prev');
       screen.setAttribute('aria-hidden', String(!active));
     });
     buttons.forEach(button => {
@@ -1849,5 +1861,55 @@
     }
   }
   buttons.forEach(button => button.addEventListener('click', () => showScreen(button.dataset.target)));
+
+  let swipeStartX = 0;
+  let swipeStartY = 0;
+  let swipeTracking = false;
+  let swipeCancelled = false;
+
+  function canStartSwipe(targetEl) {
+    const intro = document.getElementById('introScreen');
+    if (intro && !intro.hidden) return false;
+    const dialog = document.getElementById('premiumDialog');
+    if (dialog && dialog.open) return false;
+    if (!targetEl) return true;
+    if (targetEl.closest('input, textarea, select, option, .start-btn, .duration-preset-item, .floating-nav')) return false;
+    return true;
+  }
+
+  document.addEventListener('touchstart', (event) => {
+    if (event.touches.length !== 1) { swipeTracking = false; return; }
+    if (!canStartSwipe(event.target)) { swipeTracking = false; return; }
+    swipeStartX = event.touches[0].clientX;
+    swipeStartY = event.touches[0].clientY;
+    swipeTracking = true;
+    swipeCancelled = false;
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (event) => {
+    if (!swipeTracking || swipeCancelled || event.touches.length !== 1) return;
+    const dx = event.touches[0].clientX - swipeStartX;
+    const dy = event.touches[0].clientY - swipeStartY;
+    if (Math.abs(dy) > 22 && Math.abs(dy) > Math.abs(dx)) {
+      swipeCancelled = true;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', (event) => {
+    if (!swipeTracking || swipeCancelled || event.changedTouches.length !== 1) {
+      swipeTracking = false;
+      return;
+    }
+    swipeTracking = false;
+    const dx = event.changedTouches[0].clientX - swipeStartX;
+    const dy = event.changedTouches[0].clientY - swipeStartY;
+    if (Math.abs(dx) < 54 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const idx = screenOrder.indexOf(currentTarget);
+    if (dx < 0 && idx < screenOrder.length - 1) showScreen(screenOrder[idx + 1], 1);
+    else if (dx > 0 && idx > 0) showScreen(screenOrder[idx - 1], -1);
+  }, { passive: true });
+
+  document.addEventListener('touchcancel', () => { swipeTracking = false; }, { passive: true });
+
   showScreen('focus');
 })();
