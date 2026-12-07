@@ -401,6 +401,12 @@
     if (currentLanguage === "zh") return `要删除“${name}”时长按钮吗？`;
     return `'${name}' 시간 버튼을 삭제할까요?`;
   }
+  function formatDeleteLapConfirm(label) {
+    if (currentLanguage === "en") return `Delete lap '${label}'?`;
+    if (currentLanguage === "ja") return `「${label}」のラップ記録を削除しますか？`;
+    if (currentLanguage === "zh") return `要删除“${label}”计次记录吗？`;
+    return `'${label}' 구간 기록을 삭제할까요?`;
+  }
   function formatSoundSelectedToast(sound) {
     const label = translateText(soundNames[sound]);
     if (currentLanguage === "en") return `${label} selected`;
@@ -652,6 +658,10 @@
   }
   function deleteStopwatchLap(index) {
     if (index < 0 || index >= stopwatchLaps.length) return;
+    const target = stopwatchLaps[index];
+    const label = `#${target.index} · ${formatLapClock(target.totalSeconds)}`;
+    triggerHaptic("LIGHT");
+    if (!window.confirm(formatDeleteLapConfirm(label))) return;
     stopwatchLaps.splice(index, 1);
     let prevTotal = 0;
     stopwatchLaps = stopwatchLaps.map((lap, idx) => {
@@ -661,7 +671,6 @@
       return { index: idx + 1, totalSeconds, splitSeconds };
     });
     renderStopwatchLaps(false);
-    triggerHaptic("LIGHT");
     showToast(translateText("구간 기록을 삭제했어요."));
   }
   function syncChipRowFade(row) {
