@@ -430,7 +430,7 @@
     const clearDurationBtn = $("clearDurationBtn");
     if (clearDurationBtn) clearDurationBtn.textContent = translateText("시간 초기화");
     updateDurationTotal();
-    if ($("durationTotal")) $("durationTotal").hidden = mode === "stopwatch";
+    if (typeof syncModeDurationVisibility === "function") syncModeDurationVisibility();
     if ($("sessionLabel")) $("sessionLabel").textContent = translateText(mode === "stopwatch" ? "스톱워치" : "집중 세션");
     if ($("modeHint")) $("modeHint").textContent = translateText(mode === "timer" ? "타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요." : "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.");
     if ($("startText")) {
@@ -463,7 +463,16 @@
     if (typeof updateStats === "function") updateStats();
     if (typeof updateSoundUi === "function") updateSoundUi();
     if (typeof window.stillUpdateFocusFit === "function") requestAnimationFrame(window.stillUpdateFocusFit);
-    if(persist) try{localStorage.setItem(LANGUAGE_KEY,chosen)}catch{}
+    if(persist) {
+      try{localStorage.setItem(LANGUAGE_KEY,chosen)}catch{}
+      const languageChangedMessages = {
+        ko: "언어를 한국어로 변경했어요.",
+        en: "Language changed to English.",
+        ja: "言語を日本語に変更しました。",
+        zh: "已将语言更改为中文。"
+      };
+      if (typeof showToast === "function") showToast(languageChangedMessages[chosen] || languageChangedMessages.ko);
+    }
     window.dispatchEvent(new CustomEvent("still:language-change", { detail: { language: chosen } }));
     // Re-apply the exact theme that was active before translating the interface.
     // This also repairs any stale theme button/body state without falling back to Sage.
@@ -1148,6 +1157,14 @@
     if (mode === "timer") remainingSeconds = selectedMinutes * 60; else stopwatchBaseSeconds = 0;
     updateTimerDisplay(); updateStatus("세션을 기록했어요"); showToast(translateText("공부 시간을 저장했어요. 잘했어요!"));
   }
+  function syncModeDurationVisibility() {
+    const wrap = $("durationControlsWrap");
+    if (!wrap) return;
+    const isTimer = mode === "timer";
+    wrap.classList.toggle("is-stopwatch-hidden", !isTimer);
+    wrap.setAttribute("aria-hidden", String(!isTimer));
+    wrap.querySelectorAll("button, input").forEach(el => { el.disabled = !isTimer; });
+  }
   function setMode(nextMode) {
     if (breathingStartedAt !== null || breathingPaused) { showToast(translateText("심호흡을 마치거나 건너뛴 뒤 모드를 바꿔 주세요.")); return; }
     if (timerInterval !== null) { showToast(translateText("모드를 바꾸려면 먼저 일시정지해 주세요.")); return; }
@@ -1157,8 +1174,7 @@
     $("stopwatchModeBtn").classList.toggle("active", mode === "stopwatch");
     $("timerModeBtn").setAttribute("aria-pressed", String(mode === "timer"));
     $("stopwatchModeBtn").setAttribute("aria-pressed", String(mode === "stopwatch"));
-    $("durationRow").hidden = mode !== "timer";
-    $("durationTotal").hidden = mode !== "timer";
+    syncModeDurationVisibility();
     $("sessionLabel").textContent = translateText(mode === "timer" ? "집중 세션" : "스톱워치");
     $("modeHint").textContent = translateText(mode === "timer" ? "타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요." : "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.");
     $("startText").textContent = translateText(mode === "timer" ? "집중 시작" : "스톱워치 시작");
