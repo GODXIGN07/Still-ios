@@ -1385,7 +1385,7 @@
     const prevTheme = activeThemeName;
     activeThemeName = chosen;
     document.body.dataset.theme = chosen;
-    document.querySelectorAll("[data-theme]").forEach(button => {
+    document.querySelectorAll("button[data-theme]").forEach(button => {
       const active = button.dataset.theme === chosen;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
@@ -1640,7 +1640,7 @@
   updateDurationTotal();
   document.querySelectorAll(".sound-card").forEach(card => card.addEventListener("click", () => chooseSound(card.dataset.sound)));
   $("soundToggleBtn").addEventListener("click", () => soundOn ? stopSound() : startSound());
-  document.querySelectorAll("[data-theme]").forEach(button => button.addEventListener("click", () => applyTheme(button.dataset.theme, true)));
+  document.querySelectorAll("button[data-theme]").forEach(button => button.addEventListener("click", () => applyTheme(button.dataset.theme, true)));
   $("volumeSlider").addEventListener("input", () => {
     const volume = Number($("volumeSlider").value); $("volumeValue").textContent = `${volume}%`;
     if (selectedSound === "rain" && soundOn && rainGain && audioCtx) { rainGain.gain.setTargetAtTime((volume / 100) * soundConfig.rain.gain, audioCtx.currentTime, 0.08); }
