@@ -66,9 +66,9 @@
   Object.assign(extraTranslations.ja, missingTranslations.ja);
   Object.assign(extraTranslations.zh, missingTranslations.zh);
   const stopwatchTranslations = {
-    en: {"스톱워치 시작":"Start stopwatch", "스톱워치 준비 완료":"Stopwatch ready", "구간 기록":"Lap", "스톱워치 구간 기록":"Stopwatch lap records", "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.":"Press the stop button to finish and save a stopwatch session. Study time is tracked while it runs.", "타이머 초기화":"Reset timer", "스톱워치 초기화":"Reset stopwatch", "시간 초기화":"Time reset", "세션을 종료했어요":"Session ended", "세션을 기록했어요":"Session saved", "30초 이하의 기록은 저장하지 않았어요.":"Sessions of 30 seconds or less are not saved.", "기록할 공부 시간이 없어요.":"There is no study time to save.", "공부 시간을 저장했어요. 잘했어요!":"Study time saved. Well done!", "진행 중인 세션을 먼저 종료하거나 초기화해 주세요.":"Finish or reset the current session first.", "모드를 바꾸려면 먼저 일시정지해 주세요.":"Pause before switching modes.", "시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.":"Reset the current session before changing the duration.", "한 시간의 집중을 채웠어요 · 다음 달 주기로 이어져요":"One hour of focus completed · continuing into the next lunar cycle"},
-    ja: {"스톱워치 시작":"ストップウォッチを開始", "스톱워치 준비 완료":"ストップウォッチの準備完了", "구간 기록":"ラップ", "스톱워치 구간 기록":"ストップウォッチのラップ記録", "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.":"停止ボタンを押すと計測を終了して記録します。計測中も学習時間は記録されます。", "타이머 초기화":"タイマーをリセット", "스톱워치 초기화":"ストップウォッチをリセット", "시간 초기화":"時間をリセット", "세션을 종료했어요":"セッションを終了しました", "세션을 기록했어요":"セッションを記録しました", "30초 이하의 기록은 저장하지 않았어요.":"30秒以下のセッションは保存されません。", "기록할 공부 시간이 없어요.":"記録する学習時間がありません。", "공부 시간을 저장했어요. 잘했어요!":"学習時間を保存しました。お疲れさま！", "진행 중인 세션을 먼저 종료하거나 초기화해 주세요.":"進行中のセッションを終了またはリセットしてください。", "모드를 바꾸려면 먼저 일시정지해 주세요.":"モードを切り替える前に一時停止してください。", "시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.":"時間を変更する前に現在のセッションをリセットしてください。", "한 시간의 집중을 채웠어요 · 다음 달 주기로 이어져요":"1時間の集中を達成しました · 次の月のサイクルへ続きます"},
-    zh: {"스톱워치 시작":"开始秒表", "스톱워치 준비 완료":"秒表已准备就绪", "구간 기록":"计次", "스톱워치 구간 기록":"秒表计次记录", "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.":"点击停止按钮结束并保存计时。计时过程中也会累计学习时长。", "타이머 초기화":"重置计时器", "스톱워치 초기화":"重置秒表", "시간 초기화":"时间已重置", "세션을 종료했어요":"时段已结束", "세션을 기록했어요":"时段已记录", "30초 이하의 기록은 저장하지 않았어요.":"少于或等于30秒的时段不会保存。", "기록할 공부 시간이 없어요.":"没有可保存的学习时长。", "공부 시간을 저장했어요. 잘했어요!":"学习时长已保存，做得好！", "진행 중인 세션을 먼저 종료하거나 초기화해 주세요.":"请先结束或重置当前时段。", "모드를 바꾸려면 먼저 일시정지해 주세요.":"请先暂停，再切换模式。", "시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.":"更改时长前，请先重置当前时段。", "한 시간의 집중을 채웠어요 · 다음 달 주기로 이어져요":"已专注满一小时 · 继续进入下一个月相周期"}
+    en: {"스톱워치 시작":"Start stopwatch", "스톱워치 준비 완료":"Stopwatch ready", "구간 기록":"Lap", "스톱워치 구간 기록":"Stopwatch lap records", "구간 기록을 삭제했어요.":"Lap record deleted.", "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.":"Press the stop button to finish and save a stopwatch session. Study time is tracked while it runs.", "타이머 초기화":"Reset timer", "스톱워치 초기화":"Reset stopwatch", "시간 초기화":"Time reset", "세션을 종료했어요":"Session ended", "세션을 기록했어요":"Session saved", "30초 이하의 기록은 저장하지 않았어요.":"Sessions of 30 seconds or less are not saved.", "기록할 공부 시간이 없어요.":"There is no study time to save.", "공부 시간을 저장했어요. 잘했어요!":"Study time saved. Well done!", "진행 중인 세션을 먼저 종료하거나 초기화해 주세요.":"Finish or reset the current session first.", "모드를 바꾸려면 먼저 일시정지해 주세요.":"Pause before switching modes.", "시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.":"Reset the current session before changing the duration.", "한 시간의 집중을 채웠어요 · 다음 달 주기로 이어져요":"One hour of focus completed · continuing into the next lunar cycle"},
+    ja: {"스톱워치 시작":"ストップウォッチを開始", "스톱워치 준비 완료":"ストップウォッチの準備完了", "구간 기록":"ラップ", "스톱워치 구간 기록":"ストップウォッチのラップ記録", "구간 기록을 삭제했어요.":"ラップ記録を削除しました。", "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.":"停止ボタンを押すと計測を終了して記録します。計測中も学習時間は記録されます。", "타이머 초기화":"タイマーをリセット", "스톱워치 초기화":"ストップウォッチをリセット", "시간 초기화":"時間をリセット", "세션을 종료했어요":"セッションを終了しました", "세션을 기록했어요":"セッションを記録しました", "30초 이하의 기록은 저장하지 않았어요.":"30秒以下のセッションは保存されません。", "기록할 공부 시간이 없어요.":"記録する学習時間がありません。", "공부 시간을 저장했어요. 잘했어요!":"学習時間を保存しました。お疲れさま！", "진행 중인 세션을 먼저 종료하거나 초기화해 주세요.":"進行中のセッションを終了またはリセットしてください。", "모드를 바꾸려면 먼저 일시정지해 주세요.":"モードを切り替える前に一時停止してください。", "시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.":"時間を変更する前に現在のセッションをリセットしてください。", "한 시간의 집중을 채웠어요 · 다음 달 주기로 이어져요":"1時間の集中を達成しました · 次の月のサイクルへ続きます"},
+    zh: {"스톱워치 시작":"开始秒表", "스톱워치 준비 완료":"秒表已准备就绪", "구간 기록":"计次", "스톱워치 구간 기록":"秒表计次记录", "구간 기록을 삭제했어요.":"已删除计次记录。", "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.":"点击停止按钮结束并保存计时。计时过程中也会累计学习时长。", "타이머 초기화":"重置计时器", "스톱워치 초기화":"重置秒表", "시간 초기화":"时间已重置", "세션을 종료했어요":"时段已结束", "세션을 기록했어요":"时段已记录", "30초 이하의 기록은 저장하지 않았어요.":"少于或等于30秒的时段不会保存。", "기록할 공부 시간이 없어요.":"没有可保存的学习时长。", "공부 시간을 저장했어요. 잘했어요!":"学习时长已保存，做得好！", "진행 중인 세션을 먼저 종료하거나 초기화해 주세요.":"请先结束或重置当前时段。", "모드를 바꾸려면 먼저 일시정지해 주세요.":"请先暂停，再切换模式。", "시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.":"更改时长前，请先重置当前时段。", "한 시간의 집중을 채웠어요 · 다음 달 주기로 이어져요":"已专注满一小时 · 继续进入下一个月相周期"}
   };
   // Explicit stopwatch UI copy: keep these exact Korean source strings available
   // to every language, including status text refreshed after a language switch.
@@ -613,21 +613,59 @@
     if (!btn) return;
     btn.disabled = !canRecordStopwatchLap();
   }
-  function renderStopwatchLaps() {
+  function deleteStopwatchLap(index) {
+    if (index < 0 || index >= stopwatchLaps.length) return;
+    stopwatchLaps.splice(index, 1);
+    let prevTotal = 0;
+    stopwatchLaps = stopwatchLaps.map((lap, idx) => {
+      const totalSeconds = Math.max(0, Number(lap.totalSeconds) || 0);
+      const splitSeconds = Math.max(0, totalSeconds - prevTotal);
+      prevTotal = totalSeconds;
+      return { index: idx + 1, totalSeconds, splitSeconds };
+    });
+    renderStopwatchLaps(false);
+    triggerHaptic("LIGHT");
+    showToast(translateText("구간 기록을 삭제했어요."));
+  }
+  function renderStopwatchLaps(scrollToLatest = true) {
     const row = $("stopwatchLapRow");
     if (!row) return;
+    const prevScrollLeft = row.scrollLeft;
     row.replaceChildren();
     stopwatchLaps.forEach((lap, idx) => {
-      const chip = document.createElement("span");
+      const chip = document.createElement("button");
+      chip.type = "button";
       chip.className = "stopwatch-lap-chip" + (idx === stopwatchLaps.length - 1 ? " is-latest" : "");
       const totalStr = formatLapClock(lap.totalSeconds);
       const splitStr = formatLapClock(lap.splitSeconds);
       chip.textContent = lap.index > 1 ? `#${lap.index} · ${totalStr} (+${splitStr})` : `#${lap.index} · ${totalStr}`;
+      let holdTimer = null;
+      let pressX = 0;
+      let pressY = 0;
+      const cancelHold = () => {
+        if (holdTimer !== null) { clearTimeout(holdTimer); holdTimer = null; }
+      };
+      chip.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        pressX = event.clientX;
+        pressY = event.clientY;
+        cancelHold();
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          deleteStopwatchLap(idx);
+        }, 750);
+      });
+      chip.addEventListener("pointermove", (event) => {
+        if (holdTimer === null) return;
+        if (Math.hypot(event.clientX - pressX, event.clientY - pressY) > 10) cancelHold();
+      });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(type => chip.addEventListener(type, cancelHold));
+      chip.addEventListener("contextmenu", (event) => event.preventDefault());
       row.appendChild(chip);
     });
     const latestChip = row.lastElementChild;
     if (latestChip) {
-      row.scrollLeft = row.scrollWidth;
+      row.scrollLeft = scrollToLatest ? row.scrollWidth : prevScrollLeft;
     }
     updateStopwatchLapUi();
   }

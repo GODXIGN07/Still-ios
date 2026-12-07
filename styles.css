@@ -579,6 +579,10 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
   font-weight:700;
   font-variant-numeric:tabular-nums;
   line-height:1.2;
+  touch-action:pan-x pan-y;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
 }
 .focus-card .stopwatch-lap-chip.is-latest{
   background:var(--theme-selected);
