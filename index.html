@@ -7,7 +7,7 @@
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20261207">
+  <link rel="stylesheet" href="styles.css?v=20261207b">
 </head>
 <body data-theme="sand" data-active-screen="focus">
   <section id="introScreen" class="intro-screen" aria-label="시작 화면">
@@ -129,21 +129,23 @@
           <button id="startBtn" class="start-btn" type="button"><span id="startIcon">▶</span> <span id="startText">집중 시작</span></button>
           <button id="skipBtn" class="icon-btn" type="button" aria-label="세션 종료 및 기록">■</button>
         </div>
-        <div class="duration-total" id="durationTotal" aria-live="polite">선택한 시간 · 0분</div>
-        <div id="durationRow" class="duration-row" aria-label="집중 시간 선택">
-          <button class="duration-btn" data-preset-minutes="5" type="button">5분</button>
-          <button class="duration-btn" data-preset-minutes="10" type="button">10분</button>
-          <button class="duration-btn" data-preset-minutes="30" type="button">30분</button>
-          <button class="duration-btn" data-preset-minutes="60" type="button">60분</button>
-          <button id="addDurationPresetBtn" class="duration-add-btn" type="button" aria-label="사용자 지정 시간 추가">＋</button>
+        <div class="duration-block">
+          <div class="duration-total" id="durationTotal" aria-live="polite">선택한 시간 · 0분</div>
+          <div id="durationRow" class="duration-row" aria-label="집중 시간 선택">
+            <button class="duration-btn" data-preset-minutes="5" type="button">5분</button>
+            <button class="duration-btn" data-preset-minutes="10" type="button">10분</button>
+            <button class="duration-btn" data-preset-minutes="30" type="button">30분</button>
+            <button class="duration-btn" data-preset-minutes="60" type="button">60분</button>
+            <button id="addDurationPresetBtn" class="duration-add-btn" type="button" aria-label="사용자 지정 시간 추가">＋</button>
+          </div>
+          <form id="customDurationForm" class="custom-duration-form" hidden>
+            <input id="presetNameInput" type="text" maxlength="20" placeholder="시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요." aria-label="시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요.">
+            <input id="presetMinutesInput" type="number" min="1" max="600" placeholder="분" aria-label="시간(분)" required>
+            <button class="subject-add-btn" type="submit">버튼 만들기</button>
+          </form>
+          <div id="customPresetRow" class="duration-row custom-preset-row" aria-label="사용자 지정 시간"></div>
+          <p id="modeHint" class="mode-hint">타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요.</p>
         </div>
-        <form id="customDurationForm" class="custom-duration-form" hidden>
-          <input id="presetNameInput" type="text" maxlength="20" placeholder="시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요." aria-label="시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요.">
-          <input id="presetMinutesInput" type="number" min="1" max="600" placeholder="분" aria-label="시간(분)" required>
-          <button class="subject-add-btn" type="submit">버튼 만들기</button>
-        </form>
-        <div id="customPresetRow" class="duration-row custom-preset-row" aria-label="사용자 지정 시간"></div>
-        <p id="modeHint" class="mode-hint">타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요.</p>
       </div>
     </section>
 
@@ -271,7 +273,7 @@
     <button id="premiumOkayBtn" class="start-btn full-width" type="button">알겠어요</button>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261207"></script>
-  <script src="footprint.js?v=20261207"></script>
+  <script src="app.js?v=20261207b"></script>
+  <script src="footprint.js?v=20261207b"></script>
 </body>
 </html>
