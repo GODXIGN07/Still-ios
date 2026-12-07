@@ -1858,12 +1858,24 @@
     const syncIntroMoonPosition = () => {
       if (intro.hidden) return;
       const targetOrbit = document.querySelector("#moonStage .moon-orbit");
-      if (!targetOrbit) return;
+      const introOrbit = intro.querySelector(".intro-moon-orbit");
+      if (!targetOrbit || !introOrbit) return;
       const rect = targetOrbit.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
+      const screenRect = intro.getBoundingClientRect();
+      const targetCenterX = rect.left + rect.width / 2;
+      const nextTop = rect.top - screenRect.top;
+      const nextCenterX = targetCenterX - screenRect.left;
       intro.style.setProperty("--intro-moon-size", `${rect.width}px`);
-      intro.style.setProperty("--intro-moon-top", `${rect.top}px`);
-      intro.style.setProperty("--intro-moon-center-x", `${rect.left + rect.width / 2}px`);
+      intro.style.setProperty("--intro-moon-top", `${nextTop}px`);
+      intro.style.setProperty("--intro-moon-center-x", `${nextCenterX}px`);
+
+      const actual = introOrbit.getBoundingClientRect();
+      const actualCenterX = actual.left + actual.width / 2;
+      const dy = rect.top - actual.top;
+      const dx = targetCenterX - actualCenterX;
+      if (Math.abs(dy) > 0.2) intro.style.setProperty("--intro-moon-top", `${nextTop + dy}px`);
+      if (Math.abs(dx) > 0.2) intro.style.setProperty("--intro-moon-center-x", `${nextCenterX + dx}px`);
     };
     window.stillSyncIntroMoon = syncIntroMoonPosition;
     syncIntroMoonPosition();
@@ -1881,6 +1893,10 @@
     window.addEventListener("load", syncIntroMoonPosition);
     window.addEventListener("resize", syncIntroMoonPosition);
     window.addEventListener("scroll", syncIntroMoonPosition, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncIntroMoonPosition);
+      window.visualViewport.addEventListener("scroll", syncIntroMoonPosition);
+    }
 
     const updateIntroMoon = (progress) => renderMoonPhaseVisual({
       progress,
@@ -1899,6 +1915,10 @@
       window.removeEventListener("load", syncIntroMoonPosition);
       window.removeEventListener("resize", syncIntroMoonPosition);
       window.removeEventListener("scroll", syncIntroMoonPosition);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener("resize", syncIntroMoonPosition);
+        window.visualViewport.removeEventListener("scroll", syncIntroMoonPosition);
+      }
       if (moonResizeObserver) { moonResizeObserver.disconnect(); moonResizeObserver = null; }
       intro.classList.add("is-dismissing");
       const finish = () => {
@@ -1939,8 +1959,10 @@
           revealed += 1;
         }
         if (t < 1) {
+          syncIntroMoonPosition();
           requestAnimationFrame(animateIntroMoon);
         } else {
+          syncIntroMoonPosition();
           setTimeout(dismissIntro, 200);
         }
       };
