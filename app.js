@@ -1797,6 +1797,7 @@
     if (document.documentElement.scrollHeight > window.innerHeight + 2) {
       document.body.classList.add("focus-compact");
     }
+    if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
   }
   window.stillUpdateFocusFit = updateFocusFit;
   window.addEventListener("resize", updateFocusFit);
@@ -1864,11 +1865,20 @@
       intro.style.setProperty("--intro-moon-top", `${rect.top}px`);
       intro.style.setProperty("--intro-moon-center-x", `${rect.left + rect.width / 2}px`);
     };
+    window.stillSyncIntroMoon = syncIntroMoonPosition;
     syncIntroMoonPosition();
     requestAnimationFrame(syncIntroMoonPosition);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(syncIntroMoonPosition).catch(() => {});
     }
+    let moonResizeObserver = null;
+    const targetOrbitEl = document.querySelector("#moonStage .moon-orbit");
+    if (typeof ResizeObserver === "function" && targetOrbitEl) {
+      moonResizeObserver = new ResizeObserver(syncIntroMoonPosition);
+      moonResizeObserver.observe(targetOrbitEl);
+      moonResizeObserver.observe(document.body);
+    }
+    window.addEventListener("load", syncIntroMoonPosition);
     window.addEventListener("resize", syncIntroMoonPosition);
 
     const updateIntroMoon = (progress) => renderMoonPhaseVisual({
@@ -1882,12 +1892,16 @@
 
     function dismissIntro() {
       if (dismissed || intro.hidden) return;
+      syncIntroMoonPosition();
       dismissed = true;
+      window.removeEventListener("load", syncIntroMoonPosition);
       window.removeEventListener("resize", syncIntroMoonPosition);
+      if (moonResizeObserver) { moonResizeObserver.disconnect(); moonResizeObserver = null; }
       intro.classList.add("is-dismissing");
       const finish = () => {
         intro.hidden = true;
         intro.setAttribute("aria-hidden", "true");
+        window.stillSyncIntroMoon = null;
         updateFocusFit();
         startIdleCaptionRotation();
       };
