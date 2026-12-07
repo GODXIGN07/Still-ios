@@ -432,7 +432,6 @@
     updateDurationTotal();
     if (typeof syncModeDurationVisibility === "function") syncModeDurationVisibility();
     if ($("sessionLabel")) $("sessionLabel").textContent = translateText(mode === "stopwatch" ? "스톱워치" : "집중 세션");
-    if ($("modeHint")) $("modeHint").textContent = translateText(mode === "timer" ? "타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요." : "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.");
     if ($("startText")) {
       $("startText").textContent = breathingStartedAt !== null || breathingPaused
         ? translateText("심호흡 건너뛰기")
@@ -1218,7 +1217,6 @@
     $("stopwatchModeBtn").setAttribute("aria-pressed", String(mode === "stopwatch"));
     syncModeDurationVisibility();
     $("sessionLabel").textContent = translateText(mode === "timer" ? "집중 세션" : "스톱워치");
-    $("modeHint").textContent = translateText(mode === "timer" ? "타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요." : "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.");
     $("startText").textContent = translateText(mode === "timer" ? "집중 시작" : "스톱워치 시작");
     $("resetBtn").setAttribute("aria-label", translateText(mode === "timer" ? "타이머 초기화" : "스톱워치 초기화"));
     if (mode === "stopwatch") stopIdleCaptionRotation();
