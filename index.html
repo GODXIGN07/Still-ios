@@ -7,7 +7,7 @@
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20261210a">
+  <link rel="stylesheet" href="styles.css?v=20261211a">
 </head>
 <body data-theme="sand" data-active-screen="focus">
   <section id="introScreen" class="intro-screen" aria-label="시작 화면">
@@ -209,20 +209,34 @@
 
     <div class="app-screen" data-screen="records">
     <section class="stats-section">
-      <div class="section-heading"><div><p class="eyebrow" data-ko="작은 걸음들이 모여 큰 변화를 만듭니다." data-en="SMALL STEPS ADD UP">SMALL STEPS ADD UP</p><h3>오늘의 기록</h3></div><span class="date-label" id="todayLabel"></span></div>
+      <div class="section-heading records-heading">
+        <div><p class="eyebrow" data-ko="작은 걸음들이 모여 큰 변화를 만듭니다." data-en="SMALL STEPS ADD UP">SMALL STEPS ADD UP</p><h3 id="recordsHeadingTitle">학습 리포트</h3></div>
+        <div class="records-toolbar">
+          <div class="records-period-switch" role="group" aria-label="기록 조회 기간">
+            <button id="recordsViewToday" class="records-period-btn active" type="button" data-records-view="today" aria-pressed="true">오늘</button>
+            <button id="recordsViewWeek" class="records-period-btn" type="button" data-records-view="week" aria-pressed="false">주간</button>
+            <button id="recordsViewMonth" class="records-period-btn" type="button" data-records-view="month" aria-pressed="false">월간</button>
+          </div>
+          <div class="records-date-nav">
+            <button id="recordsPrevBtn" class="records-step-btn" type="button" aria-label="이전 기간">‹</button>
+            <span class="date-label" id="todayLabel"></span>
+            <button id="recordsNextBtn" class="records-step-btn" type="button" aria-label="다음 기간" disabled>›</button>
+          </div>
+        </div>
+      </div>
       <div class="stats-grid">
-        <div class="stat-card panel"><span class="stat-icon">◷</span><strong id="todayMinutes">0분</strong><span class="muted">오늘 집중</span></div>
-        <div class="stat-card panel"><span class="stat-icon">✓</span><strong id="sessionCount">0회</strong><span class="muted">완료 세션</span></div>
-        <div class="stat-card panel"><span class="stat-icon">✦</span><strong id="streakCount">0일</strong><span class="muted">연속 기록</span></div>
+        <div class="stat-card panel stat-card--primary"><span class="stat-icon">◷</span><strong id="todayMinutes">0분</strong><span id="recordsMetric1Label" class="muted">오늘 집중</span></div>
+        <div class="stat-card panel"><span class="stat-icon">✓</span><strong id="sessionCount">0회</strong><span id="recordsMetric2Label" class="muted">완료 세션</span></div>
+        <div class="stat-card panel"><span class="stat-icon">✦</span><strong id="streakCount">0일</strong><span id="recordsMetric3Label" class="muted">연속 기록</span></div>
       </div>
-      <div class="day-timeline panel">
-        <div class="records-title"><strong>24시간 공부 타임라인</strong><span class="tiny muted">00:00–24:00</span></div>
-        <div class="timeline-hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-        <div id="studyTimeline" class="study-timeline" role="img" aria-label="오늘 과목별 공부 시간대"></div>
+      <div class="day-timeline panel records-chart-panel">
+        <div class="records-title"><strong id="recordsChartTitle">시간대별 집중</strong><span id="recordsChartReadout" class="records-readout tiny muted">00:00–24:00</span></div>
+        <div id="recordsChartBody" class="records-chart-body">
+          <div id="studyTimeline" class="study-timeline" role="img" aria-label="시간대별 공부 막대 그래프"></div>
+        </div>
         <div id="timelineLegend" class="timeline-legend"></div>
-        <p class="tiny muted">공부한 시간만 표시돼요. 일시정지한 시간은 제외됩니다.</p>
       </div>
-      <div class="subject-records panel"><div class="records-title"><strong>과목별 누적</strong><span class="tiny muted">오늘 기록</span></div><div id="subjectRecords" class="subject-record-list"><p class="empty-record muted">아직 기록이 없어요. 첫 집중을 시작해 보세요.</p></div></div>
+      <div class="subject-records panel"><div class="records-title"><strong id="recordsSubjectTitle">과목별 비중</strong><span id="recordsSubjectMeta" class="tiny muted">오늘 기록</span></div><div id="subjectRecords" class="subject-record-list"><p class="empty-record muted">아직 기록이 없어요. 첫 집중을 시작해 보세요.</p></div></div>
     </section>
 
     </div>
@@ -307,7 +321,7 @@
     <button id="premiumOkayBtn" class="start-btn full-width" type="button">알겠어요</button>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261210a"></script>
-  <script src="footprint.js?v=20261210a"></script>
+  <script src="app.js?v=20261211a"></script>
+  <script src="footprint.js?v=20261211a"></script>
 </body>
 </html>

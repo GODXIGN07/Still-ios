@@ -454,9 +454,84 @@
       "휴식 중 · 어깨를 풀고 잠시 눈을 쉬어 주세요": "休息中 · 放松肩膀，闭眼歇一歇"
     }
   };
-  Object.assign(translations, dynamicCopy.en, completeTranslations.en, pomodoroImmersionTranslations.en);
-  Object.assign(extraTranslations.ja, dynamicCopy.ja, completeTranslations.ja, pomodoroImmersionTranslations.ja);
-  Object.assign(extraTranslations.zh, dynamicCopy.zh, completeTranslations.zh, pomodoroImmersionTranslations.zh);
+  const recordsRedesignTranslations = {
+    en: {
+      "학습 리포트": "Study report",
+      "오늘": "Today",
+      "주간": "Week",
+      "월간": "Month",
+      "기록 조회 기간": "Report range",
+      "이전 기간": "Previous period",
+      "다음 기간": "Next period",
+      "시간대별 집중": "Hourly focus",
+      "요일별 집중": "Daily focus",
+      "월간 집중 캘린더": "Monthly calendar",
+      "과목별 비중": "Subject breakdown",
+      "시간대별 공부 막대 그래프": "Hourly focus bar chart",
+      "주간 집중": "Week focus",
+      "월간 집중": "Month focus",
+      "선택일 집중": "Day focus",
+      "일 평균": "Daily avg",
+      "집중 일수": "Active days",
+      "집중 과목": "Subjects",
+      "시간별 막대를 눌러 자세히 볼 수 있어요": "Tap any bar for details",
+      "날짜를 눌러 집중 시간을 확인하세요": "Tap a day to view focus time",
+      "이 기간에는 기록이 없어요. 첫 집중을 시작해 보세요.": "No records for this period yet. Start a focus session!",
+      "이 날의 집중 기록이 아직 없어요.": "No focus sessions recorded on this day.",
+      "포모도로": "Pomodoro"
+    },
+    ja: {
+      "학습 리포트": "学習レポート",
+      "오늘": "今日",
+      "주간": "週間",
+      "월간": "月間",
+      "기록 조회 기간": "表示期間",
+      "이전 기간": "前の期間",
+      "다음 기간": "次の期間",
+      "시간대별 집중": "時間帯別の集中",
+      "요일별 집중": "曜日別の集中",
+      "월간 집중 캘린더": "月間集中カレンダー",
+      "과목별 비중": "科目別の割合",
+      "시간대별 공부 막대 그래프": "時間帯別の学習棒グラフ",
+      "주간 집중": "週間集中",
+      "월간 집중": "月間集中",
+      "선택일 집중": "選択日の集中",
+      "일 평균": "1日平均",
+      "집중 일수": "集中日数",
+      "집중 과목": "学習科目",
+      "시간별 막대를 눌러 자세히 볼 수 있어요": "棒をタップして詳細を確認できます",
+      "날짜를 눌러 집중 시간을 확인하세요": "日付をタップして集中時間を確認",
+      "이 기간에는 기록이 없어요. 첫 집중을 시작해 보세요.": "この期間の記録はまだありません。最初の集中を始めましょう。",
+      "이 날의 집중 기록이 아직 없어요.": "この日の集中記録はまだありません。"
+    },
+    zh: {
+      "학습 리포트": "学习报告",
+      "오늘": "今日",
+      "주간": "本周",
+      "월간": "本月",
+      "기록 조회 기간": "统计周期",
+      "이전 기간": "上一周期",
+      "다음 기간": "下一周期",
+      "시간대별 집중": "分时段专注",
+      "요일별 집중": "每日专注",
+      "월간 집중 캘린더": "月度专注日历",
+      "과목별 비중": "各科目占比",
+      "시간대별 공부 막대 그래프": "分时段学习柱状图",
+      "주간 집중": "本周专注",
+      "월간 집중": "本月专注",
+      "선택일 집중": "当日专注",
+      "일 평균": "日均专注",
+      "집중 일수": "专注天数",
+      "집중 과목": "学习科目",
+      "시간별 막대를 눌러 자세히 볼 수 있어요": "点击柱条可查看详情",
+      "날짜를 눌러 집중 시간을 확인하세요": "点击日期查看当日专注时长",
+      "이 기간에는 기록이 없어요. 첫 집중을 시작해 보세요.": "该时段还没有记录，开始你的第一次专注吧。",
+      "이 날의 집중 기록이 아직 없어요.": "这一天还没有专注记录。"
+    }
+  };
+  Object.assign(translations, dynamicCopy.en, completeTranslations.en, pomodoroImmersionTranslations.en, recordsRedesignTranslations.en);
+  Object.assign(extraTranslations.ja, dynamicCopy.ja, completeTranslations.ja, pomodoroImmersionTranslations.ja, recordsRedesignTranslations.ja);
+  Object.assign(extraTranslations.zh, dynamicCopy.zh, completeTranslations.zh, pomodoroImmersionTranslations.zh, recordsRedesignTranslations.zh);
   let currentLanguage = "ko";
   window.stillGetLanguage = () => currentLanguage;
   const originalTextNodes = new WeakMap();
@@ -565,7 +640,7 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(node => {
-      if(node.parentElement?.closest(".brand-mark, h1, .intro-title, #introGreeting, #introMakerCredit, script, style, [data-ko][data-en], #subjectChoices, #durationRow, #presetMinutesSelect, #stopwatchLapRow, #subjectRecords, #timelineLegend, #footprintPhotoName, #footprintSettingsSummary")) return;
+      if(node.parentElement?.closest(".brand-mark, h1, .intro-title, #introGreeting, #introMakerCredit, script, style, [data-ko][data-en], #subjectChoices, #durationRow, #pomodoroRow, #presetMinutesSelect, #stopwatchLapRow, #subjectRecords, #timelineLegend, #recordsChartBody, #todayLabel, #recordsChartReadout, #todayMinutes, #sessionCount, #streakCount, #recordsSubjectMeta, #footprintPhotoName, #footprintSettingsSummary")) return;
       if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
       const source = originalTextNodes.get(node), trimmed = source.trim();
       if (!trimmed) return;
@@ -1392,45 +1467,385 @@
     sessionLedger = [];
     saveState(); updateStats(); renderSubjectRecords(); renderStudyTimeline();
   }
-  function renderStudyTimeline() {
-    const track = $("studyTimeline"), legend = $("timelineLegend");
-    if (!track || !legend) return;
-    track.innerHTML = ""; legend.innerHTML = "";
-    const today = dateKey();
-    const dayStart = new Date(); dayStart.setHours(0,0,0,0);
-    const startMs = dayStart.getTime(), endMs = startMs + 86400000;
-    const segments = (state.timeSegments || []).filter(item => item.end > startMs && item.start < endMs);
-    const colors = ["#79b7e5", "#72c6a2", "#d5aa70", "#b39be6", "#df91a7", "#8eb9b2", "#c3c77a"];
-    const subjectIds = [...new Set(segments.map(item => item.subjectId))];
-    const colorFor = id => colors[Math.max(0, state.subjects.findIndex(subject => subject.id === id)) % colors.length];
-    segments.forEach(item => {
-      const left = Math.max(0, (item.start - startMs) / 86400000 * 100);
-      const right = Math.min(100, (item.end - startMs) / 86400000 * 100);
-      const bar = document.createElement("div");
-      bar.className = "timeline-segment";
-      bar.style.left = `${left}%`; bar.style.width = `${Math.max(0.12, right-left)}%`;
-      bar.style.background = colorFor(item.subjectId);
-      const subject = state.subjects.find(value => value.id === item.subjectId);
-      const label = subject ? (subject.id === "other" ? translateText("기타") : subject.name) : translateText("기타");
-      bar.title = `${label} · ${new Date(item.start).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}–${new Date(item.end).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}`;
-      track.appendChild(bar);
-    });
-    if (!segments.length) {
-      const empty = document.createElement("span"); empty.className = "timeline-empty"; empty.textContent = translateText("아직 오늘의 공부 기록이 없어요."); track.appendChild(empty);
+  const SUBJECT_COLORS = ["#79b7e5", "#72c6a2", "#d5aa70", "#b39be6", "#df91a7", "#8eb9b2", "#c3c77a"];
+  let recordsView = "today";
+  let recordsOffset = 0;
+  let recordsSelectedKey = null;
+
+  function getSubjectColor(subjectId) {
+    const idx = state.subjects.findIndex(subject => subject.id === subjectId);
+    if (idx >= 0) return SUBJECT_COLORS[idx % SUBJECT_COLORS.length];
+    let hash = 0;
+    const raw = String(subjectId || "");
+    for (let i = 0; i < raw.length; i++) hash = (hash * 31 + raw.charCodeAt(i)) >>> 0;
+    return SUBJECT_COLORS[hash % SUBJECT_COLORS.length];
+  }
+  function getSubjectLabel(subjectId) {
+    const subject = state.subjects.find(value => value.id === subjectId);
+    return subject ? getSubjectDisplayName(subject) : translateText("기타");
+  }
+  function formatCompactDuration(seconds) {
+    seconds = Math.max(0, Math.floor(seconds || 0));
+    if (!seconds) return "";
+    const hours = Math.floor(seconds / 3600);
+    const mins = Math.floor((seconds % 3600) / 60);
+    if (hours) return `${hours}h${mins ? `${mins}m` : ""}`;
+    if (mins) return `${mins}m`;
+    return "<1m";
+  }
+  function getWeekdayLabels() {
+    if (currentLanguage === "en") return ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    if (currentLanguage === "ja") return ["月", "火", "水", "木", "金", "土", "日"];
+    if (currentLanguage === "zh") return ["一", "二", "三", "四", "五", "六", "日"];
+    return ["월", "화", "수", "목", "금", "토", "일"];
+  }
+  function getRecordsPeriodInfo(view = recordsView, offset = recordsOffset) {
+    const now = new Date();
+    const todayBase = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (view === "today") {
+      const target = new Date(todayBase);
+      target.setDate(target.getDate() + offset);
+      return { view, keys: [dateKey(target)], anchorDate: target, startDate: target, endDate: target };
     }
-    subjectIds.forEach(id => {
-      const subject = state.subjects.find(value => value.id === id);
-      const item = document.createElement("span"); item.className = "timeline-legend-item";
-      const dot = document.createElement("i"); dot.style.background = colorFor(id);
-      const name = document.createElement("span"); name.textContent = subject ? (subject.id === "other" ? translateText("기타") : subject.name) : translateText("기타");
-      item.append(dot,name); legend.appendChild(item);
+    if (view === "week") {
+      const mondayOffset = (todayBase.getDay() + 6) % 7;
+      const start = new Date(todayBase);
+      start.setDate(start.getDate() - mondayOffset + offset * 7);
+      const keys = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        keys.push(dateKey(d));
+      }
+      const end = new Date(start);
+      end.setDate(start.getDate() + 6);
+      return { view, keys, anchorDate: start, startDate: start, endDate: end };
+    }
+    const monthStart = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+    const daysInMonth = new Date(monthStart.getFullYear(), monthStart.getMonth() + 1, 0).getDate();
+    const keys = [];
+    for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+      keys.push(dateKey(new Date(monthStart.getFullYear(), monthStart.getMonth(), dayNum)));
+    }
+    const monthEnd = new Date(monthStart.getFullYear(), monthStart.getMonth(), daysInMonth);
+    return { view, keys, anchorDate: monthStart, startDate: monthStart, endDate: monthEnd, daysInMonth };
+  }
+  function formatPeriodRangeLabel(info) {
+    const locale = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN" }[currentLanguage] || "ko-KR";
+    if (info.view === "today") {
+      return info.anchorDate.toLocaleDateString(locale, { month: "short", day: "numeric", weekday: "short" });
+    }
+    if (info.view === "week") {
+      const a = `${info.startDate.getMonth() + 1}.${String(info.startDate.getDate()).padStart(2, "0")}`;
+      const b = `${info.endDate.getMonth() + 1}.${String(info.endDate.getDate()).padStart(2, "0")}`;
+      return `${a} – ${b}`;
+    }
+    return info.startDate.toLocaleDateString(locale, { year: "numeric", month: "long" });
+  }
+  function formatHourRange(hour) {
+    const startStr = `${String(hour).padStart(2, "0")}:00`;
+    const endStr = `${String(hour + 1).padStart(2, "0")}:00`;
+    return `${startStr}–${endStr}`;
+  }
+  function formatShortDate(dateObj) {
+    const locale = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN" }[currentLanguage] || "ko-KR";
+    return dateObj.toLocaleDateString(locale, { month: "short", day: "numeric", weekday: "short" });
+  }
+  function renderChartLegend(subjectTotalsMap) {
+    const legend = $("timelineLegend");
+    if (!legend) return;
+    legend.innerHTML = "";
+    const entries = Object.entries(subjectTotalsMap)
+      .filter(([, sec]) => sec > 0)
+      .sort((a, b) => b[1] - a[1]);
+    entries.forEach(([id]) => {
+      const item = document.createElement("span");
+      item.className = "timeline-legend-item";
+      const dot = document.createElement("i");
+      dot.style.background = getSubjectColor(id);
+      const name = document.createElement("span");
+      name.textContent = getSubjectLabel(id);
+      item.append(dot, name);
+      legend.appendChild(item);
     });
+  }
+  function setChartReadout(text, highlighted = false) {
+    const readout = $("recordsChartReadout");
+    if (!readout) return;
+    readout.textContent = text;
+    readout.classList.toggle("is-highlighted", Boolean(highlighted));
+  }
+  function renderTodayHourlyChart(dayKeyStr, dayDate) {
+    const body = $("recordsChartBody");
+    if (!body) return;
+    body.innerHTML = "";
+    const dayStart = new Date(dayDate.getFullYear(), dayDate.getMonth(), dayDate.getDate());
+    const startMs = dayStart.getTime();
+    const endMs = startMs + 86400000;
+    const hourBuckets = Array.from({ length: 24 }, () => ({}));
+    const periodSubjectTotals = {};
+    (state.timeSegments || []).forEach(seg => {
+      const overlapStart = Math.max(startMs, seg.start);
+      const overlapEnd = Math.min(endMs, seg.end);
+      if (overlapEnd <= overlapStart) return;
+      let cursor = overlapStart;
+      while (cursor < overlapEnd) {
+        const hourIdx = Math.min(23, Math.floor((cursor - startMs) / 3600000));
+        const hourEndMs = startMs + (hourIdx + 1) * 3600000;
+        const pieceEnd = Math.min(overlapEnd, hourEndMs);
+        const sec = (pieceEnd - cursor) / 1000;
+        if (sec > 0) {
+          hourBuckets[hourIdx][seg.subjectId] = (hourBuckets[hourIdx][seg.subjectId] || 0) + sec;
+          periodSubjectTotals[seg.subjectId] = (periodSubjectTotals[seg.subjectId] || 0) + sec;
+        }
+        cursor = pieceEnd;
+      }
+    });
+
+    const hourTotals = hourBuckets.map(bucket => Object.values(bucket).reduce((s, v) => s + v, 0));
+    const hasAny = hourTotals.some(t => t > 0);
+    let peakHour = -1;
+    let peakSec = 0;
+    hourTotals.forEach((sec, h) => {
+      if (sec > peakSec) { peakSec = sec; peakHour = h; }
+    });
+    if (recordsSelectedKey !== null && (typeof recordsSelectedKey !== "number" || recordsSelectedKey < 0 || recordsSelectedKey > 23)) {
+      recordsSelectedKey = null;
+    }
+
+    const wrap = document.createElement("div");
+    wrap.className = "hourly-chart-wrap";
+    const plot = document.createElement("div");
+    plot.className = "hourly-chart-plot";
+    plot.setAttribute("role", "img");
+    plot.setAttribute("aria-label", translateText("시간대별 공부 막대 그래프"));
+
+    const gTop = document.createElement("div");
+    gTop.className = "chart-guide-line chart-guide-line--top";
+    gTop.innerHTML = "<span>60m</span>";
+    const gMid = document.createElement("div");
+    gMid.className = "chart-guide-line chart-guide-line--mid";
+    gMid.innerHTML = "<span>30m</span>";
+    plot.append(gTop, gMid);
+
+    const showHourReadout = (h) => {
+      const bucket = hourBuckets[h] || {};
+      const entries = Object.entries(bucket).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]);
+      if (!entries.length) {
+        setChartReadout(`${formatHourRange(h)} · 0${currentLanguage === "en" ? " min" : translateText("분")}`, false);
+        return;
+      }
+      const total = hourTotals[h];
+      const topLabel = getSubjectLabel(entries[0][0]);
+      setChartReadout(`${formatHourRange(h)} · ${topLabel} ${formatDuration(total)}`, true);
+    };
+
+    for (let h = 0; h < 24; h++) {
+      const col = document.createElement("button");
+      col.type = "button";
+      col.className = "hour-bar-col" + (recordsSelectedKey === h ? " is-active" : "");
+      col.setAttribute("aria-label", `${formatHourRange(h)} ${formatDuration(hourTotals[h])}`);
+      const track = document.createElement("div");
+      track.className = "hour-bar-track";
+      const entries = Object.entries(hourBuckets[h]).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]);
+      const cappedTotal = Math.min(3600, hourTotals[h]);
+      const scale = hourTotals[h] > 3600 ? 3600 / hourTotals[h] : 1;
+      entries.forEach(([subjectId, sec]) => {
+        const seg = document.createElement("div");
+        seg.className = "hour-seg";
+        const pct = Math.min(100, Math.max(2, (sec * scale / 3600) * 100));
+        seg.style.height = `${pct}%`;
+        seg.style.background = getSubjectColor(subjectId);
+        track.appendChild(seg);
+      });
+      col.appendChild(track);
+      col.addEventListener("click", () => {
+        recordsSelectedKey = recordsSelectedKey === h ? null : h;
+        renderStudyTimeline();
+      });
+      plot.appendChild(col);
+    }
+
+    const axis = document.createElement("div");
+    axis.className = "chart-axis-hours";
+    ["00", "06", "12", "18", "24"].forEach(label => {
+      const span = document.createElement("span");
+      span.textContent = label;
+      axis.appendChild(span);
+    });
+    wrap.append(plot, axis);
+    if (!hasAny) {
+      const empty = document.createElement("p");
+      empty.className = "chart-empty-banner";
+      empty.textContent = translateText("이 날의 집중 기록이 아직 없어요.");
+      wrap.appendChild(empty);
+    }
+    body.appendChild(wrap);
+    renderChartLegend(periodSubjectTotals);
+    if (recordsSelectedKey !== null) {
+      showHourReadout(recordsSelectedKey);
+    } else if (peakHour >= 0) {
+      setChartReadout(`${formatHourRange(peakHour)} · ${formatDuration(peakSec)}`, true);
+    } else {
+      setChartReadout(translateText("시간별 막대를 눌러 자세히 볼 수 있어요"), false);
+    }
+  }
+  function renderWeeklyBarChart(info) {
+    const body = $("recordsChartBody");
+    if (!body) return;
+    body.innerHTML = "";
+    const todayKey = dateKey();
+    const weekdays = getWeekdayLabels();
+    const dayData = info.keys.map((key, idx) => {
+      const subjMap = state.subjectDays[key] || {};
+      const perSubj = {};
+      let total = 0;
+      Object.entries(subjMap).forEach(([id, rec]) => {
+        const s = (rec.timer || 0) + (rec.pomodoro || 0) + (rec.stopwatch || 0);
+        if (s > 0) { perSubj[id] = s; total += s; }
+      });
+      if (!total && (state.dailySeconds[key] || 0) > 0) {
+        total = state.dailySeconds[key];
+        perSubj.other = total;
+      }
+      const d = new Date(info.startDate);
+      d.setDate(info.startDate.getDate() + idx);
+      return { key, date: d, weekday: weekdays[idx], perSubj, total };
+    });
+    const periodSubjectTotals = {};
+    dayData.forEach(d => {
+      Object.entries(d.perSubj).forEach(([id, s]) => {
+        periodSubjectTotals[id] = (periodSubjectTotals[id] || 0) + s;
+      });
+    });
+    const maxSec = Math.max(3600, ...dayData.map(d => d.total));
+    const plot = document.createElement("div");
+    plot.className = "weekly-chart-plot";
+    const midGuide = document.createElement("div");
+    midGuide.className = "chart-guide-line chart-guide-line--mid";
+    midGuide.innerHTML = `<span>${formatCompactDuration(maxSec / 2)}</span>`;
+    plot.appendChild(midGuide);
+
+    let peakDay = null;
+    dayData.forEach(item => {
+      if (item.total > 0 && (!peakDay || item.total > peakDay.total)) peakDay = item;
+      const col = document.createElement("button");
+      col.type = "button";
+      col.className = "week-bar-col" + (item.key === todayKey ? " is-today" : "") + (recordsSelectedKey === item.key ? " is-active" : "");
+      col.setAttribute("aria-label", `${formatShortDate(item.date)} ${formatDuration(item.total)}`);
+      const val = document.createElement("span");
+      val.className = "week-bar-val";
+      val.textContent = formatCompactDuration(item.total);
+      const track = document.createElement("div");
+      track.className = "week-bar-track";
+      Object.entries(item.perSubj).sort((a, b) => b[1] - a[1]).forEach(([id, sec]) => {
+        const seg = document.createElement("div");
+        seg.className = "hour-seg";
+        seg.style.height = `${Math.min(100, Math.max(3, (sec / maxSec) * 100))}%`;
+        seg.style.background = getSubjectColor(id);
+        track.appendChild(seg);
+      });
+      const label = document.createElement("span");
+      label.className = "week-day-label";
+      label.textContent = item.weekday;
+      col.append(val, track, label);
+      col.addEventListener("click", () => {
+        recordsSelectedKey = recordsSelectedKey === item.key ? null : item.key;
+        renderStudyTimeline();
+      });
+      plot.appendChild(col);
+    });
+    body.appendChild(plot);
+    renderChartLegend(periodSubjectTotals);
+    const activeItem = dayData.find(d => d.key === recordsSelectedKey);
+    if (activeItem) {
+      setChartReadout(`${formatShortDate(activeItem.date)} · ${formatDuration(activeItem.total)}`, activeItem.total > 0);
+    } else if (peakDay) {
+      setChartReadout(`${formatShortDate(peakDay.date)} · ${formatDuration(peakDay.total)}`, true);
+    } else {
+      setChartReadout(translateText("날짜를 눌러 집중 시간을 확인하세요"), false);
+    }
+  }
+  function renderMonthlyHeatmap(info) {
+    const body = $("recordsChartBody");
+    if (!body) return;
+    body.innerHTML = "";
+    const todayKey = dateKey();
+    const cal = document.createElement("div");
+    cal.className = "month-calendar";
+    getWeekdayLabels().forEach(dayLabel => {
+      const head = document.createElement("span");
+      head.className = "month-weekday";
+      head.textContent = dayLabel;
+      cal.appendChild(head);
+    });
+    const leadingBlanks = (info.startDate.getDay() + 6) % 7;
+    for (let i = 0; i < leadingBlanks; i++) {
+      const spacer = document.createElement("span");
+      spacer.className = "month-cell-spacer";
+      cal.appendChild(spacer);
+    }
+    const dayTotals = info.keys.map(k => state.dailySeconds[k] || 0);
+    const maxSec = Math.max(1800, ...dayTotals);
+    const periodSubjectTotals = {};
+    info.keys.forEach(k => {
+      Object.entries(state.subjectDays[k] || {}).forEach(([id, rec]) => {
+        const s = (rec.timer || 0) + (rec.pomodoro || 0) + (rec.stopwatch || 0);
+        if (s > 0) periodSubjectTotals[id] = (periodSubjectTotals[id] || 0) + s;
+      });
+    });
+
+    info.keys.forEach((key, idx) => {
+      const dayNum = idx + 1;
+      const d = new Date(info.startDate.getFullYear(), info.startDate.getMonth(), dayNum);
+      const sec = state.dailySeconds[key] || 0;
+      const ratio = sec > 0 ? sec / maxSec : 0;
+      const level = sec <= 0 ? 0 : ratio < 0.25 ? 1 : ratio < 0.5 ? 2 : ratio < 0.78 ? 3 : 4;
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "month-cell" + (key === todayKey ? " is-today" : "") + (recordsSelectedKey === key ? " is-active" : "") + (key > todayKey ? " is-future" : "");
+      cell.dataset.level = String(level);
+      cell.textContent = String(dayNum);
+      cell.setAttribute("aria-label", `${formatShortDate(d)} ${formatDuration(sec)}`);
+      cell.addEventListener("click", () => {
+        recordsSelectedKey = recordsSelectedKey === key ? null : key;
+        renderStudyTimeline();
+      });
+      cal.appendChild(cell);
+    });
+    body.appendChild(cal);
+    renderChartLegend(periodSubjectTotals);
+    if (recordsSelectedKey && info.keys.includes(recordsSelectedKey)) {
+      const [y, m, day] = recordsSelectedKey.split("-").map(Number);
+      const d = new Date(y, m - 1, day);
+      const sec = state.dailySeconds[recordsSelectedKey] || 0;
+      setChartReadout(`${formatShortDate(d)} · ${formatDuration(sec)}`, sec > 0);
+    } else {
+      const activeDays = dayTotals.filter(s => s > 0).length;
+      setChartReadout(`${activeDays} / ${info.keys.length}${currentLanguage === "en" ? " days" : currentLanguage === "ja" ? "日" : currentLanguage === "zh" ? "天" : "일"}`, activeDays > 0);
+    }
+  }
+  function renderStudyTimeline() {
+    const info = getRecordsPeriodInfo();
+    if (info.view === "today") {
+      if ($("recordsChartTitle")) $("recordsChartTitle").textContent = translateText("시간대별 집중");
+      renderTodayHourlyChart(info.keys[0], info.anchorDate);
+    } else if (info.view === "week") {
+      if ($("recordsChartTitle")) $("recordsChartTitle").textContent = translateText("요일별 집중");
+      renderWeeklyBarChart(info);
+    } else {
+      if ($("recordsChartTitle")) $("recordsChartTitle").textContent = translateText("월간 집중 캘린더");
+      renderMonthlyHeatmap(info);
+    }
   }
   function updateStats() {
     const today = dateKey();
-    const seconds = state.dailySeconds[today] || 0;
-    $("todayMinutes").textContent = formatDuration(seconds);
-    $("sessionCount").textContent = `${state.sessions || 0}${currentLanguage === "en" ? " sessions" : currentLanguage === "ja" ? "回" : currentLanguage === "zh" ? "次" : "회"}`;
+    const info = getRecordsPeriodInfo();
+    const totalSeconds = info.keys.reduce((sum, key) => sum + (state.dailySeconds[key] || 0), 0);
+    const activeDays = info.keys.filter(key => (state.dailySeconds[key] || 0) > 0).length;
+    const elapsedCalendarDays = info.view === "today"
+      ? 1
+      : info.keys.filter(key => key <= today).length || 1;
     let streak = 0;
     const cursor = new Date();
     if (!(state.dailySeconds[today] > 0)) cursor.setDate(cursor.getDate() - 1);
@@ -1438,19 +1853,44 @@
       streak += 1;
       cursor.setDate(cursor.getDate() - 1);
     }
-    $("streakCount").textContent = `${streak}${currentLanguage === "en" ? " days" : currentLanguage === "ja" ? "日" : currentLanguage === "zh" ? "天" : "일"}`;
-    const dateLocale = {ko:"ko-KR", en:"en-US", ja:"ja-JP", zh:"zh-CN"}[currentLanguage] || "ko-KR";
-    $("todayLabel").textContent = new Date().toLocaleDateString(dateLocale, { month: "long", day: "numeric" });
-    $("todayMinutes").setAttribute("aria-label", translateText("오늘 집중"));
-    $("sessionCount").setAttribute("aria-label", translateText("완료 세션"));
-    $("streakCount").setAttribute("aria-label", translateText("연속 기록"));
-    document.querySelectorAll("[data-screen='records'] .section-heading h3")[0].textContent = translateText("오늘의 기록");
-    document.querySelectorAll("[data-screen='records'] .stats-grid .stat-card .muted").forEach((el, i) => { el.textContent = translateText(["오늘 집중", "완료 세션", "연속 기록"][i]); });
-    const recordsTitle = document.querySelector("[data-screen='records'] .records-title strong");
-    const recordsToday = document.querySelector("[data-screen='records'] .records-title .tiny");
-    if (recordsTitle) recordsTitle.textContent = translateText("과목별 누적");
-    if (recordsToday) recordsToday.textContent = translateText("오늘 기록");
-    renderSubjectRecords();
+    const fmtDayCount = (n) => currentLanguage === "en" ? `${n} ${n === 1 ? "day" : "days"}` : `${n}${currentLanguage === "ja" ? "日" : currentLanguage === "zh" ? "天" : "일"}`;
+    const fmtSessionCount = (n) => currentLanguage === "en" ? `${n} ${n === 1 ? "session" : "sessions"}` : `${n}${currentLanguage === "ja" ? "回" : currentLanguage === "zh" ? "次" : "회"}`;
+    const dayUnit = currentLanguage === "en" ? " days" : currentLanguage === "ja" ? "日" : currentLanguage === "zh" ? "天" : "일";
+    const subjectUnit = currentLanguage === "en" ? "" : currentLanguage === "ja" ? "" : currentLanguage === "zh" ? "" : "개";
+
+    $("todayMinutes").textContent = formatDuration(totalSeconds);
+    if (info.view === "today" && recordsOffset === 0) {
+      $("sessionCount").textContent = fmtSessionCount(state.sessions || 0);
+      $("streakCount").textContent = fmtDayCount(streak);
+      if ($("recordsMetric1Label")) $("recordsMetric1Label").textContent = translateText("오늘 집중");
+      if ($("recordsMetric2Label")) $("recordsMetric2Label").textContent = translateText("완료 세션");
+      if ($("recordsMetric3Label")) $("recordsMetric3Label").textContent = translateText("연속 기록");
+    } else if (info.view === "today") {
+      const subjectCount = Object.keys(state.subjectDays[info.keys[0]] || {}).length;
+      $("sessionCount").textContent = `${subjectCount}${subjectUnit}`;
+      $("streakCount").textContent = fmtDayCount(streak);
+      if ($("recordsMetric1Label")) $("recordsMetric1Label").textContent = translateText("선택일 집중");
+      if ($("recordsMetric2Label")) $("recordsMetric2Label").textContent = translateText("집중 과목");
+      if ($("recordsMetric3Label")) $("recordsMetric3Label").textContent = translateText("연속 기록");
+    } else {
+      $("sessionCount").textContent = formatDuration(Math.round(totalSeconds / elapsedCalendarDays));
+      $("streakCount").textContent = `${activeDays} / ${info.keys.length}${dayUnit}`;
+      if ($("recordsMetric1Label")) $("recordsMetric1Label").textContent = translateText(info.view === "week" ? "주간 집중" : "월간 집중");
+      if ($("recordsMetric2Label")) $("recordsMetric2Label").textContent = translateText("일 평균");
+      if ($("recordsMetric3Label")) $("recordsMetric3Label").textContent = translateText("집중 일수");
+    }
+
+    $("todayLabel").textContent = formatPeriodRangeLabel(info);
+    if ($("recordsNextBtn")) $("recordsNextBtn").disabled = recordsOffset >= 0;
+    document.querySelectorAll("[data-records-view]").forEach(btn => {
+      const active = btn.dataset.recordsView === recordsView;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    if ($("recordsHeadingTitle")) $("recordsHeadingTitle").textContent = translateText("학습 리포트");
+    if ($("recordsSubjectTitle")) $("recordsSubjectTitle").textContent = translateText("과목별 비중");
+    if ($("recordsSubjectMeta")) $("recordsSubjectMeta").textContent = formatDuration(totalSeconds);
+    renderSubjectRecords(info.keys);
     renderStudyTimeline();
   }
   function renderSubjectSelect() {
@@ -1494,27 +1934,78 @@
     requestAnimationFrame(() => syncChipRowFade(choices));
     if (typeof window.stillUpdateFocusFit === "function") requestAnimationFrame(window.stillUpdateFocusFit);
   }
-  function renderSubjectRecords() {
+  function renderSubjectRecords(keys = getRecordsPeriodInfo().keys) {
     const wrap = $("subjectRecords");
-    const today = state.subjectDays[dateKey()] || {};
-    const rows = state.subjects.map(subject => {
-      const record = today[subject.id] || { timer: 0, stopwatch: 0 };
-      const total = (record.timer || 0) + (record.stopwatch || 0);
-      return { subject, record, total };
-    }).filter(row => row.total > 0).sort((a,b) => b.total - a.total);
+    if (!wrap) return;
+    const totals = {};
+    keys.forEach(day => {
+      const dayMap = state.subjectDays[day] || {};
+      Object.entries(dayMap).forEach(([subjectId, rec]) => {
+        if (!totals[subjectId]) totals[subjectId] = { timer: 0, pomodoro: 0, stopwatch: 0 };
+        totals[subjectId].timer += rec.timer || 0;
+        totals[subjectId].pomodoro += rec.pomodoro || 0;
+        totals[subjectId].stopwatch += rec.stopwatch || 0;
+      });
+    });
+    const rows = Object.entries(totals).map(([subjectId, record]) => {
+      const total = record.timer + record.pomodoro + record.stopwatch;
+      return { subjectId, record, total };
+    }).filter(row => row.total > 0).sort((a, b) => b.total - a.total);
     wrap.innerHTML = "";
     if (!rows.length) {
-      const p = document.createElement("p"); p.className = "empty-record muted"; p.textContent = translateText("아직 기록이 없어요. 첫 집중을 시작해 보세요."); wrap.appendChild(p); return;
+      const p = document.createElement("p");
+      p.className = "empty-record muted";
+      p.textContent = translateText("이 기간에는 기록이 없어요. 첫 집중을 시작해 보세요.");
+      wrap.appendChild(p);
+      return;
     }
-    rows.forEach(({ subject, record, total }) => {
-      const row = document.createElement("div"); row.className = "subject-record-row";
-      const info = document.createElement("div"); info.className = "subject-record-info";
-      const name = document.createElement("strong"); name.textContent = subject.id === "other" ? translateText("기타") : subject.name;
-      const detail = document.createElement("span"); detail.className = "tiny muted";
-      detail.textContent = `${translateText("타이머")} ${formatDuration(record.timer)} · ${translateText("스톱워치")} ${formatDuration(record.stopwatch)}`;
-      info.append(name, detail);
-      const amount = document.createElement("strong"); amount.className = "subject-record-time"; amount.textContent = formatDuration(total);
-      row.append(info, amount); wrap.appendChild(row);
+    const grandTotal = rows.reduce((sum, r) => sum + r.total, 0) || 1;
+    rows.forEach(({ subjectId, record, total }) => {
+      const color = getSubjectColor(subjectId);
+      const pct = Math.max(1, Math.round((total / grandTotal) * 100));
+      const row = document.createElement("div");
+      row.className = "subject-record-row";
+
+      const head = document.createElement("div");
+      head.className = "subject-record-head";
+      const title = document.createElement("div");
+      title.className = "subject-record-title";
+      const dot = document.createElement("span");
+      dot.className = "subject-color-dot";
+      dot.style.background = color;
+      const name = document.createElement("strong");
+      name.textContent = getSubjectLabel(subjectId);
+      title.append(dot, name);
+
+      const values = document.createElement("div");
+      values.className = "subject-record-values";
+      const pctEl = document.createElement("span");
+      pctEl.className = "subject-share-pct";
+      pctEl.textContent = `${pct}%`;
+      const amount = document.createElement("strong");
+      amount.className = "subject-record-time";
+      amount.textContent = formatDuration(total);
+      values.append(pctEl, amount);
+      head.append(title, values);
+
+      const barTrack = document.createElement("div");
+      barTrack.className = "subject-share-track";
+      const barFill = document.createElement("div");
+      barFill.className = "subject-share-fill";
+      barFill.style.width = `${Math.max(4, (total / grandTotal) * 100)}%`;
+      barFill.style.background = color;
+      barTrack.appendChild(barFill);
+
+      const modeParts = [];
+      if (record.timer > 0) modeParts.push(`${translateText("타이머")} ${formatDuration(record.timer)}`);
+      if (record.pomodoro > 0) modeParts.push(`${translateText("포모도로")} ${formatDuration(record.pomodoro)}`);
+      if (record.stopwatch > 0) modeParts.push(`${translateText("스톱워치")} ${formatDuration(record.stopwatch)}`);
+      const meta = document.createElement("span");
+      meta.className = "subject-record-meta";
+      meta.textContent = modeParts.join(" · ");
+
+      row.append(head, barTrack, meta);
+      wrap.appendChild(row);
     });
   }
   let breathingAnimFrame = null;
@@ -2688,7 +3179,28 @@
   $("immersionToggleBtn")?.addEventListener("click", () => {
     immersionEnabled = !immersionEnabled;
     try { localStorage.setItem(IMMERSION_KEY, immersionEnabled ? "1" : "0"); } catch {}
-    syncImmersionUi();
+    document.querySelectorAll("[data-records-view]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.recordsView;
+      if (!["today", "week", "month"].includes(next) || next === recordsView) return;
+      recordsView = next;
+      recordsOffset = 0;
+      recordsSelectedKey = null;
+      updateStats();
+    });
+  });
+  $("recordsPrevBtn")?.addEventListener("click", () => {
+    recordsOffset -= 1;
+    recordsSelectedKey = null;
+    updateStats();
+  });
+  $("recordsNextBtn")?.addEventListener("click", () => {
+    if (recordsOffset >= 0) return;
+    recordsOffset += 1;
+    recordsSelectedKey = null;
+    updateStats();
+  });
+  syncImmersionUi();
     if (!immersionEnabled) cancelImmersion();
     else if (canImmerseNow()) scheduleImmersion();
     showToast(translateText(immersionEnabled ? "집중 시작 4초 후 화면이 자동으로 비워져요." : "자동 몰입 모드를 껐어요."));
@@ -3098,6 +3610,7 @@
       try { localStorage.removeItem(SUBJECT_PRESETS_KEY); localStorage.removeItem(PRESET_KEY); localStorage.removeItem(LEGACY_PRESET_KEY); } catch {}
       saveSubjectPresetsMap();
       try { localStorage.removeItem("still-focus-footprint-v1"); } catch {}
+      recordsView = "today"; recordsOffset = 0; recordsSelectedKey = null;
       saveState(); renderSubjectSelect(); renderDurationPresets(); renderPomodoroPresets(); syncPomodoroPhaseUi(); updateStats(); updateTimerDisplay(); updateStatus(mode === "pomodoro" ? "포모도로 준비 완료" : "집중할 준비가 됐어요");
       window.dispatchEvent(new CustomEvent("still:records-reset"));
       showToast(translateText("기록과 과목을 초기화했어요."));
@@ -3332,6 +3845,27 @@
   document.querySelectorAll(".language-option").forEach(button=>button.addEventListener("click",()=>applyLanguage(button.dataset.language)));
   applyLanguage(savedLanguage, false);
   initIntroScreen();
+  document.querySelectorAll("[data-records-view]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.recordsView;
+      if (!["today", "week", "month"].includes(next) || next === recordsView) return;
+      recordsView = next;
+      recordsOffset = 0;
+      recordsSelectedKey = null;
+      updateStats();
+    });
+  });
+  $("recordsPrevBtn")?.addEventListener("click", () => {
+    recordsOffset -= 1;
+    recordsSelectedKey = null;
+    updateStats();
+  });
+  $("recordsNextBtn")?.addEventListener("click", () => {
+    if (recordsOffset >= 0) return;
+    recordsOffset += 1;
+    recordsSelectedKey = null;
+    updateStats();
+  });
   syncImmersionUi();
   renderPomodoroPresets();
   syncModeDurationVisibility();
