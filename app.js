@@ -1910,7 +1910,7 @@
           holdTimer = null;
           holdTriggered = true;
           deletePreset();
-        }, 1500);
+        }, 750);
       });
       button.addEventListener("pointermove", event => {
         if (holdTimer === null) return;
