@@ -580,6 +580,25 @@
   let sessionSubjectId = null;
   let lastTrackedElapsed = 0;
   let sessionLedger = [];
+  const modeStates = {
+    timer: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [] },
+    stopwatch: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [] }
+  };
+  function saveCurrentModeState() {
+    modeStates[mode] = {
+      sessionActive,
+      sessionSubjectId,
+      lastTrackedElapsed,
+      sessionLedger: [...sessionLedger]
+    };
+  }
+  function restoreModeState(targetMode) {
+    const saved = modeStates[targetMode] || { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [] };
+    sessionActive = Boolean(saved.sessionActive);
+    sessionSubjectId = saved.sessionSubjectId || null;
+    lastTrackedElapsed = Number(saved.lastTrackedElapsed || 0);
+    sessionLedger = Array.isArray(saved.sessionLedger) ? [...saved.sessionLedger] : [];
+  }
   let segmentSequence = 0;
   const SOUND_KEY = "still-focus-sound-v1";
   let audioCtx = null, sourceNode = null, filterNode = null, gainNode = null;
@@ -755,11 +774,13 @@
       remainingSeconds = Math.max(0, remainingSeconds);
       shown = remainingSeconds;
       const mins = Math.floor(shown / 60), secs = shown % 60;
+      $("timerDisplay").classList.remove("is-hours");
       $("timerDisplay").textContent = `${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
       updateMoon(!sessionActive && timerInterval === null && breathingStartedAt === null && !breathingPaused ? 1 : (selectedMinutes > 0 ? (selectedMinutes * 60 - remainingSeconds) / (selectedMinutes * 60) : 0));
     } else {
       shown = currentElapsedSeconds();
       const hours = Math.floor(shown / 3600), mins = Math.floor((shown % 3600) / 60), secs = shown % 60;
+      $("timerDisplay").classList.toggle("is-hours", hours > 0);
       $("timerDisplay").textContent = hours > 0 ? `${String(hours).padStart(2,"0")}:${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}` : `${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
       updateMoon(!sessionActive && timerInterval === null && breathingStartedAt === null && !breathingPaused ? 1 : (shown % 3600) / 3600);
     }
@@ -768,13 +789,14 @@
   let lastStatusText = "집중할 준비가 됐어요";
   let lastStatusFormatter = () => translateText("집중할 준비가 됐어요");
   function updateStatus(textOrFormatter) {
+    const el = $("timerStatus");
     if (typeof textOrFormatter === "function") {
       lastStatusFormatter = textOrFormatter;
-      $("timerStatus").textContent = textOrFormatter();
+      if (el) el.textContent = textOrFormatter();
     } else {
       lastStatusText = textOrFormatter;
       lastStatusFormatter = () => translateText(lastStatusText);
-      $("timerStatus").textContent = translateText(textOrFormatter);
+      if (el) el.textContent = translateText(textOrFormatter);
     }
   }
   function updateMediaSession() {
@@ -1287,21 +1309,32 @@
   function setMode(nextMode) {
     if (breathingStartedAt !== null || breathingPaused) { showToast(translateText("심호흡을 마치거나 건너뛴 뒤 모드를 바꿔 주세요.")); return; }
     if (timerInterval !== null) { showToast(translateText("모드를 바꾸려면 먼저 일시정지해 주세요.")); return; }
-    if (sessionActive) { showToast(translateText("진행 중인 세션을 먼저 종료하거나 초기화해 주세요.")); return; }
-    const prevMode = mode;
+    if (nextMode === mode) return;
+    saveCurrentModeState();
     mode = nextMode;
+    restoreModeState(mode);
     $("timerModeBtn").classList.toggle("active", mode === "timer");
     $("stopwatchModeBtn").classList.toggle("active", mode === "stopwatch");
     $("timerModeBtn").setAttribute("aria-pressed", String(mode === "timer"));
     $("stopwatchModeBtn").setAttribute("aria-pressed", String(mode === "stopwatch"));
     syncModeDurationVisibility();
-    $("sessionLabel").textContent = translateText(mode === "timer" ? "집중 세션" : "스톱워치");
+    if ($("sessionLabel")) $("sessionLabel").textContent = translateText(mode === "timer" ? "집중 세션" : "스톱워치");
     $("startText").textContent = translateText(mode === "timer" ? "집중 시작" : "스톱워치 시작");
     $("resetBtn").setAttribute("aria-label", translateText(mode === "timer" ? "타이머 초기화" : "스톱워치 초기화"));
-    if (mode === "stopwatch") stopIdleCaptionRotation();
-    resetTimer(); updateStatus(mode === "timer" ? "집중할 준비가 됐어요" : "스톱워치 준비 완료");
-    if (mode === "timer" && prevMode !== "timer") {
+    if (mode === "stopwatch") {
+      stopIdleCaptionRotation();
       lastMoonCaption = "";
+      updateTimerDisplay();
+      updateStatus(sessionActive ? "일시정지했어요" : "스톱워치 준비 완료");
+    } else if (sessionActive) {
+      stopIdleCaptionRotation();
+      lastMoonCaption = "";
+      updateTimerDisplay();
+      updateStatus("일시정지했어요");
+    } else {
+      lastMoonCaption = "";
+      updateTimerDisplay();
+      updateStatus("집중할 준비가 됐어요");
       startIdleCaptionRotation();
     }
   }
@@ -1964,7 +1997,9 @@
   $("premiumOkayBtn").addEventListener("click", () => $("premiumDialog").close());
   $("clearDataBtn").addEventListener("click", () => {
     if (confirm(translateText("이 기기에 저장된 집중 기록과 과목을 모두 초기화할까요?"))) {
-      state = defaultState(); selectedSubjectId = state.subjects[0].id; sessionActive = false; sessionSubjectId = null;
+      state = defaultState(); selectedSubjectId = state.subjects[0].id; sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; sessionLedger = [];
+      modeStates.timer = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [] };
+      modeStates.stopwatch = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [] };
       stopClockOnly(); $("subjectSelect").disabled = false; stopSound(); remainingSeconds = selectedMinutes * 60; stopwatchBaseSeconds = 0;
       try { localStorage.removeItem("still-focus-footprint-v1"); } catch {}
       saveState(); renderSubjectSelect(); updateStats(); updateTimerDisplay();
@@ -2171,6 +2206,7 @@
   applyLanguage(savedLanguage, false);
   initIntroScreen();
   renderSubjectSelect(); applyTheme(savedTheme || "sand", false, true); updateStats(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요"); updateSoundUi();
+  if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
   requestAnimationFrame(updateFocusFit);
 })();
 
