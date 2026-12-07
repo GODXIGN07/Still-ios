@@ -66,10 +66,12 @@ body .toast{z-index:140;bottom:calc(92px + env(safe-area-inset-bottom,0px));back
 .duration-btn{padding:8px 13px;max-width:100%;overflow-wrap:anywhere}
 .duration-add-btn{width:34px;height:34px;flex:0 0 34px;border:1px solid var(--theme-accent);border-radius:50%;background:var(--theme-selected);color:var(--theme-accent);box-shadow:0 2px 9px #00000010;font-size:22px;line-height:1;display:grid;place-items:center}
 .custom-duration-form{display:flex;gap:7px;align-items:center;margin:12px auto 0;max-width:100%}
-.custom-duration-form[hidden],.preset-note[hidden]{display:none!important}
-.custom-duration-form input{min-width:0;width:100%;background:var(--theme-bg);color:var(--theme-text);border:1px solid var(--theme-line);border-radius:11px;padding:9px 10px;font:inherit;font-size:16px}
+.custom-duration-form[hidden],.custom-duration-form input[hidden],.custom-duration-form select[hidden],.preset-note[hidden]{display:none!important}
+.custom-duration-form input,.custom-duration-form select{min-width:0;width:100%;background:var(--theme-bg);color:var(--theme-text);border:1px solid var(--theme-line);border-radius:11px;padding:9px 10px;font:inherit;font-size:16px}
 .custom-duration-form input::placeholder{color:var(--theme-muted);font-size:12px}
 .custom-duration-form input[type=number]{width:82px;flex:0 0 82px}
+.custom-duration-form select{width:96px;flex:0 0 96px;min-height:40px;padding-right:26px;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--theme-muted) 50%),linear-gradient(135deg,var(--theme-muted) 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.custom-duration-form select.is-placeholder{color:var(--theme-muted)}
 .custom-duration-form .subject-add-btn{padding:10px 11px;min-height:37px}
 .preset-note{margin:9px 0 0;font-size:10px;line-height:1.5}
 @media(max-width:390px){.duration-row{gap:6px}.duration-btn{padding:8px 10px;font-size:11px}.custom-duration-form{flex-wrap:wrap}.custom-duration-form input:first-of-type{flex:1 1 45%}.custom-duration-form .subject-add-btn{flex:1 0 100%}}

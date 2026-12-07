@@ -431,7 +431,7 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(node => {
-      if(node.parentElement?.closest(".brand-mark, h1, .intro-title, #introGreeting, #introMakerCredit, script, style, [data-ko][data-en], #subjectChoices, #durationRow, #stopwatchLapRow, #subjectRecords, #timelineLegend, #footprintPhotoName, #footprintSettingsSummary")) return;
+      if(node.parentElement?.closest(".brand-mark, h1, .intro-title, #introGreeting, #introMakerCredit, script, style, [data-ko][data-en], #subjectChoices, #durationRow, #presetMinutesSelect, #stopwatchLapRow, #subjectRecords, #timelineLegend, #footprintPhotoName, #footprintSettingsSummary")) return;
       if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
       const source = originalTextNodes.get(node), trimmed = source.trim();
       if (!trimmed) return;
@@ -448,6 +448,7 @@
     const clearDurationBtn = $("clearDurationBtn");
     if (clearDurationBtn) clearDurationBtn.textContent = translateText("시간 초기화");
     updateDurationTotal();
+    if (typeof renderPresetMinutesSelectOptions === "function") renderPresetMinutesSelectOptions();
     if (typeof syncModeDurationVisibility === "function") syncModeDurationVisibility();
     if ($("sessionLabel")) $("sessionLabel").textContent = translateText(mode === "stopwatch" ? "스톱워치" : "집중 세션");
     if ($("startText")) {
@@ -1592,7 +1593,8 @@
     if (wrap) {
       wrap.classList.toggle("is-stopwatch-hidden", !isTimer);
       wrap.setAttribute("aria-hidden", String(!isTimer));
-      wrap.querySelectorAll("button, input").forEach(el => { el.disabled = !isTimer; });
+      wrap.querySelectorAll("button, input, select").forEach(el => { el.disabled = !isTimer; });
+      if (isTimer && typeof syncDurationInputControlMode === "function") syncDurationInputControlMode();
       if (!isTimer && $("customDurationForm")) $("customDurationForm").hidden = true;
     }
     const lapWrap = $("stopwatchLapWrap");
@@ -2252,6 +2254,58 @@
     requestAnimationFrame(() => syncChipRowFade(row));
     if (typeof window.stillUpdateFocusFit === "function") requestAnimationFrame(window.stillUpdateFocusFit);
   }
+  const isIosWheelDevice = (() => {
+    if (typeof navigator === "undefined") return false;
+    const ua = navigator.userAgent || "";
+    if (/iPhone|iPad|iPod/i.test(ua)) return true;
+    return /Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+  })();
+  function renderPresetMinutesSelectOptions() {
+    const select = $("presetMinutesSelect");
+    if (!select) return;
+    const currentValue = select.value;
+    const unit = translateText("분");
+    const frag = document.createDocumentFragment();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = unit;
+    frag.appendChild(placeholder);
+    for (let m = 1; m <= 600; m++) {
+      const opt = document.createElement("option");
+      opt.value = String(m);
+      opt.textContent = `${m}${unit}`;
+      frag.appendChild(opt);
+    }
+    select.replaceChildren(frag);
+    select.value = currentValue;
+    select.classList.toggle("is-placeholder", !select.value);
+  }
+  function syncDurationInputControlMode() {
+    const numInput = $("presetMinutesInput");
+    const wheelSelect = $("presetMinutesSelect");
+    if (!numInput || !wheelSelect) return;
+    const timerControlsDisabled = mode !== "timer";
+    if (isIosWheelDevice) {
+      numInput.hidden = true;
+      numInput.required = false;
+      numInput.disabled = true;
+      wheelSelect.hidden = false;
+      wheelSelect.required = true;
+      wheelSelect.disabled = timerControlsDisabled;
+    } else {
+      wheelSelect.hidden = true;
+      wheelSelect.required = false;
+      wheelSelect.disabled = true;
+      numInput.hidden = false;
+      numInput.required = true;
+      numInput.disabled = timerControlsDisabled;
+    }
+  }
+  renderPresetMinutesSelectOptions();
+  syncDurationInputControlMode();
+  $("presetMinutesSelect")?.addEventListener("change", (event) => {
+    event.target.classList.toggle("is-placeholder", !event.target.value);
+  });
   $("addDurationPresetBtn").addEventListener("click", () => {
     $("customDurationForm").hidden = !$("customDurationForm").hidden;
     if (!$("customDurationForm").hidden) $("presetNameInput")?.focus();
@@ -2259,7 +2313,8 @@
   $("customDurationForm").addEventListener("submit", event => {
     event.preventDefault();
     const enteredName = $("presetNameInput").value.trim();
-    const minutes = Number($("presetMinutesInput").value);
+    const rawMinutes = isIosWheelDevice ? $("presetMinutesSelect")?.value : $("presetMinutesInput")?.value;
+    const minutes = Number(rawMinutes);
     if (!Number.isInteger(minutes) || minutes < 1 || minutes > 600) { showToast(translateText("1~600분 사이의 시간을 입력해 주세요.")); return; }
     const name = enteredName || `${minutes}분`;
     const list = getSubjectPresets(selectedSubjectId);
@@ -2271,7 +2326,13 @@
     renderDurationPresets(); selectDuration(minutes, name, Boolean(enteredName));
     const newlyAddedBtn = $("durationRow")?.querySelector(`.duration-btn[data-preset-name="${CSS.escape(name)}"]`);
     newlyAddedBtn?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
-    $("presetNameInput").value = ""; $("presetMinutesInput").value = ""; $("customDurationForm").hidden = true;
+    $("presetNameInput").value = "";
+    if ($("presetMinutesInput")) $("presetMinutesInput").value = "";
+    if ($("presetMinutesSelect")) {
+      $("presetMinutesSelect").value = "";
+      $("presetMinutesSelect").classList.add("is-placeholder");
+    }
+    $("customDurationForm").hidden = true;
   });
   renderDurationPresets();
   $("clearDurationBtn")?.addEventListener("click", () => {
