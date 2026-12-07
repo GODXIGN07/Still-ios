@@ -1523,21 +1523,29 @@
     "심호흡하는 도중에 스킵할 수 있어요."
   ];
   let idleTipIndex = 0;
-  if (homeCaptionInterval !== null) clearInterval(homeCaptionInterval);
-  // Keep the idle home copy visible until the user starts a session.
-  $("moonCaption").textContent = translateText(idleBreathingTips[idleTipIndex]);
-  homeCaptionInterval = setInterval(() => {
-    if (mode !== "timer" || breathingStartedAt !== null || breathingPaused || sessionActive || timerInterval !== null) return;
-    idleTipIndex = (idleTipIndex + 1) % idleBreathingTips.length;
+  function startIdleCaptionRotation() {
+    if (homeCaptionInterval !== null) clearInterval(homeCaptionInterval);
+    if (homeCaptionFadeTimeout !== null) { clearTimeout(homeCaptionFadeTimeout); homeCaptionFadeTimeout = null; }
+    idleTipIndex = 0;
     const caption = $("moonCaption");
-    if (homeCaptionFadeTimeout !== null) clearTimeout(homeCaptionFadeTimeout);
-    caption.classList.add("is-fading");
-    homeCaptionFadeTimeout = setTimeout(() => {
+    if (caption) {
+      caption.classList.remove("is-fading");
       caption.textContent = translateText(idleBreathingTips[idleTipIndex]);
-      requestAnimationFrame(() => caption.classList.remove("is-fading"));
-      homeCaptionFadeTimeout = null;
-    }, 250);
-  }, 4000);
+    }
+    homeCaptionInterval = setInterval(() => {
+      if (mode !== "timer" || breathingStartedAt !== null || breathingPaused || sessionActive || timerInterval !== null) return;
+      idleTipIndex = (idleTipIndex + 1) % idleBreathingTips.length;
+      if (homeCaptionFadeTimeout !== null) clearTimeout(homeCaptionFadeTimeout);
+      caption.classList.add("is-fading");
+      homeCaptionFadeTimeout = setTimeout(() => {
+        caption.textContent = translateText(idleBreathingTips[idleTipIndex]);
+        requestAnimationFrame(() => caption.classList.remove("is-fading"));
+        homeCaptionFadeTimeout = null;
+      }, 250);
+    }, 4000);
+  }
+  // Keep the idle home copy visible from the first tip; timer starts once intro is swiped away.
+  $("moonCaption").textContent = translateText(idleBreathingTips[idleTipIndex]);
 
   const startButton = $("startBtn");
   let holdTimer = null;
@@ -1794,7 +1802,7 @@
 
   function initIntroScreen() {
     const intro = $("introScreen");
-    if (!intro) return;
+    if (!intro) { startIdleCaptionRotation(); return; }
     const creditEl = $("introMakerCredit");
     if (creditEl) creditEl.textContent = APP_MAKER_CREDIT;
     const typedChars = buildTypedGreeting();
@@ -1860,6 +1868,7 @@
         intro.hidden = true;
         intro.setAttribute("aria-hidden", "true");
         updateFocusFit();
+        startIdleCaptionRotation();
       };
       const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reducedMotion) finish();
