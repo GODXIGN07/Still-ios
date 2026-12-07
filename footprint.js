@@ -12,6 +12,7 @@
   const UI_COPY = {
     ko: {
       rest: '휴식일',
+      posted: '게시 완료',
       recorded: '기록됨',
       empty: '기록 없음',
       dayTitle: (n, d) => `${n}일 차 · ${d}`,
@@ -28,6 +29,7 @@
     },
     en: {
       rest: 'Rest day',
+      posted: 'Posted',
       recorded: 'Recorded',
       empty: 'No records',
       dayTitle: (n, d) => `Day ${n} · ${d}`,
@@ -44,6 +46,7 @@
     },
     ja: {
       rest: '休息日',
+      posted: '投稿完了',
       recorded: '記録あり',
       empty: '記録なし',
       dayTitle: (n, d) => `${n}日目 · ${d}`,
@@ -60,6 +63,7 @@
     },
     zh: {
       rest: '休息日',
+      posted: '已发布',
       recorded: '已记录',
       empty: '暂无记录',
       dayTitle: (n, d) => `第 ${n} 天 · ${d}`,
@@ -100,7 +104,7 @@
       const t = new Date(x.start);
       return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}` === day;
     });
-    return { day, seconds, rows, segments, rest: !!fp.tiles[day]?.rest };
+    return { day, seconds, rows, segments, rest: !!fp.tiles[day]?.rest, posted: !!fp.tiles[day]?.posted };
   }
 
   // 인스타그램 프로필 타일 비율(3:4)에 맞춰 사진 중앙을 3:4로 자른 뒤 3×3으로 분할합니다.
@@ -224,7 +228,7 @@
       const dayIndex = 8 - position, d = tileData(dayIndex), b = document.createElement('button');
       const dLabel = uiDateLabel(d.day);
       b.type = 'button';
-      b.className = 'footprint-tile' + (dayIndex === selected ? ' selected' : '');
+      b.className = 'footprint-tile' + (dayIndex === selected ? ' selected' : '') + (d.posted ? ' done' : '');
       b.setAttribute('aria-label', copy.tileAria(dayIndex + 1, dLabel));
       const thumb = document.createElement('canvas');
       thumb.width = 300;
@@ -233,17 +237,17 @@
       drawThumb(thumb, artworkTileIndex(dayIndex), d, dayIndex);
       const label = document.createElement('span');
       label.className = 'footprint-thumb-label';
-      label.textContent = `${dayIndex + 1} · ${d.rest ? copy.rest : dLabel}`;
+      label.textContent = `${dayIndex + 1} · ${d.rest ? copy.rest : d.posted ? copy.posted : dLabel}`;
       b.append(thumb, label);
       b.addEventListener('click', () => { selected = dayIndex; render(); });
       grid.append(b);
-      if (d.seconds > 0 || d.rest) count++;
+      if (d.posted) count++;
     }
     $('footprintProgress').textContent = `${count} / 9`;
     $('footprintStart').value = fp.start;
     const selectedData = tileData(selected);
     $('footprintDayTitle').textContent = copy.dayTitle(selected + 1, uiDateLabel(dayAt(selected)));
-    $('footprintDayState').textContent = selectedData.rest ? copy.rest : selectedData.seconds > 0 ? copy.recorded : copy.empty;
+    $('footprintDayState').textContent = selectedData.posted ? copy.posted : selectedData.rest ? copy.rest : selectedData.seconds > 0 ? copy.recorded : copy.empty;
     if ($('footprintPhotoName')) {
       $('footprintPhotoName').textContent = fp.photoData ? (fp.photoName || copy.photoSelected) : copy.noFile;
     }
@@ -281,6 +285,15 @@
     x.font = `800 40px ${COVER_FONT}`;
     const mins = Math.round(d.seconds / 60), value = d.rest ? 'REST' : `${Math.floor(mins / 60)}H ${mins % 60}M`;
     x.fillText(value, 16, 92);
+    if (d.posted) {
+      x.fillStyle = '#fff';
+      x.beginPath();
+      x.arc(w - 25, 25, 13, 0, Math.PI * 2);
+      x.fill();
+      x.fillStyle = '#24382d';
+      x.font = 'bold 18px Arial';
+      x.fillText('✓', w - 32, 32);
+    }
   }
 
   function download(canvas, name) {
@@ -335,11 +348,26 @@
   $('footprintStart').addEventListener('change', e => { if (e.target.value) { fp.start = e.target.value; selected = 0; persist(); render(); } });
   $('footprintRest').addEventListener('click', () => { const d = dayAt(selected); fp.tiles[d] = { ...(fp.tiles[d] || {}), rest: true }; persist(); render(); });
   $('footprintNew').addEventListener('click', () => { if (!confirm(uiCopy().newConfirm)) return; fp = { ...fp, start: today(), tiles: {} }; selected = 0; persist(); render(); });
-  $('downloadCover').addEventListener('click', () => download($('footprintCover'), `still-footprint-${dayAt(selected)}-cover.png`));
-  $('downloadReport').addEventListener('click', () => download($('footprintReport'), `still-footprint-${dayAt(selected)}-report.png`));
+  function markSelectedPosted() {
+    const d = dayAt(selected);
+    if (!fp.tiles[d]?.posted) {
+      fp.tiles[d] = { ...(fp.tiles[d] || {}), posted: true };
+      persist();
+      render();
+    }
+  }
+  $('downloadCover').addEventListener('click', () => {
+    download($('footprintCover'), `still-footprint-${dayAt(selected)}-cover.png`);
+    markSelectedPosted();
+  });
+  $('downloadReport').addEventListener('click', () => {
+    download($('footprintReport'), `still-footprint-${dayAt(selected)}-report.png`);
+    markSelectedPosted();
+  });
   $('downloadBoth').addEventListener('click', () => {
     download($('footprintCover'), `still-footprint-${dayAt(selected)}-cover.png`);
     setTimeout(() => download($('footprintReport'), `still-footprint-${dayAt(selected)}-report.png`), 350);
+    markSelectedPosted();
   });
 
   window.addEventListener('still:language-change', () => render());
