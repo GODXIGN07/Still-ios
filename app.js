@@ -491,6 +491,7 @@
   const THEME_KEY = "still-focus-theme-v1";
   const LEGACY_PRESET_KEY = "still-focus-custom-presets-v1";
   const PRESET_KEY = "still-focus-presets-v2";
+  const SUBJECT_PRESETS_KEY = "still-focus-presets-by-subject-v1";
   const DEFAULT_PRESET_MINUTES = [5, 10, 30, 60];
   const soundNames = { rain: "빗소리", airplane: "비행기", library: "도서관", white: "화이트 노이즈" };
   // Each scene uses its own layered sound design rather than applying one filter to the same noise.
@@ -539,26 +540,62 @@
       return a.name.localeCompare(b.name, "ko");
     });
   }
-  function loadDurationPresets() {
+  function defaultDurationPresets() {
+    return DEFAULT_PRESET_MINUTES.map(minutes => ({ name: `${minutes}분`, minutes }));
+  }
+  function loadLegacyOrDefaultPresets() {
     try {
       const storedV2 = localStorage.getItem(PRESET_KEY);
       if (storedV2 !== null) {
         return normalizeDurationPresets(JSON.parse(storedV2));
       }
-      const defaults = DEFAULT_PRESET_MINUTES.map(minutes => ({ name: `${minutes}분`, minutes }));
+      const defaults = defaultDurationPresets();
       const legacyRaw = localStorage.getItem(LEGACY_PRESET_KEY);
       const legacy = legacyRaw ? JSON.parse(legacyRaw) : [];
-      const merged = normalizeDurationPresets([...defaults, ...(Array.isArray(legacy) ? legacy : [])]);
-      localStorage.setItem(PRESET_KEY, JSON.stringify(merged));
-      return merged;
+      return normalizeDurationPresets([...defaults, ...(Array.isArray(legacy) ? legacy : [])]);
     } catch {
-      return DEFAULT_PRESET_MINUTES.map(minutes => ({ name: `${minutes}분`, minutes }));
+      return defaultDurationPresets();
     }
   }
-  let customPresets = loadDurationPresets();
-  function saveDurationPresets() {
-    customPresets = normalizeDurationPresets(customPresets);
-    try { localStorage.setItem(PRESET_KEY, JSON.stringify(customPresets)); } catch {}
+  function loadSubjectPresetsMap() {
+    const seedList = loadLegacyOrDefaultPresets();
+    const map = {};
+    try {
+      const raw = localStorage.getItem(SUBJECT_PRESETS_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        Object.entries(parsed).forEach(([subjectId, list]) => {
+          map[subjectId] = normalizeDurationPresets(list);
+        });
+      }
+    } catch {}
+    let changed = false;
+    state.subjects.forEach(subject => {
+      if (!Object.prototype.hasOwnProperty.call(map, subject.id)) {
+        map[subject.id] = seedList.map(preset => ({ ...preset }));
+        changed = true;
+      }
+    });
+    if (changed) {
+      try { localStorage.setItem(SUBJECT_PRESETS_KEY, JSON.stringify(map)); } catch {}
+    }
+    return map;
+  }
+  let subjectPresetsMap = loadSubjectPresetsMap();
+  const subjectSelectedPresets = {};
+  function getSubjectPresets(subjectId = selectedSubjectId) {
+    const id = subjectId || state.subjects[0]?.id || "other";
+    if (!Object.prototype.hasOwnProperty.call(subjectPresetsMap, id)) {
+      subjectPresetsMap[id] = defaultDurationPresets();
+      saveSubjectPresetsMap();
+    }
+    return subjectPresetsMap[id];
+  }
+  function saveSubjectPresetsMap() {
+    Object.keys(subjectPresetsMap).forEach(id => {
+      subjectPresetsMap[id] = normalizeDurationPresets(subjectPresetsMap[id]);
+    });
+    try { localStorage.setItem(SUBJECT_PRESETS_KEY, JSON.stringify(subjectPresetsMap)); } catch {}
   }
   let remainingSeconds = 0;
   let stopwatchBaseSeconds = 0;
@@ -1110,6 +1147,7 @@
         }
         selectedSubjectId = subject.id;
         select.value = subject.id;
+        syncDurationForSelectedSubject();
         renderSubjectSelect();
         if (sessionActive) updateStatus(() => formatStudyingStatus(subject.id));
       });
@@ -1964,7 +2002,12 @@
     if (!clean) { showToast(translateText("과목 이름을 입력해 주세요.")); return; }
     if (state.subjects.some(subject => subject.name.toLocaleLowerCase() === clean.toLocaleLowerCase())) { showToast(translateText("이미 있는 과목이에요.")); return; }
     const subject = { id: `subject-${Date.now()}-${Math.random().toString(36).slice(2,7)}`, name: clean };
-    state.subjects.push(subject); selectedSubjectId = subject.id; saveState(); renderSubjectSelect(); updateStats();
+    state.subjects.push(subject);
+    subjectPresetsMap[subject.id] = defaultDurationPresets();
+    saveSubjectPresetsMap();
+    selectedSubjectId = subject.id; saveState();
+    syncDurationForSelectedSubject();
+    renderSubjectSelect(); updateStats();
     $("subjectNameInput").value = ""; $("subjectForm").hidden = true; $("addSubjectBtn").setAttribute("aria-expanded", "false"); showToast(formatAddedSubjectToast(clean));
     const activeChip = $("subjectChoices")?.querySelector(".subject-choice.active");
     activeChip?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
@@ -2086,19 +2129,56 @@
     const el = $("durationTotal");
     if (el) el.textContent = `${translateText("선택한 시간")} · ${formatDurationLabel(selectedMinutes)}`;
   }
+  function isTimerBusyForPresetSwitch() {
+    if (mode === "timer") {
+      return timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused;
+    }
+    return Boolean(modeStates.timer?.sessionActive);
+  }
+  function syncDurationForSelectedSubject() {
+    const presets = getSubjectPresets(selectedSubjectId);
+    if (!isTimerBusyForPresetSwitch()) {
+      const remembered = subjectSelectedPresets[selectedSubjectId];
+      const matched = remembered
+        ? presets.find(p => p.name === remembered.label && Number(p.minutes) === Number(remembered.minutes))
+        : null;
+      if (matched) {
+        selectedMinutes = Number(matched.minutes);
+        selectedPresetLabel = matched.name;
+        selectedPresetCustomName = matched.name === `${matched.minutes}분` ? "" : matched.name;
+        remainingSeconds = selectedMinutes * 60;
+      } else {
+        selectedMinutes = 0;
+        selectedPresetLabel = "0분";
+        selectedPresetCustomName = "";
+        remainingSeconds = 0;
+      }
+      if (mode === "timer") {
+        updateTimerDisplay();
+        updateStatus(selectedMinutes > 0 ? () => formatPresetSessionStatus() : "집중할 준비가 됐어요");
+      }
+    }
+    renderDurationPresets();
+    updateDurationTotal();
+  }
   function selectDuration(minutes, label, isCustomName = false) {
     if (timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) { showToast(translateText("시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.")); return; }
     selectedMinutes = Number(minutes);
     selectedPresetCustomName = isCustomName ? String(label || "") : "";
     selectedPresetLabel = label || (selectedMinutes > 0 ? `${selectedMinutes}분` : "0분");
     remainingSeconds = selectedMinutes * 60;
+    subjectSelectedPresets[selectedSubjectId] = selectedMinutes > 0
+      ? { minutes: selectedMinutes, label: selectedPresetLabel }
+      : null;
     updateDurationTotal(); updateTimerDisplay(); updateStatus(() => formatPresetSessionStatus());
     document.querySelectorAll("#durationRow [data-preset-minutes]").forEach(button => button.classList.toggle("active", button.dataset.presetMinutes === String(selectedMinutes) && button.dataset.presetName === selectedPresetLabel));
   }
   function renderDurationPresets() {
     const row = $("durationRow");
     if (!row) return;
-    customPresets = normalizeDurationPresets(customPresets);
+    const activeSubjectId = selectedSubjectId;
+    const customPresets = normalizeDurationPresets(getSubjectPresets(activeSubjectId));
+    subjectPresetsMap[activeSubjectId] = customPresets;
     row.replaceChildren();
     customPresets.forEach((preset, index) => {
       const item = document.createElement("div");
@@ -2118,15 +2198,18 @@
         if (holdTimer !== null) { clearTimeout(holdTimer); holdTimer = null; }
       };
       const deletePreset = () => {
-        const removed = customPresets[index];
+        const list = getSubjectPresets(activeSubjectId);
+        const removed = list[index];
         if (!removed) return;
         const displayName = removed.name === `${removed.minutes}분` ? formatDurationLabel(Number(removed.minutes)) : removed.name;
         if (!window.confirm(formatDeletePresetConfirm(displayName))) return;
-        customPresets.splice(index, 1);
-        saveDurationPresets();
-        const sessionRunning = timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused;
+        list.splice(index, 1);
+        subjectPresetsMap[activeSubjectId] = list;
+        saveSubjectPresetsMap();
+        const sessionRunning = isTimerBusyForPresetSwitch();
         if (!sessionRunning && selectedPresetLabel === removed.name && selectedMinutes === Number(removed.minutes)) {
           selectedMinutes = 0; selectedPresetLabel = "0분"; selectedPresetCustomName = ""; remainingSeconds = 0;
+          delete subjectSelectedPresets[activeSubjectId];
           updateDurationTotal(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요");
         }
         renderDurationPresets();
@@ -2170,10 +2253,12 @@
     const minutes = Number($("presetMinutesInput").value);
     if (!Number.isInteger(minutes) || minutes < 1 || minutes > 600) { showToast(translateText("1~600분 사이의 시간을 입력해 주세요.")); return; }
     const name = enteredName || `${minutes}분`;
-    const existing = customPresets.findIndex(p => p.name === name);
+    const list = getSubjectPresets(selectedSubjectId);
+    const existing = list.findIndex(p => p.name === name);
     const preset = { name, minutes };
-    if (existing >= 0) customPresets[existing] = preset; else customPresets.push(preset);
-    saveDurationPresets();
+    if (existing >= 0) list[existing] = preset; else list.push(preset);
+    subjectPresetsMap[selectedSubjectId] = list;
+    saveSubjectPresetsMap();
     renderDurationPresets(); selectDuration(minutes, name, Boolean(enteredName));
     const newlyAddedBtn = $("durationRow")?.querySelector(`.duration-btn[data-preset-name="${CSS.escape(name)}"]`);
     newlyAddedBtn?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
@@ -2183,6 +2268,7 @@
   $("clearDurationBtn")?.addEventListener("click", () => {
     if (timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) { showToast(translateText("시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.")); return; }
     selectedMinutes = 0; selectedPresetLabel = "0분"; selectedPresetCustomName = ""; remainingSeconds = 0;
+    delete subjectSelectedPresets[selectedSubjectId];
     document.querySelectorAll("#durationRow [data-preset-minutes]").forEach(button => button.classList.remove("active"));
     updateDurationTotal(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요");
   });
@@ -2221,7 +2307,7 @@
     if (!form.hidden) $("subjectNameInput").focus();
   });
   $("subjectForm").addEventListener("submit", event => { event.preventDefault(); addSubject($("subjectNameInput").value); });
-  $("subjectSelect").addEventListener("change", event => { selectedSubjectId = event.target.value; renderSubjectSelect(); });
+  $("subjectSelect").addEventListener("change", event => { selectedSubjectId = event.target.value; syncDurationForSelectedSubject(); renderSubjectSelect(); });
   $("premiumBtn").addEventListener("click", () => {
     const dialog = $("premiumDialog");
     dialog.showModal();
@@ -2236,9 +2322,14 @@
       modeStates.timer = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [] };
       modeStates.stopwatch = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [] };
       stopwatchLaps = []; renderStopwatchLaps();
-      stopClockOnly(); $("subjectSelect").disabled = false; stopSound(); remainingSeconds = selectedMinutes * 60; stopwatchBaseSeconds = 0;
+      stopClockOnly(); $("subjectSelect").disabled = false; stopSound();
+      selectedMinutes = 0; selectedPresetLabel = "0분"; selectedPresetCustomName = ""; remainingSeconds = 0; stopwatchBaseSeconds = 0;
+      Object.keys(subjectSelectedPresets).forEach(k => delete subjectSelectedPresets[k]);
+      subjectPresetsMap = { [selectedSubjectId]: defaultDurationPresets() };
+      try { localStorage.removeItem(SUBJECT_PRESETS_KEY); localStorage.removeItem(PRESET_KEY); localStorage.removeItem(LEGACY_PRESET_KEY); } catch {}
+      saveSubjectPresetsMap();
       try { localStorage.removeItem("still-focus-footprint-v1"); } catch {}
-      saveState(); renderSubjectSelect(); updateStats(); updateTimerDisplay();
+      saveState(); renderSubjectSelect(); renderDurationPresets(); updateStats(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요");
       window.dispatchEvent(new CustomEvent("still:records-reset"));
       showToast(translateText("기록과 과목을 초기화했어요."));
     }
