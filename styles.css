@@ -368,8 +368,8 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
   flex:1;
   display:flex;
   flex-direction:column;
-  justify-content:space-evenly;
-  padding:0;
+  justify-content:space-between;
+  padding:0 0 4px;
   border:0;
   background:none;
   box-shadow:none;
@@ -378,7 +378,7 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
 .focus-card .mode-switch{
   width:min(268px,100%);
   padding:4px;
-  margin:4px auto 2px;
+  margin:0 auto 2px;
 }
 .focus-card .mode-btn{
   padding:8px 12px;
@@ -388,7 +388,7 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
   padding-top:4px;
 }
 .focus-card .moon-orbit{
-  width:clamp(178px,49vw,218px);
+  width:clamp(194px,53vw,240px);
 }
 .focus-card .moon-caption{
   margin-top:9px;
@@ -414,26 +414,26 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
   font-weight:600;
 }
 .focus-card .timer-display{
-  font-size:clamp(92px,26vw,128px);
+  font-size:clamp(100px,27.5vw,138px);
   letter-spacing:-3.5px;
   line-height:0.94;
-  height:clamp(96px,27vw,132px);
-  min-height:clamp(96px,27vw,132px);
+  height:clamp(104px,28.5vw,142px);
+  min-height:clamp(104px,28.5vw,142px);
   display:flex;
   align-items:center;
   justify-content:center;
   padding:0;
 }
 .focus-card .timer-display.is-wide{
-  font-size:clamp(78px,22vw,108px);
+  font-size:clamp(82px,22.8vw,114px);
   letter-spacing:-3px;
 }
 .focus-card .timer-display.is-hours{
-  font-size:clamp(64px,18vw,90px);
+  font-size:clamp(68px,18.5vw,94px);
   letter-spacing:-2.5px;
 }
 .focus-card .timer-display.breathing-countdown{
-  font-size:clamp(96px,27vw,132px);
+  font-size:clamp(104px,28.5vw,142px);
 }
 .focus-card .timer-controls{
   gap:20px;
