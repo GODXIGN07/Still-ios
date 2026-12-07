@@ -744,7 +744,11 @@
     // While the timer is idle, the rotating breathing tips own this caption.
     // Do not let the moon-progress renderer overwrite them with the old moon messages.
     const idleTipMode = mode === "timer" && breathingStartedAt === null && !breathingPaused && !sessionActive && timerInterval === null;
-    if (!idleTipMode && caption !== lastMoonCaption) { lastMoonCaption = caption; $("moonCaption").textContent = translateText(caption); }
+    const translatedCaption = translateText(caption);
+    if (!idleTipMode && (caption !== lastMoonCaption || $("moonCaption").textContent !== translatedCaption)) {
+      lastMoonCaption = caption;
+      $("moonCaption").textContent = translatedCaption;
+    }
   }
   function preciseProgress() {
     if (mode === "timer") {
@@ -1046,7 +1050,9 @@
     sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; $("subjectSelect").disabled = false;
     if (mode === "timer") remainingSeconds = selectedMinutes * 60;
     else stopwatchBaseSeconds = 0;
+    lastMoonCaption = "";
     updateTimerDisplay(); updateStatus("시간을 초기화했어요");
+    if (mode === "timer") startIdleCaptionRotation();
   }
   let timerAlarmActive = false;
   let timerAlarmLoopTimeout = null;
@@ -1154,7 +1160,9 @@
     sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; $("subjectSelect").disabled = false;
     if (mode === "timer") remainingSeconds = 0;
     else stopwatchBaseSeconds = 0;
+    lastMoonCaption = "";
     updateTimerDisplay(); updateStatus("세션 완료! 잘했어요 🎉");
+    if (mode === "timer") startIdleCaptionRotation();
     if (announce) showToast(translateText("공부 시간을 과목 기록에 저장했어요."));
   }
   function tick() {
@@ -1165,6 +1173,8 @@
   }
   function startActualTimer() {
     stopBreathing();
+    stopIdleCaptionRotation();
+    lastMoonCaption = "";
     if (!sessionActive) { sessionActive = true; sessionSubjectId = selectedSubjectId; lastTrackedElapsed = currentElapsedSeconds(); sessionLedger = []; }
     else lastTrackedElapsed = currentElapsedSeconds();
     if (mode === "timer") {
@@ -1200,6 +1210,8 @@
   function startBreathingMode() {
     if (mode !== "timer" || timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) return;
     if (selectedMinutes <= 0) { showToast(translateText("먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요.")); return; }
+    stopIdleCaptionRotation();
+    lastMoonCaption = "";
     breathingElapsedMs = 0;
     breathingPaused = false;
     breathingStartedAt = Date.now();
@@ -1233,13 +1245,19 @@
       rollbackTrackedSession();
       stopClockOnly(); stopSound(); sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0;
       if (mode === "timer") remainingSeconds = selectedMinutes * 60; else stopwatchBaseSeconds = 0;
-      updateTimerDisplay(); updateStatus("세션을 종료했어요"); showToast(translateText("30초 이하의 기록은 저장하지 않았어요.")); return;
+      lastMoonCaption = "";
+      updateTimerDisplay(); updateStatus("세션을 종료했어요");
+      if (mode === "timer") startIdleCaptionRotation();
+      showToast(translateText("30초 이하의 기록은 저장하지 않았어요.")); return;
     }
     trackElapsed(); stopClockOnly(); stopSound();
     state.sessions = (state.sessions || 0) + 1; saveState(); updateStats();
     sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; sessionLedger = [];
     if (mode === "timer") remainingSeconds = selectedMinutes * 60; else stopwatchBaseSeconds = 0;
-    updateTimerDisplay(); updateStatus("세션을 기록했어요"); showToast(translateText("공부 시간을 저장했어요. 잘했어요!"));
+    lastMoonCaption = "";
+    updateTimerDisplay(); updateStatus("세션을 기록했어요");
+    if (mode === "timer") startIdleCaptionRotation();
+    showToast(translateText("공부 시간을 저장했어요. 잘했어요!"));
   }
   function syncModeDurationVisibility() {
     const wrap = $("durationControlsWrap");
@@ -1595,9 +1613,10 @@
       if (homeCaptionFadeTimeout !== null) clearTimeout(homeCaptionFadeTimeout);
       caption.classList.add("is-fading");
       homeCaptionFadeTimeout = setTimeout(() => {
+        homeCaptionFadeTimeout = null;
+        if (mode !== "timer" || breathingStartedAt !== null || breathingPaused || sessionActive || timerInterval !== null) return;
         caption.textContent = translateText(idleBreathingTips[idleTipIndex]);
         requestAnimationFrame(() => caption.classList.remove("is-fading"));
-        homeCaptionFadeTimeout = null;
       }, 250);
     }, 4000);
   }
