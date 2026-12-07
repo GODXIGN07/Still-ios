@@ -12,8 +12,8 @@
   const UI_COPY = {
     ko: {
       rest: '휴식일',
-      posted: '게시 완료',
-      pending: '게시 대기',
+      recorded: '기록됨',
+      empty: '기록 없음',
       dayTitle: (n, d) => `${n}일 차 · ${d}`,
       tileAria: (n, d) => `${n}일 차 ${d} 미리보기`,
       pickImage: '이미지 파일을 선택해 주세요.',
@@ -28,8 +28,8 @@
     },
     en: {
       rest: 'Rest day',
-      posted: 'Posted',
-      pending: 'Ready to post',
+      recorded: 'Recorded',
+      empty: 'No records',
       dayTitle: (n, d) => `Day ${n} · ${d}`,
       tileAria: (n, d) => `Day ${n} ${d} preview`,
       pickImage: 'Please select an image file.',
@@ -44,8 +44,8 @@
     },
     ja: {
       rest: '休息日',
-      posted: '投稿完了',
-      pending: '投稿待ち',
+      recorded: '記録あり',
+      empty: '記録なし',
       dayTitle: (n, d) => `${n}日目 · ${d}`,
       tileAria: (n, d) => `${n}日目 ${d} プレビュー`,
       pickImage: '画像ファイルを選択してください。',
@@ -60,8 +60,8 @@
     },
     zh: {
       rest: '休息日',
-      posted: '已发布',
-      pending: '待发布',
+      recorded: '已记录',
+      empty: '暂无记录',
       dayTitle: (n, d) => `第 ${n} 天 · ${d}`,
       tileAria: (n, d) => `第 ${n} 天 ${d} 预览`,
       pickImage: '请选择图片文件。',
@@ -100,7 +100,7 @@
       const t = new Date(x.start);
       return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}` === day;
     });
-    return { day, seconds, rows, segments, rest: !!fp.tiles[day]?.rest, posted: !!fp.tiles[day]?.posted };
+    return { day, seconds, rows, segments, rest: !!fp.tiles[day]?.rest };
   }
 
   // 인스타그램 프로필 타일 비율(3:4)에 맞춰 사진 중앙을 3:4로 자른 뒤 3×3으로 분할합니다.
@@ -224,7 +224,7 @@
       const dayIndex = 8 - position, d = tileData(dayIndex), b = document.createElement('button');
       const dLabel = uiDateLabel(d.day);
       b.type = 'button';
-      b.className = 'footprint-tile' + (dayIndex === selected ? ' selected' : '') + (d.posted ? ' done' : '');
+      b.className = 'footprint-tile' + (dayIndex === selected ? ' selected' : '');
       b.setAttribute('aria-label', copy.tileAria(dayIndex + 1, dLabel));
       const thumb = document.createElement('canvas');
       thumb.width = 300;
@@ -233,18 +233,17 @@
       drawThumb(thumb, artworkTileIndex(dayIndex), d, dayIndex);
       const label = document.createElement('span');
       label.className = 'footprint-thumb-label';
-      label.textContent = `${dayIndex + 1} · ${d.rest ? copy.rest : d.posted ? copy.posted : dLabel}`;
+      label.textContent = `${dayIndex + 1} · ${d.rest ? copy.rest : dLabel}`;
       b.append(thumb, label);
       b.addEventListener('click', () => { selected = dayIndex; render(); });
       grid.append(b);
-      if (d.posted) count++;
+      if (d.seconds > 0 || d.rest) count++;
     }
     $('footprintProgress').textContent = `${count} / 9`;
     $('footprintStart').value = fp.start;
     const selectedData = tileData(selected);
     $('footprintDayTitle').textContent = copy.dayTitle(selected + 1, uiDateLabel(dayAt(selected)));
-    $('footprintDayState').textContent = selectedData.rest ? copy.rest : selectedData.posted ? copy.posted : copy.pending;
-    $('footprintPosted').checked = selectedData.posted;
+    $('footprintDayState').textContent = selectedData.rest ? copy.rest : selectedData.seconds > 0 ? copy.recorded : copy.empty;
     if ($('footprintPhotoName')) {
       $('footprintPhotoName').textContent = fp.photoData ? (fp.photoName || copy.photoSelected) : copy.noFile;
     }
@@ -282,15 +281,6 @@
     x.font = `800 40px ${COVER_FONT}`;
     const mins = Math.round(d.seconds / 60), value = d.rest ? 'REST' : `${Math.floor(mins / 60)}H ${mins % 60}M`;
     x.fillText(value, 16, 92);
-    if (d.posted) {
-      x.fillStyle = '#fff';
-      x.beginPath();
-      x.arc(w - 25, 25, 13, 0, Math.PI * 2);
-      x.fill();
-      x.fillStyle = '#24382d';
-      x.font = 'bold 18px Arial';
-      x.fillText('✓', w - 32, 32);
-    }
   }
 
   function download(canvas, name) {
@@ -345,7 +335,6 @@
   $('footprintStart').addEventListener('change', e => { if (e.target.value) { fp.start = e.target.value; selected = 0; persist(); render(); } });
   $('footprintRest').addEventListener('click', () => { const d = dayAt(selected); fp.tiles[d] = { ...(fp.tiles[d] || {}), rest: true }; persist(); render(); });
   $('footprintNew').addEventListener('click', () => { if (!confirm(uiCopy().newConfirm)) return; fp = { ...fp, start: today(), tiles: {} }; selected = 0; persist(); render(); });
-  $('footprintPosted').addEventListener('change', e => { const d = dayAt(selected); fp.tiles[d] = { ...(fp.tiles[d] || {}), posted: e.target.checked }; persist(); render(); });
   $('downloadCover').addEventListener('click', () => download($('footprintCover'), `still-footprint-${dayAt(selected)}-cover.png`));
   $('downloadReport').addEventListener('click', () => download($('footprintReport'), `still-footprint-${dayAt(selected)}-report.png`));
   $('downloadBoth').addEventListener('click', () => {
