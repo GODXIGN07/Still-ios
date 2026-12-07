@@ -7,7 +7,7 @@
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20261208z">
+  <link rel="stylesheet" href="styles.css?v=20261209a">
 </head>
 <body data-theme="sand" data-active-screen="focus">
   <section id="introScreen" class="intro-screen" aria-label="시작 화면">
@@ -128,6 +128,12 @@
               <input id="presetMinutesInput" type="number" min="1" max="600" placeholder="분" aria-label="시간(분)" required>
               <button class="subject-add-btn" type="submit">버튼 만들기</button>
             </form>
+          </div>
+          <div id="stopwatchLapWrap" class="stopwatch-lap-wrap is-hidden" aria-hidden="true">
+            <div class="stopwatch-lap-strip">
+              <div id="stopwatchLapRow" class="stopwatch-lap-row" aria-label="스톱워치 구간 기록"></div>
+              <button id="stopwatchLapBtn" class="stopwatch-lap-btn" type="button" disabled>구간 기록</button>
+            </div>
           </div>
         </div>
       </div>
@@ -283,7 +289,7 @@
     <button id="premiumOkayBtn" class="start-btn full-width" type="button">알겠어요</button>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261208z"></script>
-  <script src="footprint.js?v=20261208z"></script>
+  <script src="app.js?v=20261209a"></script>
+  <script src="footprint.js?v=20261209a"></script>
 </body>
 </html>

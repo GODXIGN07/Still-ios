@@ -66,9 +66,9 @@
   Object.assign(extraTranslations.ja, missingTranslations.ja);
   Object.assign(extraTranslations.zh, missingTranslations.zh);
   const stopwatchTranslations = {
-    en: {"스톱워치 시작":"Start stopwatch", "스톱워치 준비 완료":"Stopwatch ready", "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.":"Press the stop button to finish and save a stopwatch session. Study time is tracked while it runs.", "타이머 초기화":"Reset timer", "스톱워치 초기화":"Reset stopwatch", "시간 초기화":"Time reset", "세션을 종료했어요":"Session ended", "세션을 기록했어요":"Session saved", "30초 이하의 기록은 저장하지 않았어요.":"Sessions of 30 seconds or less are not saved.", "기록할 공부 시간이 없어요.":"There is no study time to save.", "공부 시간을 저장했어요. 잘했어요!":"Study time saved. Well done!", "진행 중인 세션을 먼저 종료하거나 초기화해 주세요.":"Finish or reset the current session first.", "모드를 바꾸려면 먼저 일시정지해 주세요.":"Pause before switching modes.", "시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.":"Reset the current session before changing the duration.", "한 시간의 집중을 채웠어요 · 다음 달 주기로 이어져요":"One hour of focus completed · continuing into the next lunar cycle"},
-    ja: {"스톱워치 시작":"ストップウォッチを開始", "스톱워치 준비 완료":"ストップウォッチの準備完了", "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.":"停止ボタンを押すと計測を終了して記録します。計測中も学習時間は記録されます。", "타이머 초기화":"タイマーをリセット", "스톱워치 초기화":"ストップウォッチをリセット", "시간 초기화":"時間をリセット", "세션을 종료했어요":"セッションを終了しました", "세션을 기록했어요":"セッションを記録しました", "30초 이하의 기록은 저장하지 않았어요.":"30秒以下のセッションは保存されません。", "기록할 공부 시간이 없어요.":"記録する学習時間がありません。", "공부 시간을 저장했어요. 잘했어요!":"学習時間を保存しました。お疲れさま！", "진행 중인 세션을 먼저 종료하거나 초기화해 주세요.":"進行中のセッションを終了またはリセットしてください。", "모드를 바꾸려면 먼저 일시정지해 주세요.":"モードを切り替える前に一時停止してください。", "시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.":"時間を変更する前に現在のセッションをリセットしてください。", "한 시간의 집중을 채웠어요 · 다음 달 주기로 이어져요":"1時間の集中を達成しました · 次の月のサイクルへ続きます"},
-    zh: {"스톱워치 시작":"开始秒表", "스톱워치 준비 완료":"秒表已准备就绪", "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.":"点击停止按钮结束并保存计时。计时过程中也会累计学习时长。", "타이머 초기화":"重置计时器", "스톱워치 초기화":"重置秒表", "시간 초기화":"时间已重置", "세션을 종료했어요":"时段已结束", "세션을 기록했어요":"时段已记录", "30초 이하의 기록은 저장하지 않았어요.":"少于或等于30秒的时段不会保存。", "기록할 공부 시간이 없어요.":"没有可保存的学习时长。", "공부 시간을 저장했어요. 잘했어요!":"学习时长已保存，做得好！", "진행 중인 세션을 먼저 종료하거나 초기화해 주세요.":"请先结束或重置当前时段。", "모드를 바꾸려면 먼저 일시정지해 주세요.":"请先暂停，再切换模式。", "시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.":"更改时长前，请先重置当前时段。", "한 시간의 집중을 채웠어요 · 다음 달 주기로 이어져요":"已专注满一小时 · 继续进入下一个月相周期"}
+    en: {"스톱워치 시작":"Start stopwatch", "스톱워치 준비 완료":"Stopwatch ready", "구간 기록":"Lap", "스톱워치 구간 기록":"Stopwatch lap records", "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.":"Press the stop button to finish and save a stopwatch session. Study time is tracked while it runs.", "타이머 초기화":"Reset timer", "스톱워치 초기화":"Reset stopwatch", "시간 초기화":"Time reset", "세션을 종료했어요":"Session ended", "세션을 기록했어요":"Session saved", "30초 이하의 기록은 저장하지 않았어요.":"Sessions of 30 seconds or less are not saved.", "기록할 공부 시간이 없어요.":"There is no study time to save.", "공부 시간을 저장했어요. 잘했어요!":"Study time saved. Well done!", "진행 중인 세션을 먼저 종료하거나 초기화해 주세요.":"Finish or reset the current session first.", "모드를 바꾸려면 먼저 일시정지해 주세요.":"Pause before switching modes.", "시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.":"Reset the current session before changing the duration.", "한 시간의 집중을 채웠어요 · 다음 달 주기로 이어져요":"One hour of focus completed · continuing into the next lunar cycle"},
+    ja: {"스톱워치 시작":"ストップウォッチを開始", "스톱워치 준비 완료":"ストップウォッチの準備完了", "구간 기록":"ラップ", "스톱워치 구간 기록":"ストップウォッチのラップ記録", "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.":"停止ボタンを押すと計測を終了して記録します。計測中も学習時間は記録されます。", "타이머 초기화":"タイマーをリセット", "스톱워치 초기화":"ストップウォッチをリセット", "시간 초기화":"時間をリセット", "세션을 종료했어요":"セッションを終了しました", "세션을 기록했어요":"セッションを記録しました", "30초 이하의 기록은 저장하지 않았어요.":"30秒以下のセッションは保存されません。", "기록할 공부 시간이 없어요.":"記録する学習時間がありません。", "공부 시간을 저장했어요. 잘했어요!":"学習時間を保存しました。お疲れさま！", "진행 중인 세션을 먼저 종료하거나 초기화해 주세요.":"進行中のセッションを終了またはリセットしてください。", "모드를 바꾸려면 먼저 일시정지해 주세요.":"モードを切り替える前に一時停止してください。", "시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.":"時間を変更する前に現在のセッションをリセットしてください。", "한 시간의 집중을 채웠어요 · 다음 달 주기로 이어져요":"1時間の集中を達成しました · 次の月のサイクルへ続きます"},
+    zh: {"스톱워치 시작":"开始秒表", "스톱워치 준비 완료":"秒表已准备就绪", "구간 기록":"计次", "스톱워치 구간 기록":"秒表计次记录", "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.":"点击停止按钮结束并保存计时。计时过程中也会累计学习时长。", "타이머 초기화":"重置计时器", "스톱워치 초기화":"重置秒表", "시간 초기화":"时间已重置", "세션을 종료했어요":"时段已结束", "세션을 기록했어요":"时段已记录", "30초 이하의 기록은 저장하지 않았어요.":"少于或等于30秒的时段不会保存。", "기록할 공부 시간이 없어요.":"没有可保存的学习时长。", "공부 시간을 저장했어요. 잘했어요!":"学习时长已保存，做得好！", "진행 중인 세션을 먼저 종료하거나 초기화해 주세요.":"请先结束或重置当前时段。", "모드를 바꾸려면 먼저 일시정지해 주세요.":"请先暂停，再切换模式。", "시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.":"更改时长前，请先重置当前时段。", "한 시간의 집중을 채웠어요 · 다음 달 주기로 이어져요":"已专注满一小时 · 继续进入下一个月相周期"}
   };
   // Explicit stopwatch UI copy: keep these exact Korean source strings available
   // to every language, including status text refreshed after a language switch.
@@ -425,7 +425,7 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(node => {
-      if(node.parentElement?.closest(".brand-mark, h1, .intro-title, #introGreeting, #introMakerCredit, script, style, [data-ko][data-en], #subjectChoices, #durationRow, #subjectRecords, #timelineLegend, #footprintPhotoName, #footprintSettingsSummary")) return;
+      if(node.parentElement?.closest(".brand-mark, h1, .intro-title, #introGreeting, #introMakerCredit, script, style, [data-ko][data-en], #subjectChoices, #durationRow, #stopwatchLapRow, #subjectRecords, #timelineLegend, #footprintPhotoName, #footprintSettingsSummary")) return;
       if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
       const source = originalTextNodes.get(node), trimmed = source.trim();
       if (!trimmed) return;
@@ -574,24 +574,74 @@
   let sessionSubjectId = null;
   let lastTrackedElapsed = 0;
   let sessionLedger = [];
+  let stopwatchLaps = [];
   const modeStates = {
-    timer: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [] },
-    stopwatch: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [] }
+    timer: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [] },
+    stopwatch: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [] }
   };
   function saveCurrentModeState() {
     modeStates[mode] = {
       sessionActive,
       sessionSubjectId,
       lastTrackedElapsed,
-      sessionLedger: [...sessionLedger]
+      sessionLedger: [...sessionLedger],
+      stopwatchLaps: [...stopwatchLaps]
     };
   }
   function restoreModeState(targetMode) {
-    const saved = modeStates[targetMode] || { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [] };
+    const saved = modeStates[targetMode] || { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [] };
     sessionActive = Boolean(saved.sessionActive);
     sessionSubjectId = saved.sessionSubjectId || null;
     lastTrackedElapsed = Number(saved.lastTrackedElapsed || 0);
     sessionLedger = Array.isArray(saved.sessionLedger) ? [...saved.sessionLedger] : [];
+    stopwatchLaps = Array.isArray(saved.stopwatchLaps) ? [...saved.stopwatchLaps] : [];
+  }
+  function formatLapClock(totalSeconds) {
+    const clean = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+    const hours = Math.floor(clean / 3600);
+    const mins = Math.floor((clean % 3600) / 60);
+    const secs = clean % 60;
+    return hours > 0
+      ? `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`
+      : `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+  function canRecordStopwatchLap() {
+    return mode === "stopwatch" && (timerInterval !== null || (sessionActive && currentElapsedSeconds() > 0));
+  }
+  function updateStopwatchLapUi() {
+    const btn = $("stopwatchLapBtn");
+    if (!btn) return;
+    btn.disabled = !canRecordStopwatchLap();
+  }
+  function renderStopwatchLaps() {
+    const row = $("stopwatchLapRow");
+    if (!row) return;
+    row.replaceChildren();
+    stopwatchLaps.forEach((lap, idx) => {
+      const chip = document.createElement("span");
+      chip.className = "stopwatch-lap-chip" + (idx === stopwatchLaps.length - 1 ? " is-latest" : "");
+      const totalStr = formatLapClock(lap.totalSeconds);
+      const splitStr = formatLapClock(lap.splitSeconds);
+      chip.textContent = lap.index > 1 ? `#${lap.index} · ${totalStr} (+${splitStr})` : `#${lap.index} · ${totalStr}`;
+      row.appendChild(chip);
+    });
+    const latestChip = row.lastElementChild;
+    if (latestChip) {
+      row.scrollLeft = row.scrollWidth;
+    }
+    updateStopwatchLapUi();
+  }
+  function recordStopwatchLap() {
+    if (!canRecordStopwatchLap()) return;
+    const totalSeconds = currentElapsedSeconds();
+    const prevTotal = stopwatchLaps.length ? stopwatchLaps[stopwatchLaps.length - 1].totalSeconds : 0;
+    const splitSeconds = Math.max(0, totalSeconds - prevTotal);
+    stopwatchLaps.push({
+      index: stopwatchLaps.length + 1,
+      totalSeconds,
+      splitSeconds
+    });
+    renderStopwatchLaps();
   }
   let segmentSequence = 0;
   const SOUND_KEY = "still-focus-sound-v1";
@@ -1111,28 +1161,72 @@
     if (timerInterval !== null) { tick(); stopClockOnly(); }
     sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; $("subjectSelect").disabled = false;
     if (mode === "timer") remainingSeconds = selectedMinutes * 60;
-    else stopwatchBaseSeconds = 0;
+    else {
+      stopwatchBaseSeconds = 0;
+      stopwatchLaps = [];
+      renderStopwatchLaps();
+    }
     lastMoonCaption = "";
-    updateTimerDisplay(); updateStatus("시간을 초기화했어요");
+    updateTimerDisplay(); updateStopwatchLapUi(); updateStatus("시간을 초기화했어요");
   }
   let timerAlarmActive = false;
   let timerAlarmLoopTimeout = null;
   let timerAlarmNodes = [];
+  let timerAlarmBusNodes = [];
+  let timerAlarmMasterGain = null;
   let timerAlarmControl = null;
+
+  function createSpaceReverbBuffer(ctx, duration = 2.8) {
+    const sampleRate = ctx.sampleRate || 44100;
+    const length = Math.max(1, Math.floor(sampleRate * duration));
+    const buffer = ctx.createBuffer(2, length, sampleRate);
+    let seed = 0x51a7c0de;
+    const nextRand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return (seed / 0xffffffff) * 2 - 1;
+    };
+    const riseSamples = Math.floor(sampleRate * 0.025);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = buffer.getChannelData(ch);
+      let lp = 0;
+      for (let i = 0; i < length; i++) {
+        const progress = i / length;
+        const env = (i < riseSamples ? i / riseSamples : 1) * Math.pow(1 - progress, 2.45);
+        lp = lp * 0.72 + nextRand() * 0.28;
+        data[i] = lp * env * 0.65;
+      }
+    }
+    return buffer;
+  }
 
   function stopTimerAlarm() {
     timerAlarmActive = false;
     if (timerAlarmLoopTimeout !== null) clearTimeout(timerAlarmLoopTimeout);
     timerAlarmLoopTimeout = null;
     const now = audioCtx ? audioCtx.currentTime : 0;
-    timerAlarmNodes.forEach(({ osc, gain }) => {
+    if (timerAlarmMasterGain && audioCtx) {
+      try {
+        timerAlarmMasterGain.gain.cancelScheduledValues(now);
+        timerAlarmMasterGain.gain.setTargetAtTime(0.0001, now, 0.04);
+      } catch (_) {}
+    }
+    const nodesToStop = timerAlarmNodes;
+    const busToDisconnect = timerAlarmBusNodes;
+    timerAlarmNodes = [];
+    timerAlarmBusNodes = [];
+    timerAlarmMasterGain = null;
+    nodesToStop.forEach(({ osc, gain }) => {
       try {
         gain.gain.cancelScheduledValues(now);
-        gain.gain.setTargetAtTime(0.0001, now, 0.025);
-        osc.stop(now + 0.12);
+        gain.gain.setTargetAtTime(0.0001, now, 0.03);
+        osc.stop(now + 0.16);
       } catch (_) {}
     });
-    timerAlarmNodes = [];
+    if (busToDisconnect.length) {
+      setTimeout(() => {
+        busToDisconnect.forEach(node => { try { node.disconnect(); } catch (_) {} });
+      }, 220);
+    }
     if (timerAlarmControl) timerAlarmControl.remove();
     timerAlarmControl = null;
   }
@@ -1155,58 +1249,134 @@
   }
 
   function playTimerAlarm() {
-    // E5-G5-B5(2 beats)-C6-B5(2)-G5-B5(2)-E5-G5-B5(2)-C6-B5(2)-G5-E5(2)
-    // The melody repeats until the user presses the stop-alarm button.
+    // Cinematic lunar/space instrumental theme (F#m9 -> C#m7 -> Amaj9 -> Emaj7/G#)
+    // Warm analog pad swell + deep sub-bass + echoing celestial piano/harp arpeggio.
     try {
+      stopTimerAlarm();
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return;
       if (!audioCtx) audioCtx = new AudioContextClass();
       const ctx = audioCtx;
       timerAlarmActive = true;
       showTimerAlarmControl();
-      const beat = 0.22;
-      const melody = [
-        [659.25, 1], // E5
-        [783.99, 1], // G5
-        [987.77, 2], // B5
-        [1046.50, 1], // C6
-        [987.77, 2], // B5
-        [783.99, 1], // G5
-        [987.77, 2], // B5
-        [659.25, 1], // E5
-        [783.99, 1], // G5
-        [987.77, 2], // B5
-        [1046.50, 1], // C6
-        [987.77, 2], // B5
-        [783.99, 1], // G5
-        [659.25, 2]  // E5
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, ctx.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.55, ctx.currentTime + 0.25);
+
+      const compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.setValueAtTime(-16, ctx.currentTime);
+      compressor.knee.setValueAtTime(14, ctx.currentTime);
+      compressor.ratio.setValueAtTime(4, ctx.currentTime);
+
+      const dryGain = ctx.createGain();
+      dryGain.gain.setValueAtTime(0.54, ctx.currentTime);
+
+      const wetFilter = ctx.createBiquadFilter();
+      wetFilter.type = "lowpass";
+      wetFilter.frequency.setValueAtTime(2200, ctx.currentTime);
+
+      const convolver = ctx.createConvolver();
+      convolver.buffer = createSpaceReverbBuffer(ctx, 2.8);
+
+      const wetGain = ctx.createGain();
+      wetGain.gain.setValueAtTime(0.52, ctx.currentTime);
+
+      dryGain.connect(master);
+      wetFilter.connect(convolver);
+      convolver.connect(wetGain);
+      wetGain.connect(master);
+      master.connect(compressor);
+      compressor.connect(ctx.destination);
+
+      timerAlarmMasterGain = master;
+      timerAlarmBusNodes = [master, compressor, dryGain, wetFilter, convolver, wetGain];
+
+      const scheduleVoice = ({ type, freq, detune = 0, start, duration, peak, attack = 0.02, pan = 0, filterCutoff = null }) => {
+        const osc = ctx.createOscillator();
+        const env = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, start);
+        if (detune) osc.detune.setValueAtTime(detune, start);
+
+        env.gain.setValueAtTime(0.0001, start);
+        env.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), start + attack);
+        env.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+        let tailNode = osc;
+        if (filterCutoff) {
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(filterCutoff * 0.45, start);
+          lp.frequency.exponentialRampToValueAtTime(filterCutoff, start + duration * 0.45);
+          lp.frequency.exponentialRampToValueAtTime(filterCutoff * 0.55, start + duration);
+          tailNode.connect(lp);
+          tailNode = lp;
+        }
+        tailNode.connect(env);
+
+        let panNode = env;
+        if (pan && typeof ctx.createStereoPanner === "function") {
+          const panner = ctx.createStereoPanner();
+          panner.pan.setValueAtTime(pan, start);
+          env.connect(panner);
+          panNode = panner;
+        }
+        panNode.connect(dryGain);
+        panNode.connect(wetFilter);
+
+        osc.start(start);
+        osc.stop(start + duration + 0.05);
+        const entry = { osc, gain: env };
+        timerAlarmNodes.push(entry);
+        osc.onended = () => {
+          timerAlarmNodes = timerAlarmNodes.filter(item => item !== entry);
+          try { osc.disconnect(); env.disconnect(); } catch (_) {}
+        };
+      };
+
+      const beat = 0.72;
+      const phrase = [
+        { bass: 55.00, pad: [110.00, 164.81, 246.94, 369.99], arp: [493.88, 659.25, 739.99, 987.77], chime: 1318.51 },
+        { bass: 69.30, pad: [138.59, 207.65, 311.13, 329.63], arp: [554.37, 659.25, 830.61, 659.25], chime: 1244.51 },
+        { bass: 46.25, pad: [92.50, 138.59, 220.00, 329.63], arp: [440.00, 554.37, 739.99, 880.00], chime: 1108.73 },
+        { bass: 51.91, pad: [103.83, 164.81, 246.94, 311.13], arp: [493.88, 622.25, 830.61, 659.25], chime: 987.77 }
       ];
+      const barDur = beat * 4;
+      const loopDur = barDur * phrase.length;
+
       const ring = () => {
         if (!timerAlarmActive) return;
-        const now = ctx.currentTime;
-        let offset = 0;
-        melody.forEach(([frequency, beats]) => {
-          const start = now + offset;
-          const duration = beat * beats;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(frequency, start);
-          gain.gain.setValueAtTime(0.0001, start);
-          gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
-          gain.gain.setValueAtTime(0.16, start + Math.max(0.025, duration - 0.045));
-          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(start); osc.stop(start + duration + 0.015);
-          timerAlarmNodes.push({ osc, gain });
-          osc.onended = () => { timerAlarmNodes = timerAlarmNodes.filter(node => node.osc !== osc); };
-          offset += duration;
+        const now = ctx.currentTime + 0.04;
+        phrase.forEach((bar, barIdx) => {
+          const barStart = now + barIdx * barDur;
+          // Deep lunar sub-bass swell
+          scheduleVoice({ type: "sine", freq: bar.bass, start: barStart, duration: barDur + 0.35, peak: 0.14, attack: 0.65 });
+          scheduleVoice({ type: "triangle", freq: bar.bass * 2, start: barStart, duration: barDur + 0.35, peak: 0.06, attack: 0.7, filterCutoff: 380 });
+
+          // Warm cinematic cosmic strings pad
+          bar.pad.forEach((freq, idx) => {
+            const det = idx % 2 === 0 ? -4 : 4;
+            const pan = (idx - 1.5) * 0.16;
+            scheduleVoice({ type: "triangle", freq, detune: det, start: barStart, duration: barDur + 0.45, peak: 0.055, attack: 0.75, pan, filterCutoff: 950 });
+            scheduleVoice({ type: "sine", freq, detune: -det, start: barStart, duration: barDur + 0.45, peak: 0.045, attack: 0.8, pan: -pan });
+          });
+
+          // Starlight chime at each chord change
+          scheduleVoice({ type: "sine", freq: bar.chime, start: barStart + 0.05, duration: 2.6, peak: 0.032, attack: 0.03, pan: barIdx % 2 === 0 ? -0.32 : 0.32 });
+
+          // Felt-piano / celestial harp arpeggio notes
+          bar.arp.forEach((freq, stepIdx) => {
+            const noteStart = barStart + stepIdx * beat;
+            const pan = -0.22 + stepIdx * 0.15;
+            scheduleVoice({ type: "sine", freq, start: noteStart, duration: 2.1, peak: 0.105, attack: 0.018, pan });
+            scheduleVoice({ type: "triangle", freq: freq * 2, start: noteStart, duration: 1.15, peak: 0.018, attack: 0.012, pan, filterCutoff: 2400 });
+          });
         });
-        timerAlarmLoopTimeout = setTimeout(() => {
-          timerAlarmNodes = timerAlarmNodes.filter(({ osc }) => osc.stopTime === undefined);
-          ring();
-        }, offset * 1000);
+
+        timerAlarmLoopTimeout = setTimeout(ring, loopDur * 1000);
       };
+
       if (ctx.state === "suspended") ctx.resume().then(ring).catch(() => {});
       else ring();
     } catch (err) { console.warn("타이머 알람을 재생하지 못했어요.", err); }
@@ -1232,6 +1402,7 @@
     if (mode === "timer" && endAt !== null && remainingSeconds <= 0) completeSession(true);
   }
   function startActualTimer() {
+    stopTimerAlarm();
     stopBreathing();
     lastMoonCaption = "";
     if (!sessionActive) { sessionActive = true; sessionSubjectId = selectedSubjectId; lastTrackedElapsed = currentElapsedSeconds(); sessionLedger = []; }
@@ -1244,6 +1415,7 @@
     $("subjectSelect").disabled = false;
     updateStatus(() => formatStudyingStatus(sessionSubjectId));
     timerInterval = setInterval(tick, 250);
+    if (mode === "stopwatch") updateStopwatchLapUi();
     startProgressAnimation();
     if (!soundOn && soundPrefs.autoPlayWithTimer) startSound();
     tick();
@@ -1290,7 +1462,7 @@
     if (timerInterval !== null) {
       tick();
       if (mode === "stopwatch") stopwatchBaseSeconds = currentElapsedSeconds();
-      stopClockOnly(); updateTimerDisplay(); updateStatus("일시정지했어요");
+      stopClockOnly(); updateTimerDisplay(); if (mode === "stopwatch") updateStopwatchLapUi(); updateStatus("일시정지했어요");
       return;
     }
     if (mode === "timer" && selectedMinutes <= 0) { showToast(translateText("먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요.")); return; }
@@ -1303,26 +1475,39 @@
     if (elapsed <= 30) {
       rollbackTrackedSession();
       stopClockOnly(); stopSound(); sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0;
-      if (mode === "timer") remainingSeconds = selectedMinutes * 60; else stopwatchBaseSeconds = 0;
+      if (mode === "timer") remainingSeconds = selectedMinutes * 60; else { stopwatchBaseSeconds = 0; stopwatchLaps = []; renderStopwatchLaps(); }
       lastMoonCaption = "";
-      updateTimerDisplay(); updateStatus("세션을 종료했어요");
+      updateTimerDisplay(); updateStopwatchLapUi(); updateStatus("세션을 종료했어요");
       showToast(translateText("30초 이하의 기록은 저장하지 않았어요.")); return;
     }
     trackElapsed(); stopClockOnly(); stopSound();
     state.sessions = (state.sessions || 0) + 1; saveState(); updateStats();
     sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; sessionLedger = [];
-    if (mode === "timer") remainingSeconds = selectedMinutes * 60; else stopwatchBaseSeconds = 0;
+    if (mode === "timer") remainingSeconds = selectedMinutes * 60; else { stopwatchBaseSeconds = 0; stopwatchLaps = []; renderStopwatchLaps(); }
     lastMoonCaption = "";
-    updateTimerDisplay(); updateStatus("세션을 기록했어요");
+    updateTimerDisplay(); updateStopwatchLapUi(); updateStatus("세션을 기록했어요");
     showToast(translateText("공부 시간을 저장했어요. 잘했어요!"));
   }
   function syncModeDurationVisibility() {
     const wrap = $("durationControlsWrap");
-    if (!wrap) return;
     const isTimer = mode === "timer";
-    wrap.classList.toggle("is-stopwatch-hidden", !isTimer);
-    wrap.setAttribute("aria-hidden", String(!isTimer));
-    wrap.querySelectorAll("button, input").forEach(el => { el.disabled = !isTimer; });
+    if (wrap) {
+      wrap.classList.toggle("is-stopwatch-hidden", !isTimer);
+      wrap.setAttribute("aria-hidden", String(!isTimer));
+      wrap.querySelectorAll("button, input").forEach(el => { el.disabled = !isTimer; });
+      if (!isTimer && $("customDurationForm")) $("customDurationForm").hidden = true;
+    }
+    const lapWrap = $("stopwatchLapWrap");
+    if (lapWrap) {
+      lapWrap.classList.toggle("is-hidden", isTimer);
+      lapWrap.setAttribute("aria-hidden", String(isTimer));
+      if (isTimer) {
+        const lapBtn = $("stopwatchLapBtn");
+        if (lapBtn) lapBtn.disabled = true;
+      } else {
+        renderStopwatchLaps();
+      }
+    }
   }
   function setMode(nextMode) {
     if (breathingStartedAt !== null || breathingPaused) { showToast(translateText("심호흡을 마치거나 건너뛴 뒤 모드를 바꿔 주세요.")); return; }
@@ -1838,6 +2023,8 @@
   });
   $("timerModeBtn").addEventListener("click", () => setMode("timer"));
   $("stopwatchModeBtn").addEventListener("click", () => setMode("stopwatch"));
+  bindButtonHaptic($("stopwatchLapBtn"), () => mode === "stopwatch" && canRecordStopwatchLap(), "LIGHT");
+  $("stopwatchLapBtn")?.addEventListener("click", recordStopwatchLap);
   function formatDurationLabel(minutes) {
     const hours = Math.floor(minutes / 60), mins = minutes % 60;
     const hUnit = currentLanguage === "en" ? " h" : translateText("시간");
@@ -1994,8 +2181,9 @@
   $("clearDataBtn").addEventListener("click", () => {
     if (confirm(translateText("이 기기에 저장된 집중 기록과 과목을 모두 초기화할까요?"))) {
       state = defaultState(); selectedSubjectId = state.subjects[0].id; sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; sessionLedger = [];
-      modeStates.timer = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [] };
-      modeStates.stopwatch = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [] };
+      modeStates.timer = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [] };
+      modeStates.stopwatch = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [] };
+      stopwatchLaps = []; renderStopwatchLaps();
       stopClockOnly(); $("subjectSelect").disabled = false; stopSound(); remainingSeconds = selectedMinutes * 60; stopwatchBaseSeconds = 0;
       try { localStorage.removeItem("still-focus-footprint-v1"); } catch {}
       saveState(); renderSubjectSelect(); updateStats(); updateTimerDisplay();
