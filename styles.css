@@ -406,21 +406,26 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
   font-weight:600;
 }
 .focus-card .timer-display{
-  font-size:clamp(80px,22vw,108px);
-  letter-spacing:-3px;
-  height:clamp(86px,23vw,114px);
-  min-height:clamp(86px,23vw,114px);
+  font-size:clamp(92px,26vw,128px);
+  letter-spacing:-3.5px;
+  line-height:0.94;
+  height:clamp(96px,27vw,132px);
+  min-height:clamp(96px,27vw,132px);
   display:flex;
   align-items:center;
   justify-content:center;
   padding:0;
 }
+.focus-card .timer-display.is-wide{
+  font-size:clamp(78px,22vw,108px);
+  letter-spacing:-3px;
+}
 .focus-card .timer-display.is-hours{
-  font-size:clamp(62px,16.5vw,86px);
+  font-size:clamp(64px,18vw,90px);
   letter-spacing:-2.5px;
 }
 .focus-card .timer-display.breathing-countdown{
-  font-size:clamp(82px,22.5vw,110px);
+  font-size:clamp(96px,27vw,132px);
 }
 .focus-card .timer-controls{
   gap:20px;
@@ -453,10 +458,6 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
   visibility:hidden;
   opacity:0;
   pointer-events:none;
-}
-.focus-card .duration-total{
-  margin:0;
-  font-size:12px;
 }
 .focus-card .duration-strip{
   display:flex;
@@ -516,17 +517,22 @@ body.focus-compact .focus-card .moon-orbit{
   width:clamp(112px,30vw,138px);
 }
 body.focus-compact .focus-card .timer-display{
-  font-size:clamp(54px,14.5vw,68px);
-  height:clamp(60px,15.5vw,74px);
-  min-height:clamp(60px,15.5vw,74px);
+  font-size:clamp(62px,16.5vw,78px);
+  line-height:0.95;
+  height:clamp(66px,17.5vw,82px);
+  min-height:clamp(66px,17.5vw,82px);
   padding:0;
 }
+body.focus-compact .focus-card .timer-display.is-wide{
+  font-size:clamp(54px,14.5vw,68px);
+  letter-spacing:-2.5px;
+}
 body.focus-compact .focus-card .timer-display.is-hours{
-  font-size:clamp(44px,11.5vw,56px);
+  font-size:clamp(46px,12.2vw,60px);
   letter-spacing:-2px;
 }
 body.focus-compact .focus-card .timer-display.breathing-countdown{
-  font-size:clamp(56px,15vw,70px);
+  font-size:clamp(64px,17vw,80px);
 }
 body.focus-compact .focus-card .icon-btn{
   width:38px;

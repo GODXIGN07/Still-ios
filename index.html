@@ -7,7 +7,7 @@
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20261208q">
+  <link rel="stylesheet" href="styles.css?v=20261208r">
 </head>
 <body data-theme="sand" data-active-screen="focus">
   <section id="introScreen" class="intro-screen" aria-label="시작 화면">
@@ -62,7 +62,7 @@
     <div class="app-screen active" data-screen="focus">
     <section id="focusCard" class="focus-card" aria-label="집중 설정 및 타이머">
       <div class="subject-block" aria-label="과목 설정">
-        <div class="section-heading"><div><h3 data-ko="오늘 공부할 과목" data-en="Your study subjects">오늘 공부할 과목</h3></div><span class="tiny muted">과목별로 시간을 모아요</span></div>
+        <div class="section-heading"><div><h3 data-ko="지금 공부할 과목" data-en="Studying now">지금 공부할 과목</h3></div></div>
         <div class="subject-row">
           <div id="subjectChoices" class="subject-choices" role="group" aria-label="기록할 과목"></div>
           <button id="addSubjectBtn" class="subject-add-round" type="button" aria-expanded="false" aria-controls="subjectForm" title="과목 추가"><span aria-hidden="true">＋</span><span class="sr-only">과목 추가</span></button>
@@ -119,7 +119,6 @@
         </div>
         <div class="duration-block">
           <div id="durationControlsWrap" class="duration-controls-wrap">
-            <div class="duration-total" id="durationTotal" aria-live="polite">선택한 시간 · 0분</div>
             <div class="duration-strip">
               <div id="durationRow" class="duration-row" aria-label="집중 시간 선택"></div>
               <button id="addDurationPresetBtn" class="duration-add-btn" type="button" aria-label="사용자 지정 시간 추가">＋</button>
@@ -284,7 +283,7 @@
     <button id="premiumOkayBtn" class="start-btn full-width" type="button">알겠어요</button>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261208q"></script>
-  <script src="footprint.js?v=20261208q"></script>
+  <script src="app.js?v=20261208r"></script>
+  <script src="footprint.js?v=20261208r"></script>
 </body>
 </html>
