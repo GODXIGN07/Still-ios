@@ -1733,7 +1733,7 @@
     } else {
       updateIntroMoon(0);
       const animStart = performance.now();
-      const animDuration = 3500;
+      const animDuration = 3000;
       const animateIntroMoon = (now) => {
         if (intro.hidden) return;
         const t = Math.min(1, (now - animStart) / animDuration);
