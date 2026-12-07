@@ -1551,32 +1551,60 @@
   let holdTimer = null;
   let holdTriggered = false;
   let suppressHoldClick = false;
+  let suppressHoldTimer = null;
+  function armClickSuppression() {
+    suppressHoldClick = true;
+    if (suppressHoldTimer !== null) clearTimeout(suppressHoldTimer);
+    suppressHoldTimer = setTimeout(() => {
+      suppressHoldClick = false;
+      suppressHoldTimer = null;
+    }, 350);
+  }
   startButton.addEventListener("pointerdown", (event) => {
+    suppressHoldClick = false;
+    if (suppressHoldTimer !== null) { clearTimeout(suppressHoldTimer); suppressHoldTimer = null; }
     if (mode !== "timer" || timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
     holdTriggered = false;
     holdTimer = setTimeout(() => {
       holdTimer = null;
       holdTriggered = true;
-      suppressHoldClick = true;
+      armClickSuppression();
       startBreathingMode();
     }, 1500);
   });
   function finishStartPress() {
+    if (holdTriggered) {
+      holdTriggered = false;
+      armClickSuppression();
+      return;
+    }
     if (holdTimer !== null) {
       clearTimeout(holdTimer);
       holdTimer = null;
-      if (!holdTriggered) {
-        suppressHoldClick = true;
-        startTimer();
-      }
+      armClickSuppression();
+      startTimer();
     }
   }
   startButton.addEventListener("pointerup", finishStartPress);
-  startButton.addEventListener("pointercancel", () => { if (holdTimer !== null) clearTimeout(holdTimer); holdTimer = null; });
-  startButton.addEventListener("lostpointercapture", () => { if (holdTimer !== null) clearTimeout(holdTimer); holdTimer = null; });
+  startButton.addEventListener("pointercancel", () => {
+    if (holdTimer !== null) clearTimeout(holdTimer);
+    holdTimer = null;
+    if (holdTriggered) { holdTriggered = false; armClickSuppression(); }
+  });
+  startButton.addEventListener("lostpointercapture", () => {
+    if (holdTimer !== null) clearTimeout(holdTimer);
+    holdTimer = null;
+    if (holdTriggered) { holdTriggered = false; armClickSuppression(); }
+  });
+  startButton.addEventListener("contextmenu", (event) => event.preventDefault());
   startButton.addEventListener("click", (event) => {
-    if (suppressHoldClick) { suppressHoldClick = false; event.preventDefault(); return; }
+    if (suppressHoldClick) {
+      suppressHoldClick = false;
+      if (suppressHoldTimer !== null) { clearTimeout(suppressHoldTimer); suppressHoldTimer = null; }
+      event.preventDefault();
+      return;
+    }
     startTimer();
   });
   $("resetBtn").addEventListener("click", resetTimer);
