@@ -2451,6 +2451,10 @@
   renderSubjectSelect(); applyTheme(savedTheme || "sand", false, true); updateStats(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요"); updateSoundUi();
   if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
   requestAnimationFrame(updateFocusFit);
+  document.addEventListener("dblclick", (event) => { event.preventDefault(); }, { passive: false });
+  ["gesturestart", "gesturechange"].forEach((type) => {
+    document.addEventListener(type, (event) => { event.preventDefault(); }, { passive: false });
+  });
 })();
 
 
