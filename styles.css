@@ -385,17 +385,17 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
   font-size:12px;
 }
 .focus-card .moon-stage{
-  padding-top:4px;
+  display:contents;
 }
 .focus-card .moon-orbit{
-  width:clamp(194px,53vw,240px);
+  width:clamp(234px,64vw,284px);
 }
 .focus-card .moon-caption{
-  margin-top:9px;
+  margin:-4px auto 4px;
   font-size:12px;
-  line-height:1.45;
-  height:36px;
-  min-height:36px;
+  line-height:1.3;
+  height:20px;
+  min-height:20px;
   max-width:310px;
   display:flex;
   align-items:center;
@@ -405,7 +405,7 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
   overflow:hidden;
 }
 .focus-card .breath-message{
-  margin:9px auto 0;
+  margin:-4px auto 4px;
   font-size:12px;
   line-height:1.45;
   height:35px;
@@ -416,9 +416,9 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
 .focus-card .timer-display{
   font-size:clamp(100px,27.5vw,138px);
   letter-spacing:-3.5px;
-  line-height:0.94;
-  height:clamp(104px,28.5vw,142px);
-  min-height:clamp(104px,28.5vw,142px);
+  line-height:0.86;
+  height:clamp(82px,21.5vw,110px);
+  min-height:clamp(82px,21.5vw,110px);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -537,9 +537,9 @@ body.focus-compact .focus-card .moon-orbit{
 }
 body.focus-compact .focus-card .timer-display{
   font-size:clamp(62px,16.5vw,78px);
-  line-height:0.95;
-  height:clamp(66px,17.5vw,82px);
-  min-height:clamp(66px,17.5vw,82px);
+  line-height:0.88;
+  height:clamp(54px,14.5vw,68px);
+  min-height:clamp(54px,14.5vw,68px);
   padding:0;
 }
 body.focus-compact .focus-card .timer-display.is-wide{
