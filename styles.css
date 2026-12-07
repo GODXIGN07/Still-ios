@@ -8,7 +8,7 @@
 /* Calm, selectable color themes */
 body{--theme-bg:#2a241c;--theme-panel:#373026;--theme-panel2:#453b2f;--theme-text:#fbf4e8;--theme-muted:#c0b19c;--theme-accent:#e5d1a7;--theme-accent-dark:#50432d;--theme-line:#554936;--theme-glow:#4a3d2c;--theme-card:#373026;--theme-selected:#4b402e;--theme-chip:#4a3d2d;--theme-dialog:#373026;--theme-border:#65553d;--theme-ink:#302718;--theme-shadow:#07130d25;--theme-nebula1:rgba(171,128,71,.23);--theme-nebula2:rgba(126,91,49,.19);--theme-sky-top:#51412d;--theme-nebula1-pos:18% 10%;--theme-nebula2-pos:84% 36%;background:radial-gradient(ellipse at var(--theme-nebula1-pos),var(--theme-nebula1) 0%,transparent 43%),radial-gradient(ellipse at var(--theme-nebula2-pos),var(--theme-nebula2) 0%,transparent 42%),radial-gradient(ellipse at 50% -15%,var(--theme-sky-top) 0%,var(--theme-bg) 58%);color:var(--theme-text);transition:none}
 body[data-theme="sage"]{--theme-bg:#17231f;--theme-panel:#202d28;--theme-panel2:#293a33;--theme-text:#f2f5ef;--theme-muted:#a3b4a9;--theme-accent:#b8e3c8;--theme-accent-dark:#254337;--theme-line:#3a4b41;--theme-glow:#31483d;--theme-card:#202c27;--theme-selected:#2b4438;--theme-chip:#2e3d34;--theme-dialog:#202c27;--theme-border:#42564a;--theme-ink:#17271e;--theme-nebula1:rgba(92,145,119,.23);--theme-nebula2:rgba(57,111,105,.16);--theme-sky-top:#31483d;--theme-nebula1-pos:18% 8%;--theme-nebula2-pos:82% 35%}
-body[data-theme="lavender"]{--theme-bg:#211d2b;--theme-panel:#2b2638;--theme-panel2:#393149;--theme-text:#f6f1fb;--theme-muted:#b8adc8;--theme-accent:#d3c5f3;--theme-accent-dark:#423653;--theme-line:#49405d;--theme-glow:#3b304d;--theme-card:#2b2638;--theme-selected:#3b3049;--theme-chip:#3a3048;--theme-dialog:#2b2638;--theme-border:#574969;--theme-ink:#2a2036;--theme-nebula1:rgba(143,108,183,.24);--theme-nebula2:rgba(91,77,145,.20);--theme-sky-top:#453653;--theme-nebula1-pos:16% 12%;--theme-nebula2-pos:84% 38%}
+body[data-theme="night"]{--theme-bg:#0d1323;--theme-panel:#151e34;--theme-panel2:#1d2945;--theme-text:#eef3fc;--theme-muted:#99a9c8;--theme-accent:#c3d6fb;--theme-accent-dark:#243456;--theme-line:#2d3c5e;--theme-glow:#1b2949;--theme-card:#151e34;--theme-selected:#223152;--theme-chip:#1f2c4a;--theme-dialog:#151e34;--theme-border:#394c76;--theme-ink:#0c1428;--theme-nebula1:rgba(74,108,178,.24);--theme-nebula2:rgba(42,68,128,.20);--theme-sky-top:#1b2949;--theme-nebula1-pos:16% 12%;--theme-nebula2-pos:84% 38%}
 body[data-theme="ocean"]{--theme-bg:#14232d;--theme-panel:#1d303b;--theme-panel2:#263d49;--theme-text:#edf6f8;--theme-muted:#9db7c1;--theme-accent:#a9dce4;--theme-accent-dark:#20414a;--theme-line:#35505d;--theme-glow:#254250;--theme-card:#1d303b;--theme-selected:#24434b;--theme-chip:#29414c;--theme-dialog:#1d303b;--theme-border:#3b5c67;--theme-ink:#142a31;--theme-nebula1:rgba(55,140,164,.24);--theme-nebula2:rgba(41,96,133,.20);--theme-sky-top:#285064;--theme-nebula1-pos:18% 10%;--theme-nebula2-pos:85% 35%}
 body[data-theme="sand"]{--theme-bg:#2a241c;--theme-panel:#373026;--theme-panel2:#453b2f;--theme-text:#fbf4e8;--theme-muted:#c0b19c;--theme-accent:#e5d1a7;--theme-accent-dark:#50432d;--theme-line:#554936;--theme-glow:#4a3d2c;--theme-card:#373026;--theme-selected:#4b402e;--theme-chip:#4a3d2d;--theme-dialog:#373026;--theme-border:#65553d;--theme-ink:#302718;--theme-nebula1:rgba(171,128,71,.23);--theme-nebula2:rgba(126,91,49,.19);--theme-sky-top:#51412d;--theme-nebula1-pos:18% 10%;--theme-nebula2-pos:84% 36%}
 body .brand-mark{background:var(--theme-accent);color:var(--theme-ink);transform:none;border-radius:15px;box-shadow:0 6px 18px #00000018}
@@ -39,7 +39,7 @@ body button:focus-visible,body input:focus-visible{outline-color:var(--theme-acc
 .theme-option{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:9px 5px;border:1px solid var(--theme-line);border-radius:12px;background:var(--theme-card);color:var(--theme-muted);font-size:11px;font-weight:700}
 .theme-option.active{border-color:var(--theme-accent);background:var(--theme-selected);color:var(--theme-text);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--theme-accent) 22%,transparent)}
 .theme-swatch{width:12px;height:12px;flex:0 0 12px;border-radius:50%;border:1px solid #ffffff40}
-.sage-swatch{background:#b8e3c8}.lavender-swatch{background:#d3c5f3}.ocean-swatch{background:#a9dce4}.sand-swatch{background:#e5d1a7}
+.sage-swatch{background:#b8e3c8}.night-swatch{background:linear-gradient(180deg,#304a82 0%,#111b33 100%)}.ocean-swatch{background:#a9dce4}.sand-swatch{background:#e5d1a7}
 body .toast{z-index:140;bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--theme-text);color:var(--theme-bg)}
 @media(max-width:380px){.theme-options{gap:5px}.theme-option{font-size:10px;padding:8px 3px;gap:4px}.theme-swatch{width:10px;height:10px;flex-basis:10px}}
 
@@ -114,11 +114,11 @@ body .brand-mark{background:radial-gradient(circle at 35% 25%,#07384A,#031322 78
 .brand-mark{position:relative!important;isolation:isolate!important;overflow:hidden!important;padding:0!important}
 .brand-mark .theme-logo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;z-index:0;transition:none;filter:none!important;pointer-events:none}
 .brand-mark .theme-logo--sage{filter:hue-rotate(94deg) saturate(.45) brightness(1.18) contrast(1.04)!important}
-.brand-mark .theme-logo--lavender{filter:hue-rotate(218deg) saturate(.6) brightness(1.15) contrast(1.04)!important}
+.brand-mark .theme-logo--night{filter:hue-rotate(188deg) saturate(.7) brightness(1.15) contrast(1.06)!important}
 .brand-mark .theme-logo--ocean{filter:hue-rotate(140deg) saturate(.6) brightness(1.2) contrast(1.04)!important}
 .brand-mark .theme-logo--sand{filter:sepia(1) saturate(1.7) hue-rotate(350deg) brightness(1.12) contrast(1.02)!important}
 body[data-theme="sage"] .brand-mark .theme-logo--sage,
-body[data-theme="lavender"] .brand-mark .theme-logo--lavender,
+body[data-theme="night"] .brand-mark .theme-logo--night,
 body[data-theme="ocean"] .brand-mark .theme-logo--ocean,
 body[data-theme="sand"] .brand-mark .theme-logo--sand{opacity:1;z-index:1}
 body.theme-transitioning .subject-choice,
