@@ -606,7 +606,7 @@ body.focus-compact .focus-card .duration-add-btn{
   letter-spacing:-0.8px;
   line-height:1.28;
   color:var(--theme-text);
-  min-height:34px;
+  min-height:66px;
 }
 .intro-word{
   display:inline-block;

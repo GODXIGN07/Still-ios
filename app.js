@@ -1752,8 +1752,8 @@
     const line2El = $("introGreetingLine2");
     if (!line1El || !line2El) return [];
     const copyByLang = {
-      ko: { sub: "지금 이 순간에 집중하세요.", main: "오늘의 집중 시간을 ", accent: "만들어 볼까요?" },
-      en: { sub: "Focus on this moment.", main: "Your focus time for today, ", accent: "shall we make it?" },
+      ko: { sub: "지금 이 순간에 집중하세요.", main: "오늘의 집중 시간을", accent: "만들어 볼까요?" },
+      en: { sub: "Focus on this moment.", main: "Your focus time for today,", accent: "shall we make it?" },
       ja: { sub: "今この瞬間に集中しましょう。", main: "今日の集中時間を", accent: "始めてみましょうか？" },
       zh: { sub: "专注于此刻。", main: "今天的专注时长，", accent: "开始吧？" }
     };
@@ -1787,6 +1787,7 @@
     line2El.replaceChildren();
     appendChars(line1El, copy.sub, false);
     appendChars(line2El, copy.main, false);
+    line2El.appendChild(document.createElement("br"));
     appendChars(line2El, copy.accent, true);
     return chars;
   }
