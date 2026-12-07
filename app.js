@@ -2452,9 +2452,23 @@
   if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
   requestAnimationFrame(updateFocusFit);
   document.addEventListener("dblclick", (event) => { event.preventDefault(); }, { passive: false });
-  ["gesturestart", "gesturechange"].forEach((type) => {
+  ["gesturestart", "gesturechange", "gestureend"].forEach((type) => {
     document.addEventListener(type, (event) => { event.preventDefault(); }, { passive: false });
   });
+  ["touchstart", "touchmove"].forEach((type) => {
+    document.addEventListener(type, (event) => {
+      if (event.touches && event.touches.length > 1) event.preventDefault();
+    }, { passive: false });
+  });
+  let lastTouchEndAt = 0;
+  document.addEventListener("touchend", (event) => {
+    const now = Date.now();
+    const interactive = event.target?.closest?.("button, input, select, textarea, a, label, [role='button'], [role='checkbox']");
+    if (!interactive && now - lastTouchEndAt <= 350) {
+      event.preventDefault();
+    }
+    lastTouchEndAt = now;
+  }, { passive: false });
 })();
 
 
