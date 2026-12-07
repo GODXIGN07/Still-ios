@@ -248,6 +248,11 @@
     const selectedData = tileData(selected);
     $('footprintDayTitle').textContent = copy.dayTitle(selected + 1, uiDateLabel(dayAt(selected)));
     $('footprintDayState').textContent = selectedData.posted ? copy.posted : selectedData.rest ? copy.rest : selectedData.seconds > 0 ? copy.recorded : copy.empty;
+    const restBtn = $('footprintRest');
+    if (restBtn) {
+      restBtn.classList.toggle('is-checked', selectedData.rest);
+      restBtn.setAttribute('aria-checked', String(selectedData.rest));
+    }
     if ($('footprintPhotoName')) {
       $('footprintPhotoName').textContent = fp.photoData ? (fp.photoName || copy.photoSelected) : copy.noFile;
     }
@@ -346,7 +351,16 @@
   $('footprintPhotoBtn')?.addEventListener('click', () => $('footprintPhoto')?.click());
   document.querySelectorAll('[data-footprint-bg]').forEach(b => b.addEventListener('click', () => { bg = b.dataset.footprintBg; fp.photoData = ''; fp.photoName = ''; persist(); render(); }));
   $('footprintStart').addEventListener('change', e => { if (e.target.value) { fp.start = e.target.value; selected = 0; persist(); render(); } });
-  $('footprintRest').addEventListener('click', () => { const d = dayAt(selected); fp.tiles[d] = { ...(fp.tiles[d] || {}), rest: true }; persist(); render(); });
+  $('footprintRest').addEventListener('click', () => {
+    const d = dayAt(selected);
+    const nextRest = !fp.tiles[d]?.rest;
+    const nextTile = { ...(fp.tiles[d] || {}), rest: nextRest };
+    if (!nextRest) delete nextTile.rest;
+    if (!nextTile.rest && !nextTile.posted) delete fp.tiles[d];
+    else fp.tiles[d] = nextTile;
+    persist();
+    render();
+  });
   $('footprintNew').addEventListener('click', () => { if (!confirm(uiCopy().newConfirm)) return; fp = { ...fp, start: today(), tiles: {} }; selected = 0; persist(); render(); });
   function markSelectedPosted() {
     const d = dayAt(selected);
