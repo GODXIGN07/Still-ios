@@ -4,7 +4,7 @@
   "description": "집중 타이머와 생성형 앰비언트 사운드",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#101522",
-  "theme_color": "#101522",
+  "background_color": "#2a241c",
+  "theme_color": "#2a241c",
   "lang": "ko"
 }

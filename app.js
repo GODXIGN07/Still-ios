@@ -1,5 +1,6 @@
 (() => {
   const $ = (id) => document.getElementById(id);
+  const APP_MAKER_CREDIT = "made by still.";
   const LANGUAGE_KEY = "still-language-v1";
   const translations = {
     "지금 이 순간에 집중하세요.":"Focus on this moment", "오늘의 집중 시간을":"Your focus time for today", "만들어 볼까요?":"Shall we make it?", "오늘 공부할 과목":"Today's subjects", "과목별로 시간을 모아요":"Track time by subject", "과목 추가":"Add subject", "과목 만들기":"Add subject", "집중할 준비가 됐어요":"Ready to focus", "타이머":"Timer", "스톱워치":"Stopwatch", "집중 시작":"Start focusing", "집중 시간 선택":"Choose focus time", "시간 버튼 이름":"Preset name", "시간(분)":"Time (minutes)", "버튼 만들기":"Create preset", "집중 사운드":"Focus sounds", "소리는 기기에서 생성돼요":"Sounds are generated on your device", "빗소리":"Rain", "차분한 빗방울":"Gentle raindrops", "비행기":"Airplane", "일정한 저음":"Steady low hum", "도서관":"Library", "부드러운 룸 노이즈":"Soft room noise", "화이트 노이즈":"White noise", "사운드 재생":"Play sound", "볼륨":"Volume", "오늘의 기록":"Today's records", "과목별 누적":"Subject totals", "오늘 기록":"Today", "오늘 집중":"Focused today", "완료 세션":"Completed sessions", "연속 기록":"Day streak", "아직 기록이 없어요. 첫 집중을 시작해 보세요.":"No records yet. Start your first focus session.", "분위기 테마":"Appearance theme", "편안한 색으로 집중해요":"Choose a calming color", "세이지":"Sage", "라벤더":"Lavender", "오션":"Ocean", "샌드":"Sand", "집중":"Focus", "사운드":"Sounds", "기록":"Records", "설정":"Settings", "기록 초기화":"Reset records", "언어 / Language":"Language", "앱 표시 언어":"App language", "기록 관리":"Record management", "저장된 공부 기록 관리":"Manage saved study records", "과목 설정":"Subject settings", "기록할 과목":"Subject to track", "새 과목 이름":"New subject name", "타이머 및 스톱워치":"Timer and stopwatch", "시간 측정 방식":"Time mode", "달이 차오를수록 집중도 쌓여요":"As the moon fills, your focus grows", "타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요.":"When the timer ends, your focus time is saved to the selected subject.", "집중은 작은 선택에서 시작돼요.":"Focus starts with a small choice.", "새로운 집중을 시작해요":"Start a new focus session", "초승달처럼 집중이 차오르고 있어요":"Focus is growing like a crescent moon", "반달을 지나고 있어요":"You are halfway there", "보름달을 향해 가고 있어요":"Moving toward a full moon", "보름달처럼 꽉 채웠어요":"Fully focused, like a full moon", "집중 세션":"FOCUS SESSION", "기타":"Other", "25분":"25 min", "50분":"50 min", "90분":"90 min", "25분 집중 세션":"25 min focus session", "50분 집중 세션":"50 min focus session", "90분 집중 세션":"90 min focus session" 
@@ -98,16 +99,306 @@
     ja: {"분":"分", "시간":"時間", "시간이 초기화됐어요":"時間をリセットしました", "일시정지했어요":"一時停止しました", "집중 시간이 끝났어요":"集中時間が終了しました", "세션 완료! 잘했어요 🎉":"セッション完了！お疲れさま 🎉", "공부 시간을 과목 기록에 저장했어요.":"学習時間を科目の記録に保存しました。", "먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요.":"時間追加ボタンで集中時間を選択してください。", "과목 이름을 입력해 주세요.":"科目名を入力してください。", "이미 있는 과목이에요.":"この科目はすでにあります。", "과목":"科目", "과목을 추가했어요.":"科目を追加しました。", "기록과 과목을 초기화했어요.":"記録と科目をリセットしました。", "테마를 변경했어요.":"テーマを変更しました。", "사운드를 재생하지 못했어요. 다시 눌러 주세요.":"サウンドを再生できませんでした。もう一度お試しください。", "빗소리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.":"雨音を読み込めませんでした。インターネット接続を確認してください。"},
     zh: {"분":"分钟", "시간":"小时", "시간이 초기화됐어요":"时长已重置", "일시정지했어요":"已暂停", "집중 시간이 끝났어요":"专注时间结束", "세션 완료! 잘했어요 🎉":"时段完成！做得好 🎉", "공부 시간을 과목 기록에 저장했어요.":"学习时长已保存到科目记录。", "먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요.":"请先使用增加时长按钮选择专注时间。", "과목 이름을 입력해 주세요.":"请输入科目名称。", "이미 있는 과목이에요.":"该科目已存在。", "과목":"科目", "과목을 추가했어요.":"已添加科目。", "기록과 과목을 초기화했어요.":"记录和科目已重置。", "테마를 변경했어요.":"主题已更改。", "사운드를 재생하지 못했어요. 다시 눌러 주세요.":"无法播放音效，请重试。", "빗소리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.":"无法加载雨声音效，请检查网络连接。"}
   };
-  Object.assign(translations, dynamicCopy.en);
-  Object.assign(extraTranslations.ja, dynamicCopy.ja);
-  Object.assign(extraTranslations.zh, dynamicCopy.zh);
+  const completeTranslations = {
+    en: {
+      "언어": "Language",
+      "나이트": "Night",
+      "5분": "5 min",
+      "10분": "10 min",
+      "30분": "30 min",
+      "60분": "60 min",
+      "예: 수학, 영어, 과학": "e.g. Math, English, Science",
+      "시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요.": "Button name │ Leave blank to use the duration as its name.",
+      "사용자 지정 시간 추가": "Add custom duration",
+      "사용자 지정 시간": "Custom durations",
+      "세션 종료 및 기록": "End and save session",
+      "달을 둘러싼 원형 집중 진행 표시": "Circular focus progress around the moon",
+      "실제 달의 위상처럼 변하는 달": "Moon that changes phase with your progress",
+      "달의 위상": "Moon phase",
+      "24시간 공부 타임라인": "24-hour study timeline",
+      "오늘 과목별 공부 시간대": "Today's study timeline by subject",
+      "공부한 시간만 표시돼요. 일시정지한 시간은 제외됩니다.": "Only active study time is shown. Paused time is excluded.",
+      "아직 오늘의 공부 기록이 없어요.": "No study records for today yet.",
+      "작품": "Art",
+      "앱 테마 선택": "App theme selection",
+      "언어 선택": "Language selection",
+      "테마 선택": "Theme selection",
+      "메인 메뉴": "Main navigation",
+      "닫기": "Close",
+      "나만의 집중 루틴을": "Deepen your own",
+      "더 깊게": "focus routine",
+      "이 MVP에서는 결제 기능이 아직 연결되지 않았어요. 먼저 무료 버전으로 사용성을 확인하고, 실제 구독 결제는 사용자 검증 후 추가하세요.": "Payments are not connected in this MVP yet. Try the free version first; real subscriptions will come after user validation.",
+      "나만의 사운드 프리셋 저장": "Save custom sound presets",
+      "주간·월간 집중 리포트": "Weekly & monthly focus reports",
+      "추가 환경 사운드 팩": "Extra ambient sound packs",
+      "알겠어요": "Got it",
+      "매일의 작은 기록이 작품이 됩니다.": "YOUR DAILY PROGRESS, YOUR ART",
+      "매일의 공부 기록을 모아 나만의 9일 작품을 완성해 보세요.": "Collect your daily study records to complete your 9-day artwork.",
+      "작품 배경 사진": "Artwork background photo",
+      "사진 선택": "Choose photo",
+      "작품 시작일": "Artwork start date",
+      "9일 작품 전체 미리보기": "9-day artwork full preview",
+      "인스타그램 프로필은 최신 게시물이 왼쪽 위에 표시됩니다. 따라서 9일 차가 왼쪽 위, 1일 차가 오른쪽 아래에 배치된 미리보기입니다. 칸을 누르면 해당 날짜의 표지와 상세 리포트를 편집·다운로드할 수 있습니다.": "Instagram profiles display the newest post at the top left, so Day 9 is placed at the top left and Day 1 at the bottom right. Tap a tile to edit and download that day's cover and report.",
+      "오늘을 휴식일로 표시": "Mark selected day as rest day",
+      "새 작품 시작": "Start new artwork",
+      "오늘의 타일": "Today's tile",
+      "게시 대기": "Ready to post",
+      "게시 완료": "Posted",
+      "1. 표지 이미지": "1. Cover image",
+      "표지 다운로드": "Download cover",
+      "2. 상세 공부 리포트": "2. Detailed study report",
+      "리포트 다운로드": "Download report",
+      "두 이미지 다운로드": "Download both images",
+      "인스타그램 게시 완료 표시": "Mark as posted on Instagram",
+      "이미지는 기기에서 생성됩니다. 자동 게시 기능은 포함되지 않습니다.": "Images are generated on your device. Automatic posting is not included.",
+      "일시정지": "Pause",
+      "알람 끄기": "Stop alarm",
+      "시간을 초기화했어요": "Time reset",
+      "시간 버튼을 삭제했어요.": "Preset removed.",
+      "1~600분 사이의 시간을 입력해 주세요.": "Enter a duration between 1 and 600 minutes.",
+      "심호흡 건너뛰기": "Skip breathing",
+      "편안한 속도로 호흡해 보세요.": "Breathe at a comfortable pace.",
+      "심호흡을 마치거나 건너뛴 뒤 모드를 바꿔 주세요.": "Finish or skip breathing before switching modes.",
+      "심호흡이 일시정지됐어요. 네모 버튼을 다시 누르면 이어서 진행해요.": "Breathing paused. Press the square button again to resume.",
+      "심호흡을 일시정지했어요": "Breathing paused",
+      "심호흡을 이어서 진행해요": "Resuming breathing",
+      "천천히 4초 동안 숨을 들이마셔 보세요.": "Slowly breathe in for 4 seconds.",
+      "부드럽게 6초 동안 숨을 내쉬어 보세요.": "Gently breathe out for 6 seconds.",
+      "들이마시기": "Inhale",
+      "내쉬기": "Exhale",
+      "초": "s",
+      "이 기기에 저장된 집중 기록과 과목을 모두 초기화할까요?": "Reset all saved focus records, subjects, and Focus Footprint artwork on this device?",
+      "집중 전 잠깐의 심호흡은 집중력을 최대 60%까지 향상시킨다는 연구결과가 있어요.": "Studies suggest a brief deep breath before focusing can boost focus by up to 60%.",
+      "'집중 시작' 버튼을 꾹 누르면 잠깐의 심호흡이 가능해요.": "Press and hold 'Start focusing' to begin a short breathing guide.",
+      "심호흡하는 도중에 스킵할 수 있어요.": "You can skip the breathing exercise at any time.",
+      "좋아요! 첫 5분을 해냈어요. 이 흐름을 이어가세요.": "Nice! First 5 minutes done. Keep this rhythm going.",
+      "10분째 집중 중이에요. 아주 잘하고 있어요.": "10 minutes of focus. You're doing great.",
+      "벌써 15분! 당신의 집중이 쌓이고 있어요.": "15 minutes already! Your focus is building up.",
+      "20분을 채웠어요. 서두르지 말고 한 걸음씩.": "20 minutes reached. Take it steady, one step at a time.",
+      "30분 달성! 잠깐 어깨를 풀고 다시 집중해요.": "30 minutes! Relax your shoulders for a moment and refocus.",
+      "40분째예요. 여기까지 온 자신을 믿어요.": "40 minutes in. Trust yourself for coming this far.",
+      "50분을 해냈어요. 마지막까지 차분하게 가봐요.": "50 minutes completed. Stay calm through the finish.",
+      "마지막 10분이에요. 지금 페이스면 충분해요.": "Last 10 minutes. Your current pace is plenty.",
+      "한 시간의 집중을 채웠어요. 정말 잘했어요!": "One full hour of focus completed. Well done!",
+      "시작 화면": "Start screen",
+      "위로 스와이프하여 시작": "Swipe up to begin",
+      "집중 설정 및 타이머": "Focus settings and timer"
+    },
+    ja: {
+      "언어": "言語",
+      "나이트": "ナイト",
+      "5분": "5分",
+      "10분": "10分",
+      "30분": "30分",
+      "60분": "60分",
+      "예: 수학, 영어, 과학": "例：数学、英語、科学",
+      "시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요.": "ボタン名 │ 空欄の場合は設定した時間が名前になります。",
+      "사용자 지정 시간 추가": "カスタム時間を追加",
+      "사용자 지정 시간": "カスタム時間",
+      "세션 종료 및 기록": "セッションを終了して記録",
+      "달을 둘러싼 원형 집중 진행 표시": "月を囲む円形の集中進捗表示",
+      "실제 달의 위상처럼 변하는 달": "実際の月のように満ち欠けする月",
+      "달의 위상": "月の満ち欠け",
+      "24시간 공부 타임라인": "24時間学習タイムライン",
+      "오늘 과목별 공부 시간대": "今日の科目別学習時間帯",
+      "공부한 시간만 표시돼요. 일시정지한 시간은 제외됩니다.": "集中した時間のみ表示されます。一時停止した時間は除外されます。",
+      "아직 오늘의 공부 기록이 없어요.": "今日の学習記録はまだありません。",
+      "작품": "作品",
+      "앱 테마 선택": "アプリテーマ選択",
+      "언어 선택": "言語選択",
+      "테마 선택": "テーマ選択",
+      "메인 메뉴": "メインメニュー",
+      "닫기": "閉じる",
+      "나만의 집중 루틴을": "自分だけの集中ルーティンを",
+      "더 깊게": "さらに深く",
+      "이 MVP에서는 결제 기능이 아직 연결되지 않았어요. 먼저 무료 버전으로 사용성을 확인하고, 실제 구독 결제는 사용자 검증 후 추가하세요.": "このMVPではまだ決済機能が連携されていません。まずは無料版でお試しいただき、実際のサブスクリプションは検証後に追加されます。",
+      "나만의 사운드 프리셋 저장": "オリジナルサウンドプリセット保存",
+      "주간·월간 집중 리포트": "週間・月間の集中レポート",
+      "추가 환경 사운드 팩": "追加の環境サウンドパック",
+      "알겠어요": "わかりました",
+      "매일의 작은 기록이 작품이 됩니다.": "毎日の小さな記録が作品になります。",
+      "매일의 공부 기록을 모아 나만의 9일 작품을 완성해 보세요.": "毎日の学習記録を集めて、自分だけの9日間の作品を完成させましょう。",
+      "작품 배경 사진": "作品の背景写真",
+      "사진 선택": "写真を選択",
+      "작품 시작일": "作品の開始日",
+      "9일 작품 전체 미리보기": "9日間の作品全体プレビュー",
+      "인스타그램 프로필은 최신 게시물이 왼쪽 위에 표시됩니다. 따라서 9일 차가 왼쪽 위, 1일 차가 오른쪽 아래에 배치된 미리보기입니다. 칸을 누르면 해당 날짜의 표지와 상세 리포트를 편집·다운로드할 수 있습니다.": "Instagramのプロフィールは最新の投稿が左上に表示されるため、9日目が左上、1日目が右下に配置されます。マスを押すとその日の表紙と詳細レポートを編集・ダウンロードできます。",
+      "오늘을 휴식일로 표시": "選択した日を休息日にする",
+      "새 작품 시작": "新しい作品を始める",
+      "오늘의 타일": "今日のタイル",
+      "게시 대기": "投稿待ち",
+      "게시 완료": "投稿完了",
+      "1. 표지 이미지": "1. 表紙画像",
+      "표지 다운로드": "表紙をダウンロード",
+      "2. 상세 공부 리포트": "2. 詳細学習レポート",
+      "리포트 다운로드": "レポートをダウンロード",
+      "두 이미지 다운로드": "両方の画像をダウンロード",
+      "인스타그램 게시 완료 표시": "Instagramに投稿済みとしてマーク",
+      "이미지는 기기에서 생성됩니다. 자동 게시 기능은 포함되지 않습니다.": "画像は端末上で生成されます。自動投稿機能は含まれません。",
+      "일시정지": "一時停止",
+      "알람 끄기": "アラームを止める",
+      "시간을 초기화했어요": "時間をリセットしました",
+      "시간 버튼을 삭제했어요.": "時間ボタンを削除しました。",
+      "1~600분 사이의 시간을 입력해 주세요.": "1〜600分の間で入力してください。",
+      "심호흡 건너뛰기": "深呼吸をスキップ",
+      "편안한 속도로 호흡해 보세요.": "楽なペースで呼吸してみましょう。",
+      "심호흡을 마치거나 건너뛴 뒤 모드를 바꿔 주세요.": "深呼吸を終えるかスキップしてからモードを切り替えてください。",
+      "심호흡이 일시정지됐어요. 네모 버튼을 다시 누르면 이어서 진행해요.": "深呼吸を一時停止しました。四角ボタンをもう一度押すと再開します。",
+      "심호흡을 일시정지했어요": "深呼吸を一時停止しました",
+      "심호흡을 이어서 진행해요": "深呼吸を再開します",
+      "천천히 4초 동안 숨을 들이마셔 보세요.": "ゆっくり4秒かけて息を吸いましょう。",
+      "부드럽게 6초 동안 숨을 내쉬어 보세요.": "やさしく6秒かけて息を吐きましょう。",
+      "들이마시기": "吸う",
+      "내쉬기": "吐く",
+      "초": "秒",
+      "이 기기에 저장된 집중 기록과 과목을 모두 초기화할까요?": "この端末に保存された集中記録・科目・Focus Footprint作品をすべてリセットしますか？",
+      "집중 전 잠깐의 심호흡은 집중력을 최대 60%까지 향상시킨다는 연구결과가 있어요.": "集中前の短い深呼吸は、集中力を最大60%高めるという研究結果があります。",
+      "'집중 시작' 버튼을 꾹 누르면 잠깐의 심호흡이 가능해요.": "「集中を始める」ボタンを長押しすると、短い深呼吸を行えます。",
+      "심호흡하는 도중에 스킵할 수 있어요.": "深呼吸の途中でもいつでもスキップできます。",
+      "좋아요! 첫 5분을 해냈어요. 이 흐름을 이어가세요.": "いいですね！最初の5分を達成しました。この流れを続けましょう。",
+      "10분째 집중 중이에요. 아주 잘하고 있어요.": "10分間集中しています。とても順調です。",
+      "벌써 15분! 당신의 집중이 쌓이고 있어요.": "もう15分！集中がしっかり積み重なっています。",
+      "20분을 채웠어요. 서두르지 말고 한 걸음씩.": "20分達成です。焦らず一歩ずつ進みましょう。",
+      "30분 달성! 잠깐 어깨를 풀고 다시 집중해요.": "30分達成！少し肩の力を抜いてまた集中しましょう。",
+      "40분째예요. 여기까지 온 자신을 믿어요.": "40分目です。ここまで来た自分を信じましょう。",
+      "50분을 해냈어요. 마지막까지 차분하게 가봐요.": "50分やり切りました。最後まで落ち着いていきましょう。",
+      "마지막 10분이에요. 지금 페이스면 충분해요.": "ラスト10分です。今のペースで十分です。",
+      "한 시간의 집중을 채웠어요. 정말 잘했어요!": "1時間の集中を達成しました。本当によく頑張りました！",
+      "시작 화면": "スタート画面",
+      "위로 스와이프하여 시작": "上にスワイプして開始",
+      "집중 설정 및 타이머": "集中設定とタイマー"
+    },
+    zh: {
+      "언어": "语言",
+      "나이트": "夜色",
+      "5분": "5分钟",
+      "10분": "10分钟",
+      "30분": "30分钟",
+      "60분": "60分钟",
+      "예: 수학, 영어, 과학": "例如：数学、英语、科学",
+      "시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요.": "按钮名称 │ 留空将使用所设时长作为名称。",
+      "사용자 지정 시간 추가": "添加自定义时长",
+      "사용자 지정 시간": "自定义时长",
+      "세션 종료 및 기록": "结束并保存时段",
+      "달을 둘러싼 원형 집중 진행 표시": "围绕月亮的圆形专注进度指示",
+      "실제 달의 위상처럼 변하는 달": "随进度变化月相的月亮",
+      "달의 위상": "月相",
+      "24시간 공부 타임라인": "24小时学习时间线",
+      "오늘 과목별 공부 시간대": "今日各科目学习时段",
+      "공부한 시간만 표시돼요. 일시정지한 시간은 제외됩니다.": "仅显示实际学习时间，已暂停的时间不计入。",
+      "아직 오늘의 공부 기록이 없어요.": "今天还没有学习记录。",
+      "작품": "作品",
+      "앱 테마 선택": "应用主题选择",
+      "언어 선택": "语言选择",
+      "테마 선택": "主题选择",
+      "메인 메뉴": "主菜单",
+      "닫기": "关闭",
+      "나만의 집중 루틴을": "让你的专注习惯",
+      "더 깊게": "更加深入",
+      "이 MVP에서는 결제 기능이 아직 연결되지 않았어요. 먼저 무료 버전으로 사용성을 확인하고, 실제 구독 결제는 사용자 검증 후 추가하세요.": "当前 MVP 尚未接入支付功能。请先体验免费版本，实际订阅将在验证后再行接入。",
+      "나만의 사운드 프리셋 저장": "保存专属音效预设",
+      "주간·월간 집중 리포트": "周度与月度专注报告",
+      "추가 환경 사운드 팩": "更多环境音效包",
+      "알겠어요": "知道了",
+      "매일의 작은 기록이 작품이 됩니다.": "每天的点滴记录，终将绘成你的作品。",
+      "매일의 공부 기록을 모아 나만의 9일 작품을 완성해 보세요.": "汇集每天的学习记录，完成专属于你的 9 天画作。",
+      "작품 배경 사진": "作品背景图片",
+      "사진 선택": "选择照片",
+      "작품 시작일": "作品开始日期",
+      "9일 작품 전체 미리보기": "9天作品整体预览",
+      "인스타그램 프로필은 최신 게시물이 왼쪽 위에 표시됩니다. 따라서 9일 차가 왼쪽 위, 1일 차가 오른쪽 아래에 배치된 미리보기입니다. 칸을 누르면 해당 날짜의 표지와 상세 리포트를 편집·다운로드할 수 있습니다.": "Instagram 主页会将最新帖子显示在左上角，因此第 9 天位于左上角，第 1 天位于右下角。点击任意格子即可编辑并下载当天的封面与详细报告。",
+      "오늘을 휴식일로 표시": "将所选日期设为休息日",
+      "새 작품 시작": "开始新作品",
+      "오늘의 타일": "今日图块",
+      "게시 대기": "待发布",
+      "게시 완료": "已发布",
+      "1. 표지 이미지": "1. 封面图片",
+      "표지 다운로드": "下载封面",
+      "2. 상세 공부 리포트": "2. 详细学习报告",
+      "리포트 다운로드": "下载报告",
+      "두 이미지 다운로드": "下载两张图片",
+      "인스타그램 게시 완료 표시": "标记为已发布到 Instagram",
+      "이미지는 기기에서 생성됩니다. 자동 게시 기능은 포함되지 않습니다.": "图片在本地设备生成，不包含自动发布功能。",
+      "일시정지": "暂停",
+      "알람 끄기": "关闭闹铃",
+      "시간을 초기화했어요": "已重置时间",
+      "시간 버튼을 삭제했어요.": "已删除时间按钮。",
+      "1~600분 사이의 시간을 입력해 주세요.": "请输入 1 到 600 分钟之间的时长。",
+      "심호흡 건너뛰기": "跳过深呼吸",
+      "편안한 속도로 호흡해 보세요.": "请按舒适的节奏呼吸。",
+      "심호흡을 마치거나 건너뛴 뒤 모드를 바꿔 주세요.": "请先完成或跳过深呼吸，再切换模式。",
+      "심호흡이 일시정지됐어요. 네모 버튼을 다시 누르면 이어서 진행해요.": "深呼吸已暂停。再次点击方形按钮即可继续。",
+      "심호흡을 일시정지했어요": "深呼吸已暂停",
+      "심호흡을 이어서 진행해요": "继续深呼吸",
+      "천천히 4초 동안 숨을 들이마셔 보세요.": "请缓慢吸气 4 秒。",
+      "부드럽게 6초 동안 숨을 내쉬어 보세요.": "请轻柔呼气 6 秒。",
+      "들이마시기": "吸气",
+      "내쉬기": "呼气",
+      "초": "秒",
+      "이 기기에 저장된 집중 기록과 과목을 모두 초기화할까요?": "要重置此设备上保存的所有专注记录、科目及 Focus Footprint 作品吗？",
+      "집중 전 잠깐의 심호흡은 집중력을 최대 60%까지 향상시킨다는 연구결과가 있어요.": "研究表明，专注前短暂的深呼吸最多可将专注力提升 60%。",
+      "'집중 시작' 버튼을 꾹 누르면 잠깐의 심호흡이 가능해요.": "长按“开始专注”按钮即可进行短暂的深呼吸引导。",
+      "심호흡하는 도중에 스킵할 수 있어요.": "深呼吸过程中可随时跳过。",
+      "좋아요! 첫 5분을 해냈어요. 이 흐름을 이어가세요.": "太棒了！已完成前 5 分钟，继续保持这个节奏。",
+      "10분째 집중 중이에요. 아주 잘하고 있어요.": "已专注 10 分钟，表现很棒。",
+      "벌써 15분! 당신의 집중이 쌓이고 있어요.": "已经 15 分钟了！你的专注正在不断积累。",
+      "20분을 채웠어요. 서두르지 말고 한 걸음씩.": "已满 20 分钟，不急不躁，稳步前进。",
+      "30분 달성! 잠깐 어깨를 풀고 다시 집중해요.": "达成 30 分钟！稍微放松一下肩膀再继续专注。",
+      "40분째예요. 여기까지 온 자신을 믿어요.": "已到第 40 分钟，相信一路坚持到此的自己。",
+      "50분을 해냈어요. 마지막까지 차분하게 가봐요.": "已完成 50 分钟，沉着稳重地坚持到最后吧。",
+      "마지막 10분이에요. 지금 페이스면 충분해요.": "最后 10 分钟了，保持现在的节奏就足够了。",
+      "한 시간의 집중을 채웠어요. 정말 잘했어요!": "已完成整整一小时专注，做得非常出色！",
+      "시작 화면": "启动画面",
+      "위로 스와이프하여 시작": "向上滑动开始",
+      "집중 설정 및 타이머": "专注设置与计时器"
+    }
+  };
+  Object.assign(translations, dynamicCopy.en, completeTranslations.en);
+  Object.assign(extraTranslations.ja, dynamicCopy.ja, completeTranslations.ja);
+  Object.assign(extraTranslations.zh, dynamicCopy.zh, completeTranslations.zh);
   let currentLanguage = "ko";
+  window.stillGetLanguage = () => currentLanguage;
   const originalTextNodes = new WeakMap();
   const originalAttributes = new WeakMap();
   function translateText(korean) {
     if (currentLanguage === "ko") return korean;
     if (currentLanguage === "en") return translations[korean] || korean;
     return extraTranslations[currentLanguage]?.[korean] || translations[korean] || korean;
+  }
+  function getSubjectDisplayName(subject) {
+    if (!subject) return translateText("기타");
+    return subject.id === "other" ? translateText("기타") : subject.name;
+  }
+  function formatStudyingStatus(subjectId) {
+    const subject = state.subjects.find(s => s.id === subjectId);
+    const name = getSubjectDisplayName(subject);
+    if (currentLanguage === "en") return `Studying ${name}`;
+    if (currentLanguage === "ja") return `${name}を勉強中`;
+    if (currentLanguage === "zh") return `正在学习 ${name}`;
+    return `${name} 공부 중이에요`;
+  }
+  function formatAddedSubjectToast(name) {
+    if (currentLanguage === "en") return `Added "${name}".`;
+    if (currentLanguage === "ja") return `「${name}」を追加しました。`;
+    if (currentLanguage === "zh") return `已添加科目“${name}”。`;
+    return `${name} 과목을 추가했어요.`;
+  }
+  function formatDeletePresetConfirm(name) {
+    if (currentLanguage === "en") return `Delete the '${name}' preset button?`;
+    if (currentLanguage === "ja") return `「${name}」の時間ボタンを削除しますか？`;
+    if (currentLanguage === "zh") return `要删除“${name}”时长按钮吗？`;
+    return `'${name}' 시간 버튼을 삭제할까요?`;
+  }
+  function formatSoundSelectedToast(sound) {
+    const label = translateText(soundNames[sound]);
+    if (currentLanguage === "en") return `${label} selected`;
+    if (currentLanguage === "ja") return `${label}を選択しました`;
+    if (currentLanguage === "zh") return `已选择${label}`;
+    return `${label} 선택됨`;
+  }
+  function formatPresetSessionStatus() {
+    const label = selectedPresetCustomName || formatDurationLabel(selectedMinutes);
+    return `${label} ${translateText("집중 세션")}`;
   }
   function applyLanguage(lang, persist=true) {
     // Language changes must never reset the user's appearance preference.
@@ -122,7 +413,7 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(node => {
-      if(node.parentElement?.closest(".brand-mark, h1, script, style")) return;
+      if(node.parentElement?.closest(".brand-mark, h1, .intro-title, #introMakerCredit, script, style, [data-ko][data-en], #subjectChoices, #customPresetRow, #subjectRecords, #timelineLegend, #footprintPhotoName")) return;
       if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
       const source = originalTextNodes.get(node), trimmed = source.trim();
       if (!trimmed) return;
@@ -142,20 +433,41 @@
     if ($("durationTotal")) $("durationTotal").hidden = mode === "stopwatch";
     if ($("sessionLabel")) $("sessionLabel").textContent = translateText(mode === "stopwatch" ? "스톱워치" : "집중 세션");
     if ($("modeHint")) $("modeHint").textContent = translateText(mode === "timer" ? "타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요." : "스톱워치는 종료 버튼을 눌러 기록을 마무리해요. 공부 시간은 진행 중에도 누적돼요.");
-    if ($("startText")) $("startText").textContent = breathingStartedAt !== null ? "심호흡 건너뛰기" : translateText(mode === "timer" ? "집중 시작" : "스톱워치 시작");
-    if ($("resetBtn")) $("resetBtn").setAttribute("aria-label", translateText(mode === "timer" ? "타이머 초기화" : "스톱워치 초기화"));
-    if ($("timerStatus")) {
-      const statusSource = lastStatusText === "스톱워치 준비 완료" ? "스톱워치 준비 완료" : lastStatusText;
-      $("timerStatus").textContent = translateText(statusSource);
+    if ($("startText")) {
+      $("startText").textContent = breathingStartedAt !== null || breathingPaused
+        ? translateText("심호흡 건너뛰기")
+        : timerInterval !== null
+          ? translateText("일시정지")
+          : translateText(mode === "timer" ? "집중 시작" : "스톱워치 시작");
     }
-    if ($("moonCaption") && lastMoonCaption) { $("moonCaption").textContent = translateText(lastMoonCaption); }
+    if ($("resetBtn")) $("resetBtn").setAttribute("aria-label", translateText(mode === "timer" ? "타이머 초기화" : "스톱워치 초기화"));
+    if ($("timerStatus")) $("timerStatus").textContent = typeof lastStatusFormatter === "function" ? lastStatusFormatter() : translateText(lastStatusText);
+    const idleTipMode = mode === "timer" && breathingStartedAt === null && !breathingPaused && !sessionActive && timerInterval === null;
+    if ($("moonCaption")) {
+      if (idleTipMode) $("moonCaption").textContent = translateText(idleBreathingTips[idleTipIndex]);
+      else if (lastMoonCaption) $("moonCaption").textContent = translateText(lastMoonCaption);
+    }
+    if (breathingPaused && $("breathMessage")) {
+      $("breathMessage").textContent = translateText("심호흡이 일시정지됐어요. 네모 버튼을 다시 누르면 이어서 진행해요.");
+    } else if (breathingStartedAt !== null) {
+      updateBreathing();
+    }
+    if (timerAlarmControl) {
+      const alarmLabel = timerAlarmControl.querySelector("span");
+      const alarmStop = timerAlarmControl.querySelector(".timer-alarm-stop");
+      if (alarmLabel) alarmLabel.textContent = translateText("집중 시간이 끝났어요");
+      if (alarmStop) alarmStop.textContent = translateText("알람 끄기");
+    }
+    if (typeof renderCustomPresets === "function") renderCustomPresets();
     if (typeof renderSubjectSelect === "function") renderSubjectSelect();
-    if (typeof renderSubjectRecords === "function") renderSubjectRecords();
+    if (typeof updateStats === "function") updateStats();
     if (typeof updateSoundUi === "function") updateSoundUi();
+    if (typeof window.stillUpdateFocusFit === "function") requestAnimationFrame(window.stillUpdateFocusFit);
     if(persist) try{localStorage.setItem(LANGUAGE_KEY,chosen)}catch{}
+    window.dispatchEvent(new CustomEvent("still:language-change", { detail: { language: chosen } }));
     // Re-apply the exact theme that was active before translating the interface.
     // This also repairs any stale theme button/body state without falling back to Sage.
-    if (typeof applyTheme === "function") applyTheme(themeBeforeLanguage, false);
+    if (typeof applyTheme === "function") applyTheme(themeBeforeLanguage, false, true);
   }
 
   const STORAGE_KEY = "still-focus-data-v1";
@@ -186,6 +498,7 @@
   let mode = "timer";
   let selectedMinutes = 0;
   let selectedPresetLabel = "0분";
+  let selectedPresetCustomName = "";
   let customPresets = (() => { try { const value = JSON.parse(localStorage.getItem(PRESET_KEY) || "[]"); return Array.isArray(value) ? value.filter(p => p && typeof p.name === "string" && Number.isFinite(Number(p.minutes)) && Number(p.minutes) >= 1 && Number(p.minutes) <= 600) : []; } catch { return []; } })();
   let remainingSeconds = 0;
   let stopwatchBaseSeconds = 0;
@@ -277,6 +590,7 @@
       localStorage.setItem(SUBJECT_STORAGE_KEY, JSON.stringify(state));
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {}
+    window.dispatchEvent(new CustomEvent("still:records-updated"));
   }
   function dateKey(date = new Date()) {
     return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
@@ -303,7 +617,7 @@
     return stopwatchBaseSeconds;
   }
   let lastMoonCaption = "";
-  function updateMoon(progress) {
+  function renderMoonPhaseVisual({ progress, litPathId, clipPathId, surfaceClipId, ringId }) {
     const amount = Math.min(1, Math.max(0, progress));
     const radius = 80;
     // Use a circular outer limb and an elliptical inner terminator. The
@@ -321,14 +635,14 @@
       const terminatorSweep = amount < 0.5 ? 0 : 1;
       phasePath = `M 80 0 A ${radius} ${radius} 0 0 1 80 160 A ${terminatorRadiusX.toFixed(4)} ${radius} 0 0 ${terminatorSweep} 80 0 Z`;
     }
-    const litPath = $("moonLitPath");
-    const clipPath = $("moonLitClip");
+    const litPath = $(litPathId);
+    const clipPath = $(clipPathId);
     // Mirror the current illumination horizontally (Y-axis symmetry) while preserving its 45-degree orientation.
     const rotation = "translate(160 0) scale(-1 1) rotate(25 80 80)";
     if (litPath) {
       litPath.setAttribute("d", phasePath);
       litPath.setAttribute("transform", rotation);
-      litPath.setAttribute("clip-path", "url(#moonSurfaceClip)");
+      litPath.setAttribute("clip-path", `url(#${surfaceClipId})`);
       litPath.setAttribute("opacity", amount <= 0 ? "0" : "1");
     }
     if (clipPath) {
@@ -339,10 +653,22 @@
         clipShape.removeAttribute("transform");
       }
     }
-    const ring = $("timerProgress");
-    const circumference = 2 * Math.PI * 73;
-    ring.style.strokeDasharray = `${circumference}`;
-    ring.style.strokeDashoffset = `${circumference * (1 - amount)}`;
+    const ring = $(ringId);
+    if (ring) {
+      const circumference = 2 * Math.PI * 73;
+      ring.style.strokeDasharray = `${circumference}`;
+      ring.style.strokeDashoffset = `${circumference * (1 - amount)}`;
+    }
+    return amount;
+  }
+  function updateMoon(progress) {
+    const amount = renderMoonPhaseVisual({
+      progress,
+      litPathId: "moonLitPath",
+      clipPathId: "moonLitClip",
+      surfaceClipId: "moonSurfaceClip",
+      ringId: "timerProgress"
+    });
     const captions = amount < 0.04 ? (sessionActive && mode === "timer" ? "초승달처럼 집중이 차오르고 있어요" : "새로운 집중을 시작해요") : amount < 0.38 ? "초승달처럼 집중이 차오르고 있어요" : amount < 0.62 ? "반달을 지나고 있어요" : amount < 0.96 ? "보름달을 향해 가고 있어요" : "보름달처럼 꽉 채웠어요";
     let caption = captions;
     if (mode === "stopwatch") {
@@ -408,11 +734,22 @@
     document.title = `${$("timerDisplay").textContent} · still.`;
   }
   let lastStatusText = "집중할 준비가 됐어요";
-  function updateStatus(text) { lastStatusText = text; $("timerStatus").textContent = translateText(text); }
+  let lastStatusFormatter = () => translateText("집중할 준비가 됐어요");
+  function updateStatus(textOrFormatter) {
+    if (typeof textOrFormatter === "function") {
+      lastStatusFormatter = textOrFormatter;
+      $("timerStatus").textContent = textOrFormatter();
+    } else {
+      lastStatusText = textOrFormatter;
+      lastStatusFormatter = () => translateText(lastStatusText);
+      $("timerStatus").textContent = translateText(textOrFormatter);
+    }
+  }
   function updateSoundUi() {
     const button = $("soundToggleBtn");
     button.textContent = soundOn ? `Ⅱ ${translateText("사운드 정지")}` : `▶ ${translateText("사운드 재생")}`;
     button.style.color = soundOn ? "var(--theme-accent)" : "";
+    if ($("selectedSoundTitle")) $("selectedSoundTitle").textContent = translateText(soundNames[selectedSound]);
   }
   function ensureDaySubject(day, subjectId) {
     if (!state.subjectDays[day]) state.subjectDays[day] = {};
@@ -489,7 +826,7 @@
       track.appendChild(bar);
     });
     if (!segments.length) {
-      const empty = document.createElement("span"); empty.className = "timeline-empty"; empty.textContent = "아직 오늘의 공부 기록이 없어요."; track.appendChild(empty);
+      const empty = document.createElement("span"); empty.className = "timeline-empty"; empty.textContent = translateText("아직 오늘의 공부 기록이 없어요."); track.appendChild(empty);
     }
     subjectIds.forEach(id => {
       const subject = state.subjects.find(value => value.id === id);
@@ -555,7 +892,7 @@
         selectedSubjectId = subject.id;
         select.value = subject.id;
         renderSubjectSelect();
-        if (sessionActive) updateStatus(`${subject.name || translateText("기타")} 공부 중이에요`);
+        if (sessionActive) updateStatus(() => formatStudyingStatus(subject.id));
       });
       choices.appendChild(button);
     });
@@ -563,6 +900,7 @@
     select.value = selectedSubjectId;
     select.disabled = false;
     $("addSubjectBtn").disabled = false;
+    if (typeof window.stillUpdateFocusFit === "function") requestAnimationFrame(window.stillUpdateFocusFit);
   }
   function renderSubjectRecords() {
     const wrap = $("subjectRecords");
@@ -574,7 +912,7 @@
     }).filter(row => row.total > 0).sort((a,b) => b.total - a.total);
     wrap.innerHTML = "";
     if (!rows.length) {
-      const p = document.createElement("p"); p.className = "empty-record muted"; p.textContent = "아직 기록이 없어요. 첫 집중을 시작해 보세요."; wrap.appendChild(p); return;
+      const p = document.createElement("p"); p.className = "empty-record muted"; p.textContent = translateText("아직 기록이 없어요. 첫 집중을 시작해 보세요."); wrap.appendChild(p); return;
     }
     rows.forEach(({ subject, record, total }) => {
       const row = document.createElement("div"); row.className = "subject-record-row";
@@ -607,7 +945,7 @@
     stopProgressAnimation();
     endAt = null;
     stopwatchStartedAt = null;
-    $("startText").textContent = "집중 시작";
+    $("startText").textContent = translateText(mode === "timer" ? "집중 시작" : "스톱워치 시작");
     $("startIcon").textContent = "▶";
     $("subjectSelect").disabled = false;
   }
@@ -648,11 +986,11 @@
     timerAlarmControl.setAttribute("role", "alertdialog");
     timerAlarmControl.setAttribute("aria-live", "assertive");
     const label = document.createElement("span");
-    label.textContent = "집중 시간이 끝났어요";
+    label.textContent = translateText("집중 시간이 끝났어요");
     const button = document.createElement("button");
     button.type = "button";
     button.className = "timer-alarm-stop";
-    button.textContent = "알람 끄기";
+    button.textContent = translateText("알람 끄기");
     button.addEventListener("click", stopTimerAlarm);
     timerAlarmControl.append(label, button);
     document.body.appendChild(timerAlarmControl);
@@ -726,7 +1064,7 @@
     if (mode === "timer") remainingSeconds = 0;
     else stopwatchBaseSeconds = 0;
     updateTimerDisplay(); updateStatus("세션 완료! 잘했어요 🎉");
-    if (announce) showToast("공부 시간을 과목 기록에 저장했어요.");
+    if (announce) showToast(translateText("공부 시간을 과목 기록에 저장했어요."));
   }
   function tick() {
     if (endAt !== null && mode === "timer") remainingSeconds = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
@@ -742,9 +1080,9 @@
       if (remainingSeconds <= 0) remainingSeconds = selectedMinutes * 60;
       endAt = Date.now() + remainingSeconds * 1000;
     } else stopwatchStartedAt = Date.now();
-    $("startText").textContent = "일시정지"; $("startIcon").textContent = "Ⅱ";
+    $("startText").textContent = translateText("일시정지"); $("startIcon").textContent = "Ⅱ";
     $("subjectSelect").disabled = false;
-    updateStatus(`${state.subjects.find(s => s.id === sessionSubjectId)?.name || "과목"} 공부 중이에요`);
+    updateStatus(() => formatStudyingStatus(sessionSubjectId));
     timerInterval = setInterval(tick, 250);
     startProgressAnimation();
     if (!soundOn) startSound();
@@ -765,19 +1103,19 @@
     const phaseRemaining = Math.max(1, Math.ceil(((inhale ? 4000 : 6000) - phaseElapsed) / 1000));
     $("timerDisplay").textContent = `0${phaseRemaining}`;
     $("timerDisplay").classList.add("breathing-countdown");
-    $("breathMessage").textContent = `${cycle + 1} / 3 · ${inhale ? "천천히 4초 동안 숨을 들이마셔 보세요." : "부드럽게 6초 동안 숨을 내쉬어 보세요."}`;
-    document.title = `${phaseRemaining}초 · ${inhale ? "들이마시기" : "내쉬기"} · still.`;
+    $("breathMessage").textContent = `${cycle + 1} / 3 · ${translateText(inhale ? "천천히 4초 동안 숨을 들이마셔 보세요." : "부드럽게 6초 동안 숨을 내쉬어 보세요.")}`;
+    document.title = `${phaseRemaining}${translateText("초")} · ${translateText(inhale ? "들이마시기" : "내쉬기")} · still.`;
   }
   function startBreathingMode() {
     if (mode !== "timer" || timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) return;
-    if (selectedMinutes <= 0) { showToast("먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요."); return; }
+    if (selectedMinutes <= 0) { showToast(translateText("먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요.")); return; }
     breathingElapsedMs = 0;
     breathingPaused = false;
     breathingStartedAt = Date.now();
     $("moonStage").classList.add("breathing-active");
     $("breathMessage").hidden = false;
     $("timerDisplay").classList.add("breathing-countdown");
-    $("startText").textContent = "심호흡 건너뛰기";
+    $("startText").textContent = translateText("심호흡 건너뛰기");
     $("startIcon").textContent = "↠";
     updateBreathing();
     breathingInterval = setInterval(updateBreathing, 100);
@@ -791,7 +1129,7 @@
       stopClockOnly(); updateTimerDisplay(); updateStatus("일시정지했어요");
       return;
     }
-    if (mode === "timer" && selectedMinutes <= 0) { showToast("먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요."); return; }
+    if (mode === "timer" && selectedMinutes <= 0) { showToast(translateText("먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요.")); return; }
     startActualTimer();
   }
   function finishSession() {
@@ -802,18 +1140,18 @@
       rollbackTrackedSession();
       stopClockOnly(); stopSound(); sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0;
       if (mode === "timer") remainingSeconds = selectedMinutes * 60; else stopwatchBaseSeconds = 0;
-      updateTimerDisplay(); updateStatus("세션을 종료했어요"); showToast("30초 이하의 기록은 저장하지 않았어요."); return;
+      updateTimerDisplay(); updateStatus("세션을 종료했어요"); showToast(translateText("30초 이하의 기록은 저장하지 않았어요.")); return;
     }
     trackElapsed(); stopClockOnly(); stopSound();
     state.sessions = (state.sessions || 0) + 1; saveState(); updateStats();
     sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; sessionLedger = [];
     if (mode === "timer") remainingSeconds = selectedMinutes * 60; else stopwatchBaseSeconds = 0;
-    updateTimerDisplay(); updateStatus("세션을 기록했어요"); showToast("공부 시간을 저장했어요. 잘했어요!");
+    updateTimerDisplay(); updateStatus("세션을 기록했어요"); showToast(translateText("공부 시간을 저장했어요. 잘했어요!"));
   }
   function setMode(nextMode) {
-    if (breathingStartedAt !== null || breathingPaused) { showToast("심호흡을 마치거나 건너뛴 뒤 모드를 바꿔 주세요."); return; }
-    if (timerInterval !== null) { showToast("모드를 바꾸려면 먼저 일시정지해 주세요."); return; }
-    if (sessionActive) { showToast("진행 중인 세션을 먼저 종료하거나 초기화해 주세요."); return; }
+    if (breathingStartedAt !== null || breathingPaused) { showToast(translateText("심호흡을 마치거나 건너뛴 뒤 모드를 바꿔 주세요.")); return; }
+    if (timerInterval !== null) { showToast(translateText("모드를 바꾸려면 먼저 일시정지해 주세요.")); return; }
+    if (sessionActive) { showToast(translateText("진행 중인 세션을 먼저 종료하거나 초기화해 주세요.")); return; }
     mode = nextMode;
     $("timerModeBtn").classList.toggle("active", mode === "timer");
     $("stopwatchModeBtn").classList.toggle("active", mode === "stopwatch");
@@ -905,7 +1243,7 @@
       });
       gainNode.gain.setTargetAtTime(volume * soundConfig[selectedSound].gain, audioCtx.currentTime, 0.22);
       soundOn = true; updateSoundUi();
-    } catch (err) { soundOn = false; updateSoundUi(); showToast(err?.message || "사운드를 재생하지 못했어요. 다시 눌러 주세요."); }
+    } catch (err) { soundOn = false; updateSoundUi(); showToast(translateText(err?.message || "사운드를 재생하지 못했어요. 다시 눌러 주세요.")); }
   }
   function stopSound() {
     if (audioCtx && gainNode) gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.16);
@@ -913,43 +1251,214 @@
     if (audioCtx && rainGain) stopRainBuffer(0.7);
     soundOn = false; updateSoundUi();
   }
-  function applyTheme(theme, notify = false) {
-    const chosen = THEMES.includes(theme) ? theme : "sand";
-    document.body.dataset.theme = chosen;
-    document.querySelectorAll("[data-theme]").forEach(button => { const active = button.dataset.theme === chosen; button.classList.toggle("active", active); button.setAttribute("aria-pressed", String(active)); });
-    try { localStorage.setItem(THEME_KEY, chosen); } catch {}
-    const colors = { sage: "#17231f", lavender: "#211d2b", ocean: "#14232d", sand: "#2a241c" };
-    const moonPalettes = {
-      sage:     { light: ["#F1FFF4", "#78F4DF", "#42BFC6"], glow: "#BFFFF4", crater: "#258A88", night: ["#15313A", "#07151E"] },
-      lavender: { light: ["#FFFFFF", "#D9CCFF", "#A995F0"], glow: "#F1EAFF", crater: "#776B98", night: ["#302943", "#120F20"] },
-      ocean:    { light: ["#FAFEFF", "#B9F0FA", "#70CFE6"], glow: "#D9FAFF", crater: "#397D91", night: ["#183541", "#071720"] },
-      sand:     { light: ["#FFFEF5", "#F3DDA5", "#D2A45E"], glow: "#FFF2CF", crater: "#9B7848", night: ["#393126", "#19150F"] }
+  const THEME_PALETTES = {
+    sage: {
+      vars: {
+        "--theme-bg": "#17231f", "--theme-panel": "#202d28", "--theme-panel2": "#293a33",
+        "--theme-text": "#f2f5ef", "--theme-muted": "#a3b4a9", "--theme-accent": "#b8e3c8",
+        "--theme-accent-dark": "#254337", "--theme-line": "#3a4b41", "--theme-glow": "#31483d",
+        "--theme-card": "#202c27", "--theme-selected": "#2b4438", "--theme-chip": "#2e3d34",
+        "--theme-dialog": "#202c27", "--theme-border": "#42564a", "--theme-ink": "#17271e",
+        "--theme-nebula1": "rgba(92, 145, 119, 0.23)", "--theme-nebula2": "rgba(57, 111, 105, 0.16)",
+        "--theme-sky-top": "#31483d"
+      },
+      nebulaPos: [18, 8, 82, 35],
+      moon: { light: ["#F1FFF4", "#78F4DF", "#42BFC6", "#42BFC6"], glow: "#BFFFF4", night: ["#15313A", "#07151E"] }
+    },
+    lavender: {
+      vars: {
+        "--theme-bg": "#211d2b", "--theme-panel": "#2b2638", "--theme-panel2": "#393149",
+        "--theme-text": "#f6f1fb", "--theme-muted": "#b8adc8", "--theme-accent": "#d3c5f3",
+        "--theme-accent-dark": "#423653", "--theme-line": "#49405d", "--theme-glow": "#3b304d",
+        "--theme-card": "#2b2638", "--theme-selected": "#3b3049", "--theme-chip": "#3a3048",
+        "--theme-dialog": "#2b2638", "--theme-border": "#574969", "--theme-ink": "#2a2036",
+        "--theme-nebula1": "rgba(143, 108, 183, 0.24)", "--theme-nebula2": "rgba(91, 77, 145, 0.20)",
+        "--theme-sky-top": "#453653"
+      },
+      nebulaPos: [16, 12, 84, 38],
+      moon: { light: ["#FFFFFF", "#D9CCFF", "#A995F0", "#A995F0"], glow: "#F1EAFF", night: ["#302943", "#120F20"] }
+    },
+    ocean: {
+      vars: {
+        "--theme-bg": "#14232d", "--theme-panel": "#1d303b", "--theme-panel2": "#263d49",
+        "--theme-text": "#edf6f8", "--theme-muted": "#9db7c1", "--theme-accent": "#a9dce4",
+        "--theme-accent-dark": "#20414a", "--theme-line": "#35505d", "--theme-glow": "#254250",
+        "--theme-card": "#1d303b", "--theme-selected": "#24434b", "--theme-chip": "#29414c",
+        "--theme-dialog": "#1d303b", "--theme-border": "#3b5c67", "--theme-ink": "#142a31",
+        "--theme-nebula1": "rgba(55, 140, 164, 0.24)", "--theme-nebula2": "rgba(41, 96, 133, 0.20)",
+        "--theme-sky-top": "#285064"
+      },
+      nebulaPos: [18, 10, 85, 35],
+      moon: { light: ["#FAFEFF", "#B9F0FA", "#70CFE6", "#70CFE6"], glow: "#D9FAFF", night: ["#183541", "#071720"] }
+    },
+    sand: {
+      vars: {
+        "--theme-bg": "#2a241c", "--theme-panel": "#373026", "--theme-panel2": "#453b2f",
+        "--theme-text": "#fbf4e8", "--theme-muted": "#c0b19c", "--theme-accent": "#e5d1a7",
+        "--theme-accent-dark": "#50432d", "--theme-line": "#554936", "--theme-glow": "#4a3d2c",
+        "--theme-card": "#373026", "--theme-selected": "#4b402e", "--theme-chip": "#4a3d2d",
+        "--theme-dialog": "#373026", "--theme-border": "#65553d", "--theme-ink": "#302718",
+        "--theme-nebula1": "rgba(171, 128, 71, 0.23)", "--theme-nebula2": "rgba(126, 91, 49, 0.19)",
+        "--theme-sky-top": "#51412d"
+      },
+      nebulaPos: [18, 10, 84, 36],
+      moon: { light: ["#FFFEF5", "#F3DDA5", "#D2A45E", "#D2A45E"], glow: "#FFF2CF", night: ["#393126", "#19150F"] }
+    }
+  };
+  function parseRgba(color) {
+    const trimmed = String(color).trim();
+    if (trimmed.startsWith("#")) {
+      let hex = trimmed.slice(1);
+      if (hex.length === 3) hex = hex.split("").map(c => c + c).join("");
+      const num = parseInt(hex, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255, 1];
+    }
+    const match = trimmed.match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+    if (match) return [Number(match[1]), Number(match[2]), Number(match[3]), match[4] !== undefined ? Number(match[4]) : 1];
+    return [0, 0, 0, 1];
+  }
+  function formatRgba([r, g, b, a]) {
+    const rr = Math.round(r), gg = Math.round(g), bb = Math.round(b);
+    if (a >= 0.999) return `#${((1 << 24) + (rr << 16) + (gg << 8) + bb).toString(16).slice(1)}`;
+    return `rgba(${rr}, ${gg}, ${bb}, ${a.toFixed(3)})`;
+  }
+  function lerpRgba(c1, c2, t) {
+    const a = parseRgba(c1), b = parseRgba(c2);
+    return formatRgba([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t]);
+  }
+  function cloneThemePalette(palette) {
+    return {
+      vars: { ...palette.vars },
+      nebulaPos: [...palette.nebulaPos],
+      moon: { light: [...palette.moon.light], glow: palette.moon.glow, night: [...palette.moon.night] }
     };
-    const palette = moonPalettes[chosen] || moonPalettes.sage;
-    const dayStops = document.querySelectorAll("#moonDay stop");
-    dayStops.forEach((stop, index) => { if (palette.light[index]) { stop.setAttribute("stop-color", palette.light[index]); stop.style.stopColor = palette.light[index]; } });
-    const atmosphereStops = document.querySelectorAll("#moonAtmosphere stop");
-    if (atmosphereStops[1]) { atmosphereStops[1].setAttribute("stop-color", palette.glow); atmosphereStops[1].style.stopColor = palette.glow; }
+  }
+  function interpolateThemePalette(from, to, t) {
+    const vars = {};
+    for (const key of Object.keys(to.vars)) vars[key] = lerpRgba(from.vars[key], to.vars[key], t);
+    const nebulaPos = to.nebulaPos.map((val, idx) => from.nebulaPos[idx] + (val - from.nebulaPos[idx]) * t);
+    const moon = {
+      light: to.moon.light.map((val, idx) => lerpRgba(from.moon.light[idx], val, t)),
+      glow: lerpRgba(from.moon.glow, to.moon.glow, t),
+      night: to.moon.night.map((val, idx) => lerpRgba(from.moon.night[idx], val, t))
+    };
+    return { vars, nebulaPos, moon };
+  }
+  function writeThemeSnapshot(snapshot) {
+    const bodyStyle = document.body.style;
+    for (const [key, val] of Object.entries(snapshot.vars)) bodyStyle.setProperty(key, val);
+    bodyStyle.setProperty("--theme-nebula1-pos", `${snapshot.nebulaPos[0].toFixed(2)}% ${snapshot.nebulaPos[1].toFixed(2)}%`);
+    bodyStyle.setProperty("--theme-nebula2-pos", `${snapshot.nebulaPos[2].toFixed(2)}% ${snapshot.nebulaPos[3].toFixed(2)}%`);
+    ["#moonDay", "#introMoonDay"].forEach(gradientId => {
+      document.querySelectorAll(`${gradientId} stop`).forEach((stop, index) => {
+        const color = snapshot.moon.light[index] || snapshot.moon.light[snapshot.moon.light.length - 1];
+        if (color) { stop.setAttribute("stop-color", color); stop.style.stopColor = color; }
+      });
+    });
+    ["#moonAtmosphere", "#introMoonAtmosphere"].forEach(gradientId => {
+      const atmosphereStops = document.querySelectorAll(`${gradientId} stop`);
+      if (atmosphereStops[1]) { atmosphereStops[1].setAttribute("stop-color", snapshot.moon.glow); atmosphereStops[1].style.stopColor = snapshot.moon.glow; }
+      if (atmosphereStops[2]) { atmosphereStops[2].setAttribute("stop-color", snapshot.moon.glow); atmosphereStops[2].style.stopColor = snapshot.moon.glow; }
+      if (atmosphereStops[3]) { atmosphereStops[3].setAttribute("stop-color", snapshot.moon.night[0]); atmosphereStops[3].style.stopColor = snapshot.moon.night[0]; }
+    });
     const nightStops = document.querySelectorAll("#moonNight stop");
-    nightStops.forEach((stop, index) => { if (palette.night[index]) { stop.setAttribute("stop-color", palette.night[index]); stop.style.stopColor = palette.night[index]; } });
-    document.querySelectorAll('.moon-phase-svg circle[stroke="#B4FFF7"]').forEach(circle => circle.setAttribute("stroke", palette.glow));
-    document.querySelectorAll('.moon-phase-svg circle[fill="#D5FFFF"], .moon-phase-svg circle[fill="#D5FFFF"]').forEach(circle => circle.setAttribute("fill", palette.glow));
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", colors[chosen] || colors.sage);
-    if (notify) showToast("테마를 변경했어요.");
+    nightStops.forEach((stop, index) => {
+      if (snapshot.moon.night[index]) { stop.setAttribute("stop-color", snapshot.moon.night[index]); stop.style.stopColor = snapshot.moon.night[index]; }
+    });
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", snapshot.vars["--theme-bg"]);
+  }
+  function setLogoSteady(theme) {
+    document.querySelectorAll(".brand-mark .theme-logo").forEach(img => {
+      const active = img.classList.contains(`theme-logo--${theme}`);
+      img.style.opacity = active ? "1" : "0";
+      img.style.zIndex = active ? "1" : "0";
+    });
+  }
+  let activeThemeName = null;
+  let liveThemeSnapshot = null;
+  let themeAnimFrame = null;
+  let logoFadeFromTheme = null;
+
+  function applyTheme(theme, notify = false, immediate = false) {
+    const chosen = THEMES.includes(theme) ? theme : "sand";
+    const prevTheme = activeThemeName;
+    activeThemeName = chosen;
+    document.body.dataset.theme = chosen;
+    document.querySelectorAll("[data-theme]").forEach(button => {
+      const active = button.dataset.theme === chosen;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    try { localStorage.setItem(THEME_KEY, chosen); } catch {}
+
+    const targetPalette = THEME_PALETTES[chosen] || THEME_PALETTES.sand;
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (immediate || !liveThemeSnapshot || reducedMotion || prevTheme === chosen) {
+      if (themeAnimFrame !== null) { cancelAnimationFrame(themeAnimFrame); themeAnimFrame = null; }
+      logoFadeFromTheme = null;
+      document.body.classList.remove("theme-transitioning");
+      liveThemeSnapshot = cloneThemePalette(targetPalette);
+      writeThemeSnapshot(liveThemeSnapshot);
+      setLogoSteady(chosen);
+      if (notify) showToast(translateText("테마를 변경했어요."));
+      return;
+    }
+
+    if (themeAnimFrame !== null) { cancelAnimationFrame(themeAnimFrame); themeAnimFrame = null; }
+    const startSnapshot = cloneThemePalette(liveThemeSnapshot);
+    const outgoingTheme = prevTheme && prevTheme !== chosen ? prevTheme : logoFadeFromTheme;
+    logoFadeFromTheme = outgoingTheme;
+    document.body.classList.add("theme-transitioning");
+    document.querySelectorAll(".brand-mark .theme-logo").forEach(img => {
+      if (img.classList.contains(`theme-logo--${chosen}`)) {
+        img.style.zIndex = "2";
+        img.style.opacity = "0";
+      } else if (outgoingTheme && img.classList.contains(`theme-logo--${outgoingTheme}`)) {
+        img.style.zIndex = "1";
+        img.style.opacity = "1";
+      } else {
+        img.style.zIndex = "0";
+        img.style.opacity = "0";
+      }
+    });
+
+    const duration = 420;
+    const startTime = performance.now();
+    const step = (now) => {
+      const rawT = Math.min(1, (now - startTime) / duration);
+      const easedT = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+      liveThemeSnapshot = interpolateThemePalette(startSnapshot, targetPalette, easedT);
+      writeThemeSnapshot(liveThemeSnapshot);
+      const incomingLogo = document.querySelector(`.brand-mark .theme-logo--${chosen}`);
+      if (incomingLogo) incomingLogo.style.opacity = String(easedT);
+      if (rawT < 1) {
+        themeAnimFrame = requestAnimationFrame(step);
+      } else {
+        themeAnimFrame = null;
+        logoFadeFromTheme = null;
+        liveThemeSnapshot = cloneThemePalette(targetPalette);
+        writeThemeSnapshot(liveThemeSnapshot);
+        setLogoSteady(chosen);
+        document.body.classList.remove("theme-transitioning");
+      }
+    };
+    themeAnimFrame = requestAnimationFrame(step);
+    if (notify) showToast(translateText("테마를 변경했어요."));
   }
   function chooseSound(sound) {
     selectedSound = sound;
     document.querySelectorAll(".sound-card").forEach(card => card.classList.toggle("selected", card.dataset.sound === sound));
-    $("selectedSoundTitle").textContent = soundNames[sound];
-    if (soundOn) startSound(); else showToast(`${soundNames[sound]} 선택됨`);
+    $("selectedSoundTitle").textContent = translateText(soundNames[sound]);
+    if (soundOn) startSound(); else showToast(formatSoundSelectedToast(sound));
   }
   function addSubject(name) {
     const clean = name.trim();
-    if (!clean) { showToast("과목 이름을 입력해 주세요."); return; }
-    if (state.subjects.some(subject => subject.name.toLocaleLowerCase() === clean.toLocaleLowerCase())) { showToast("이미 있는 과목이에요."); return; }
+    if (!clean) { showToast(translateText("과목 이름을 입력해 주세요.")); return; }
+    if (state.subjects.some(subject => subject.name.toLocaleLowerCase() === clean.toLocaleLowerCase())) { showToast(translateText("이미 있는 과목이에요.")); return; }
     const subject = { id: `subject-${Date.now()}-${Math.random().toString(36).slice(2,7)}`, name: clean };
     state.subjects.push(subject); selectedSubjectId = subject.id; saveState(); renderSubjectSelect(); updateStats();
-    $("subjectNameInput").value = ""; $("subjectForm").hidden = true; $("addSubjectBtn").setAttribute("aria-expanded", "false"); showToast(`${clean} 과목을 추가했어요.`);
+    $("subjectNameInput").value = ""; $("subjectForm").hidden = true; $("addSubjectBtn").setAttribute("aria-expanded", "false"); showToast(formatAddedSubjectToast(clean));
   }
 
   const idleBreathingTips = [
@@ -960,7 +1469,7 @@
   let idleTipIndex = 0;
   if (homeCaptionInterval !== null) clearInterval(homeCaptionInterval);
   // Keep the idle home copy visible until the user starts a session.
-  $("moonCaption").textContent = idleBreathingTips[idleTipIndex];
+  $("moonCaption").textContent = translateText(idleBreathingTips[idleTipIndex]);
   homeCaptionInterval = setInterval(() => {
     if (mode !== "timer" || breathingStartedAt !== null || breathingPaused || sessionActive || timerInterval !== null) return;
     idleTipIndex = (idleTipIndex + 1) % idleBreathingTips.length;
@@ -968,7 +1477,7 @@
     if (homeCaptionFadeTimeout !== null) clearTimeout(homeCaptionFadeTimeout);
     caption.classList.add("is-fading");
     homeCaptionFadeTimeout = setTimeout(() => {
-      caption.textContent = idleBreathingTips[idleTipIndex];
+      caption.textContent = translateText(idleBreathingTips[idleTipIndex]);
       requestAnimationFrame(() => caption.classList.remove("is-fading"));
       homeCaptionFadeTimeout = null;
     }, 250);
@@ -1015,7 +1524,7 @@
         breathingStartedAt = null;
         if (breathingInterval !== null) clearInterval(breathingInterval);
         breathingInterval = null;
-        $("breathMessage").textContent = "심호흡이 일시정지됐어요. 네모 버튼을 다시 누르면 이어서 진행해요.";
+        $("breathMessage").textContent = translateText("심호흡이 일시정지됐어요. 네모 버튼을 다시 누르면 이어서 진행해요.");
         updateStatus("심호흡을 일시정지했어요");
       } else {
         breathingPaused = false;
@@ -1032,18 +1541,21 @@
   $("stopwatchModeBtn").addEventListener("click", () => setMode("stopwatch"));
   function formatDurationLabel(minutes) {
     const hours = Math.floor(minutes / 60), mins = minutes % 60;
-    return hours ? `${hours}${translateText("시간")}${mins ? ` ${mins}${translateText("분")}` : ""}` : `${mins}${translateText("분")}`;
+    const hUnit = currentLanguage === "en" ? " h" : translateText("시간");
+    const mUnit = currentLanguage === "en" ? " min" : translateText("분");
+    return hours ? `${hours}${hUnit}${mins ? ` ${mins}${mUnit}` : ""}` : `${mins}${mUnit}`;
   }
   function updateDurationTotal() {
     const el = $("durationTotal");
     if (el) el.textContent = `${translateText("선택한 시간")} · ${formatDurationLabel(selectedMinutes)}`;
   }
-  function selectDuration(minutes, label) {
-    if (timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) { showToast("시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요."); return; }
+  function selectDuration(minutes, label, isCustomName = false) {
+    if (timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) { showToast(translateText("시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.")); return; }
     selectedMinutes = Number(minutes);
+    selectedPresetCustomName = isCustomName ? String(label || "") : "";
     selectedPresetLabel = label || formatDurationLabel(selectedMinutes);
     remainingSeconds = selectedMinutes * 60;
-    updateDurationTotal(); updateTimerDisplay(); updateStatus(`${selectedPresetLabel} 집중 세션`);
+    updateDurationTotal(); updateTimerDisplay(); updateStatus(() => formatPresetSessionStatus());
     document.querySelectorAll("[data-preset-minutes], [data-custom-preset]").forEach(button => button.classList.toggle("active", button.dataset.presetMinutes === String(selectedMinutes) || button.dataset.customPreset === String(selectedMinutes) && button.dataset.presetName === selectedPresetLabel));
   }
   function renderCustomPresets() {
@@ -1056,8 +1568,10 @@
       const button = document.createElement("button");
       button.type = "button"; button.className = "duration-btn";
       button.dataset.customPreset = String(preset.minutes); button.dataset.presetName = preset.name;
+      const isUnnamedPreset = preset.name === `${preset.minutes}분`;
       const durationLabel = formatDurationLabel(Number(preset.minutes));
-      button.textContent = preset.name === `${preset.minutes}분` ? durationLabel : `${preset.name} · ${durationLabel}`;
+      button.textContent = isUnnamedPreset ? durationLabel : `${preset.name} · ${durationLabel}`;
+      if (selectedMinutes === Number(preset.minutes) && selectedPresetLabel === preset.name) button.classList.add("active");
       let holdTimer = null;
       let holdTriggered = false;
       const cancelHold = () => {
@@ -1066,16 +1580,17 @@
       const deletePreset = () => {
         const removed = customPresets[index];
         if (!removed) return;
-        if (!window.confirm(`'${removed.name}' 시간 버튼을 삭제할까요?`)) return;
+        const displayName = removed.name === `${removed.minutes}분` ? formatDurationLabel(Number(removed.minutes)) : removed.name;
+        if (!window.confirm(formatDeletePresetConfirm(displayName))) return;
         customPresets.splice(index, 1);
         try { localStorage.setItem(PRESET_KEY, JSON.stringify(customPresets)); } catch {}
         const sessionRunning = timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused;
         if (!sessionRunning && selectedPresetLabel === removed.name && selectedMinutes === Number(removed.minutes)) {
-          selectedMinutes = 0; selectedPresetLabel = ""; remainingSeconds = 0;
+          selectedMinutes = 0; selectedPresetLabel = ""; selectedPresetCustomName = ""; remainingSeconds = 0;
           updateDurationTotal(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요");
         }
         renderCustomPresets();
-        showToast("시간 버튼을 삭제했어요.");
+        showToast(translateText("시간 버튼을 삭제했어요."));
       };
       button.addEventListener("pointerdown", () => {
         holdTriggered = false;
@@ -1090,35 +1605,36 @@
       button.addEventListener("contextmenu", event => event.preventDefault());
       button.addEventListener("click", event => {
         if (holdTriggered) { event.preventDefault(); event.stopPropagation(); holdTriggered = false; return; }
-        selectDuration(Number(preset.minutes), preset.name);
+        selectDuration(Number(preset.minutes), preset.name, !isUnnamedPreset);
       });
       item.append(button);
       row.appendChild(item);
     });
+    if (typeof window.stillUpdateFocusFit === "function") requestAnimationFrame(window.stillUpdateFocusFit);
   }
   $("durationRow").addEventListener("click", event => {
     const add = event.target.closest("#addDurationPresetBtn");
     if (add) { $("customDurationForm").hidden = !$("customDurationForm").hidden; return; }
     const btn = event.target.closest("[data-preset-minutes]");
-    if (btn) selectDuration(Number(btn.dataset.presetMinutes), formatDurationLabel(Number(btn.dataset.presetMinutes)));
+    if (btn) selectDuration(Number(btn.dataset.presetMinutes), formatDurationLabel(Number(btn.dataset.presetMinutes)), false);
   });
   $("customDurationForm").addEventListener("submit", event => {
     event.preventDefault();
     const enteredName = $("presetNameInput").value.trim();
     const minutes = Number($("presetMinutesInput").value);
-    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 600) { showToast("1~600분 사이의 시간을 입력해 주세요."); return; }
+    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 600) { showToast(translateText("1~600분 사이의 시간을 입력해 주세요.")); return; }
     const name = enteredName || `${minutes}분`;
     const existing = customPresets.findIndex(p => p.name === name);
     const preset = { name, minutes };
     if (existing >= 0) customPresets[existing] = preset; else customPresets.push(preset);
     try { localStorage.setItem(PRESET_KEY, JSON.stringify(customPresets)); } catch {}
-    renderCustomPresets(); selectDuration(minutes, name);
+    renderCustomPresets(); selectDuration(minutes, name, Boolean(enteredName));
     $("presetNameInput").value = ""; $("presetMinutesInput").value = ""; $("customDurationForm").hidden = true;
   });
   renderCustomPresets();
   $("clearDurationBtn")?.addEventListener("click", () => {
-    if (timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) { showToast("시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요."); return; }
-    selectedMinutes = 0; selectedPresetLabel = ""; remainingSeconds = 0;
+    if (timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) { showToast(translateText("시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.")); return; }
+    selectedMinutes = 0; selectedPresetLabel = ""; selectedPresetCustomName = ""; remainingSeconds = 0;
     updateDurationTotal(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요");
   });
   updateDurationTotal();
@@ -1142,18 +1658,149 @@
   $("closePremiumBtn").addEventListener("click", () => $("premiumDialog").close());
   $("premiumOkayBtn").addEventListener("click", () => $("premiumDialog").close());
   $("clearDataBtn").addEventListener("click", () => {
-    if (confirm("이 기기에 저장된 집중 기록과 과목을 모두 초기화할까요?")) {
+    if (confirm(translateText("이 기기에 저장된 집중 기록과 과목을 모두 초기화할까요?"))) {
       state = defaultState(); selectedSubjectId = state.subjects[0].id; sessionActive = false; sessionSubjectId = null;
       stopClockOnly(); $("subjectSelect").disabled = false; stopSound(); remainingSeconds = selectedMinutes * 60; stopwatchBaseSeconds = 0;
-      saveState(); renderSubjectSelect(); updateStats(); updateTimerDisplay(); showToast("기록과 과목을 초기화했어요.");
+      try { localStorage.removeItem("still-focus-footprint-v1"); } catch {}
+      saveState(); renderSubjectSelect(); updateStats(); updateTimerDisplay();
+      window.dispatchEvent(new CustomEvent("still:records-reset"));
+      showToast(translateText("기록과 과목을 초기화했어요."));
     }
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && timerInterval !== null) tick(); });
   window.addEventListener("pagehide", () => { if (audioCtx && audioCtx.state === "running") audioCtx.suspend().catch(() => {}); });
+  function updateFocusFit() {
+    const greeting = $("focusGreeting");
+    const subjectForm = $("subjectForm");
+    const durationForm = $("customDurationForm");
+    if (!greeting) return;
+    if (document.body.dataset.activeScreen !== "focus") return;
+    if ((subjectForm && !subjectForm.hidden) || (durationForm && !durationForm.hidden)) return;
+    document.body.classList.remove("focus-compact");
+    greeting.classList.remove("is-hidden-for-fit");
+    if (document.documentElement.scrollHeight > window.innerHeight + 2) {
+      document.body.classList.add("focus-compact");
+    }
+    if (document.documentElement.scrollHeight > window.innerHeight + 2) {
+      greeting.classList.add("is-hidden-for-fit");
+    }
+  }
+  window.stillUpdateFocusFit = updateFocusFit;
+  window.addEventListener("resize", updateFocusFit);
+  window.addEventListener("orientationchange", () => setTimeout(updateFocusFit, 60));
+
+  function initIntroScreen() {
+    const intro = $("introScreen");
+    if (!intro) return;
+    const creditEl = $("introMakerCredit");
+    if (creditEl) creditEl.textContent = APP_MAKER_CREDIT;
+
+    const updateIntroMoon = (progress) => renderMoonPhaseVisual({
+      progress,
+      litPathId: "introMoonLitPath",
+      clipPathId: "introMoonLitClip",
+      surfaceClipId: "introMoonSurfaceClip",
+      ringId: "introRingProgress"
+    });
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      updateIntroMoon(1);
+      intro.classList.add("is-ready");
+    } else {
+      updateIntroMoon(0);
+      const animStart = performance.now();
+      const animDuration = 4000;
+      const animateIntroMoon = (now) => {
+        if (intro.hidden) return;
+        const t = Math.min(1, (now - animStart) / animDuration);
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        updateIntroMoon(eased);
+        if (t < 1) {
+          requestAnimationFrame(animateIntroMoon);
+        } else {
+          intro.classList.add("is-ready");
+        }
+      };
+      requestAnimationFrame(animateIntroMoon);
+    }
+
+    let dismissed = false;
+    let dragging = false;
+    let startY = 0;
+    let startTime = 0;
+    let currentDy = 0;
+
+    function dismissIntro() {
+      if (dismissed) return;
+      dismissed = true;
+      intro.classList.remove("is-settling");
+      intro.classList.add("is-dismissing");
+      intro.style.transform = "translateY(-100%)";
+      intro.style.opacity = "0";
+      const finish = () => {
+        intro.hidden = true;
+        intro.setAttribute("aria-hidden", "true");
+        updateFocusFit();
+      };
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) finish();
+      else setTimeout(finish, 360);
+    }
+
+    intro.addEventListener("pointerdown", (event) => {
+      if (dismissed) return;
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      if (event.target.closest("#introSwipeHint")) return;
+      dragging = true;
+      startY = event.clientY;
+      startTime = performance.now();
+      currentDy = 0;
+      intro.classList.remove("is-settling");
+      try { intro.setPointerCapture(event.pointerId); } catch {}
+    });
+
+    intro.addEventListener("pointermove", (event) => {
+      if (!dragging || dismissed) return;
+      const dy = Math.min(0, event.clientY - startY);
+      currentDy = dy;
+      intro.style.transform = `translateY(${dy}px)`;
+      intro.style.opacity = String(Math.max(0.25, 1 + dy / 420));
+    });
+
+    function endDrag() {
+      if (!dragging || dismissed) return;
+      dragging = false;
+      const elapsed = Math.max(1, performance.now() - startTime);
+      const velocity = -currentDy / elapsed;
+      if (currentDy <= -68 || (currentDy <= -28 && velocity >= 0.35)) {
+        dismissIntro();
+      } else {
+        intro.classList.add("is-settling");
+        intro.style.transform = "translateY(0)";
+        intro.style.opacity = "1";
+      }
+    }
+
+    intro.addEventListener("pointerup", endDrag);
+    intro.addEventListener("pointercancel", endDrag);
+    intro.addEventListener("wheel", (event) => {
+      if (!dismissed && event.deltaY > 24) dismissIntro();
+    }, { passive: true });
+    $("introSwipeHint")?.addEventListener("click", dismissIntro);
+    window.addEventListener("keydown", (event) => {
+      if (!dismissed && !intro.hidden && (event.key === "ArrowUp" || event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        dismissIntro();
+      }
+    });
+  }
+
+  initIntroScreen();
   const savedLanguage = (()=>{try{return localStorage.getItem(LANGUAGE_KEY)||"ko"}catch{return "ko"}})();
   document.querySelectorAll(".language-option").forEach(button=>button.addEventListener("click",()=>applyLanguage(button.dataset.language)));
   applyLanguage(savedLanguage, false);
-  renderSubjectSelect(); applyTheme(savedTheme || "sand"); updateStats(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요"); updateSoundUi();
+  renderSubjectSelect(); applyTheme(savedTheme || "sand", false, true); updateStats(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요"); updateSoundUi();
+  requestAnimationFrame(updateFocusFit);
 })();
 
 
@@ -1164,6 +1811,7 @@
   const buttons = [...nav.querySelectorAll('[data-target]')];
   const screens = [...document.querySelectorAll('.app-screen[data-screen]')];
   function showScreen(target) {
+    document.body.dataset.activeScreen = target;
     screens.forEach(screen => {
       const active = screen.dataset.screen === target;
       screen.classList.toggle('active', active);
@@ -1176,6 +1824,10 @@
       else button.removeAttribute('aria-current');
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.dispatchEvent(new CustomEvent('still:screen-change', { detail: { target } }));
+    if (target === 'focus' && typeof window.stillUpdateFocusFit === 'function') {
+      requestAnimationFrame(window.stillUpdateFocusFit);
+    }
   }
   buttons.forEach(button => button.addEventListener('click', () => showScreen(button.dataset.target)));
   showScreen('focus');

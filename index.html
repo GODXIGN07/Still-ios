@@ -3,13 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101522">
+  <meta name="theme-color" content="#2a241c">
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261207">
 </head>
-<body>
+<body data-theme="sand" data-active-screen="focus">
+  <section id="introScreen" class="intro-screen" aria-label="시작 화면">
+    <div class="intro-center">
+      <div class="intro-emblem" aria-hidden="true">
+        <div class="moon-orbit intro-moon-orbit">
+          <svg class="moon-ring" viewBox="0 0 160 160" aria-hidden="true">
+            <circle class="moon-ring-track" cx="80" cy="80" r="73" />
+            <circle id="introRingProgress" class="moon-ring-progress" cx="80" cy="80" r="73" />
+          </svg>
+          <div class="moon-disc intro-moon-disc">
+            <svg class="moon-phase-svg" viewBox="0 0 160 160" role="img" aria-label="달의 위상">
+              <defs>
+                <linearGradient id="introMoonDay" x1=".08" y1=".05" x2=".9" y2=".95"><stop offset="0" stop-color="#FFFEF5"/><stop offset=".32" stop-color="#F3DDA5"/><stop offset=".68" stop-color="#D2A45E"/><stop offset="1" stop-color="#D2A45E"/></linearGradient>
+                <radialGradient id="introMoonAtmosphere" cx="25%" cy="20%" r="85%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/><stop offset=".38" stop-color="#FFF2CF" stop-opacity=".20"/><stop offset=".76" stop-color="#FFF2CF" stop-opacity=".07"/><stop offset="1" stop-color="#393126" stop-opacity=".03"/></radialGradient>
+                <clipPath id="introMoonSurfaceClip"><circle cx="80" cy="80" r="80"/></clipPath>
+                <clipPath id="introMoonLitClip" clipPathUnits="userSpaceOnUse"><path id="introMoonLitClipPath" d="M 80 0 L 80 160 Z"/></clipPath>
+                <filter id="introMoonEdgeSoft"><feGaussianBlur stdDeviation=".42"/></filter>
+              </defs>
+              <g clip-path="url(#introMoonSurfaceClip)">
+                <g clip-path="url(#introMoonLitClip)">
+                  <circle cx="80" cy="80" r="80" fill="url(#introMoonDay)"/>
+                  <circle cx="80" cy="80" r="80" fill="url(#introMoonAtmosphere)"/>
+                </g>
+              </g>
+              <path id="introMoonLitPath" d="M 80 0 L 80 160 Z" fill="url(#introMoonDay)" opacity="0" filter="url(#introMoonEdgeSoft)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <h2 class="intro-title">still<span>.</span></h2>
+      <p class="intro-subtitle" data-ko="당신만의 방식으로 집중하세요." data-en="FOCUS, YOUR WAY">FOCUS, YOUR WAY</p>
+    </div>
+    <div class="intro-bottom">
+      <button id="introSwipeHint" class="intro-swipe-hint" type="button">
+        <span class="intro-swipe-chevron" aria-hidden="true">⌃</span>
+        <span class="intro-swipe-text">위로 스와이프하여 시작</span>
+      </button>
+      <p id="introMakerCredit" class="intro-maker">made by still.</p>
+    </div>
+  </section>
+
   <main class="app-shell">
     <header class="topbar">
       <div class="brand-mark" aria-hidden="true"><img class="theme-logo theme-logo--sage" src="moon-logo.png" alt="" /><img class="theme-logo theme-logo--lavender" src="moon-logo.png" alt="" /><img class="theme-logo theme-logo--ocean" src="moon-logo.png" alt="" /><img class="theme-logo theme-logo--sand" src="moon-logo.png" alt="" /></div>
@@ -17,90 +57,94 @@
         <p class="eyebrow" data-ko="당신만의 방식으로 집중하세요." data-en="FOCUS, YOUR WAY">FOCUS, YOUR WAY</p>
         <h1>still<span>.</span></h1>
       </div>
-      <button id="premiumBtn" class="premium-chip" type="button">✦ Premium</button>
     </header>
 
     <div class="app-screen active" data-screen="focus">
-    <section class="greeting">
-      <p class="muted">지금 이 순간에 집중하세요.</p>
-      <h2>오늘의 집중 시간을<br><em>만들어 볼까요?</em></h2>
+    <section id="focusGreeting" class="greeting">
+      <div class="greeting-copy">
+        <p class="muted">지금 이 순간에 집중하세요.</p>
+        <h2>오늘의 집중 시간을<br><em>만들어 볼까요?</em></h2>
+      </div>
+      <button id="premiumBtn" class="premium-chip" type="button">✦ Premium</button>
     </section>
 
-
-
-    <section class="subject-section panel" aria-label="과목 설정">
-      <div class="section-heading"><div><h3 data-ko="오늘 공부할 과목" data-en="Your study subjects">오늘 공부할 과목</h3></div><span class="tiny muted">과목별로 시간을 모아요</span></div>
-      <div id="subjectChoices" class="subject-choices" role="group" aria-label="기록할 과목"></div>
-      <button id="addSubjectBtn" class="subject-add-round" type="button" aria-expanded="false" aria-controls="subjectForm" title="과목 추가"><span aria-hidden="true">＋</span><span class="sr-only">과목 추가</span></button>
-      <form id="subjectForm" class="subject-form" hidden>
-        <label class="sr-only" for="subjectNameInput">새 과목 이름</label>
-        <input id="subjectNameInput" type="text" maxlength="30" placeholder="예: 수학, 영어, 과학" autocomplete="off">
-        <button class="subject-add-btn" type="submit">과목 만들기</button>
-      </form>
-      <select id="subjectSelect" class="subject-select-hidden" aria-hidden="true" tabindex="-1"></select>
-    </section>
-
-    <section class="timer-card panel" aria-label="타이머 및 스톱워치">
-      <div class="timer-topline">
-        <span class="live-dot"></span><span id="timerStatus">집중할 준비가 됐어요</span>
-        <span id="sessionLabel" class="session-label" data-ko="집중 세션" data-en="FOCUS SESSION">집중 세션</span>
-      </div>
-      <div class="mode-switch" role="group" aria-label="시간 측정 방식">
-        <button id="timerModeBtn" class="mode-btn active" type="button" aria-pressed="true">타이머</button>
-        <button id="stopwatchModeBtn" class="mode-btn" type="button" aria-pressed="false">스톱워치</button>
-      </div>
-      <div id="moonStage" class="moon-stage" aria-label="달을 둘러싼 원형 집중 진행 표시">
-        <div class="moon-orbit">
-          <svg class="moon-ring" viewBox="0 0 160 160" aria-hidden="true">
-            <circle class="moon-ring-track" cx="80" cy="80" r="73" />
-            <circle id="timerProgress" class="moon-ring-progress" cx="80" cy="80" r="73" />
-          </svg>
-          <div class="moon-disc" aria-label="실제 달의 위상처럼 변하는 달">
-            <svg class="moon-phase-svg" viewBox="0 0 160 160" role="img" aria-label="달의 위상">
-              <defs>
-                <radialGradient id="moonNight" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#0D2638"/><stop offset="1" stop-color="#03101F"/></radialGradient>
-                <linearGradient id="moonDay" x1=".08" y1=".05" x2=".9" y2=".95"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".32" stop-color="#D9FFF5"/><stop offset=".68" stop-color="#91FFF0"/><stop offset="1" stop-color="#55DDE0"/></linearGradient>
-                <radialGradient id="moonAtmosphere" cx="25%" cy="20%" r="85%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/><stop offset=".38" stop-color="#E8FFFC" stop-opacity=".20"/><stop offset=".76" stop-color="#C8FFF8" stop-opacity=".07"/><stop offset="1" stop-color="#163B43" stop-opacity=".03"/></radialGradient>
-                <clipPath id="moonSurfaceClip"><circle cx="80" cy="80" r="80"/></clipPath>
-                <clipPath id="moonLitClip" clipPathUnits="userSpaceOnUse"><path id="moonLitClipPath" d="M80 0 A80 80 0 0 0 80 160 C0 140 0 20 80 0 Z"/></clipPath>
-                <filter id="moonEdgeSoft"><feGaussianBlur stdDeviation=".42"/></filter>
-              </defs>
-              <g clip-path="url(#moonSurfaceClip)">
-                <g clip-path="url(#moonLitClip)">
-                <circle cx="80" cy="80" r="80" fill="url(#moonDay)"/>
-                <circle cx="80" cy="80" r="80" fill="url(#moonAtmosphere)"/>
-
-                </g>
-              </g>
-              <path id="moonLitPath" d="M80 0 A80 80 0 0 0 80 160 C0 140 0 20 80 0 Z" fill="url(#moonDay)" opacity=".42" filter="url(#moonEdgeSoft)"/>
-              
-            </svg>
-          </div>
+    <section id="focusCard" class="focus-card" aria-label="집중 설정 및 타이머">
+      <div class="subject-block" aria-label="과목 설정">
+        <div class="section-heading"><div><h3 data-ko="오늘 공부할 과목" data-en="Your study subjects">오늘 공부할 과목</h3></div><span class="tiny muted">과목별로 시간을 모아요</span></div>
+        <div class="subject-row">
+          <div id="subjectChoices" class="subject-choices" role="group" aria-label="기록할 과목"></div>
+          <button id="addSubjectBtn" class="subject-add-round" type="button" aria-expanded="false" aria-controls="subjectForm" title="과목 추가"><span aria-hidden="true">＋</span><span class="sr-only">과목 추가</span></button>
         </div>
-        <p id="moonCaption" class="moon-caption">달이 차오를수록 집중도 쌓여요</p>
-        <p id="breathMessage" class="breath-message" hidden></p>
+        <form id="subjectForm" class="subject-form" hidden>
+          <label class="sr-only" for="subjectNameInput">새 과목 이름</label>
+          <input id="subjectNameInput" type="text" maxlength="30" placeholder="예: 수학, 영어, 과학" autocomplete="off">
+          <button class="subject-add-btn" type="submit">과목 만들기</button>
+        </form>
+        <select id="subjectSelect" class="subject-select-hidden" aria-hidden="true" tabindex="-1"></select>
       </div>
-      <div id="timerDisplay" class="timer-display" role="timer" aria-live="off">25:00</div>
-      <div class="timer-controls">
-        <button id="resetBtn" class="icon-btn" type="button" aria-label="시간 초기화">↺</button>
-        <button id="startBtn" class="start-btn" type="button"><span id="startIcon">▶</span> <span id="startText">집중 시작</span></button>
-        <button id="skipBtn" class="icon-btn" type="button" aria-label="세션 종료 및 기록">■</button>
+
+      <div class="timer-card" aria-label="타이머 및 스톱워치">
+        <div class="timer-topline">
+          <span class="live-dot"></span><span id="timerStatus">집중할 준비가 됐어요</span>
+          <span id="sessionLabel" class="session-label" data-ko="집중 세션" data-en="FOCUS SESSION">집중 세션</span>
+        </div>
+        <div class="mode-switch" role="group" aria-label="시간 측정 방식">
+          <button id="timerModeBtn" class="mode-btn active" type="button" aria-pressed="true">타이머</button>
+          <button id="stopwatchModeBtn" class="mode-btn" type="button" aria-pressed="false">스톱워치</button>
+        </div>
+        <div id="moonStage" class="moon-stage" aria-label="달을 둘러싼 원형 집중 진행 표시">
+          <div class="moon-orbit">
+            <svg class="moon-ring" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="moon-ring-track" cx="80" cy="80" r="73" />
+              <circle id="timerProgress" class="moon-ring-progress" cx="80" cy="80" r="73" />
+            </svg>
+            <div class="moon-disc" aria-label="실제 달의 위상처럼 변하는 달">
+              <svg class="moon-phase-svg" viewBox="0 0 160 160" role="img" aria-label="달의 위상">
+                <defs>
+                  <radialGradient id="moonNight" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#0D2638"/><stop offset="1" stop-color="#03101F"/></radialGradient>
+                  <linearGradient id="moonDay" x1=".08" y1=".05" x2=".9" y2=".95"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".32" stop-color="#D9FFF5"/><stop offset=".68" stop-color="#91FFF0"/><stop offset="1" stop-color="#55DDE0"/></linearGradient>
+                  <radialGradient id="moonAtmosphere" cx="25%" cy="20%" r="85%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/><stop offset=".38" stop-color="#E8FFFC" stop-opacity=".20"/><stop offset=".76" stop-color="#C8FFF8" stop-opacity=".07"/><stop offset="1" stop-color="#163B43" stop-opacity=".03"/></radialGradient>
+                  <clipPath id="moonSurfaceClip"><circle cx="80" cy="80" r="80"/></clipPath>
+                  <clipPath id="moonLitClip" clipPathUnits="userSpaceOnUse"><path id="moonLitClipPath" d="M80 0 A80 80 0 0 0 80 160 C0 140 0 20 80 0 Z"/></clipPath>
+                  <filter id="moonEdgeSoft"><feGaussianBlur stdDeviation=".42"/></filter>
+                </defs>
+                <g clip-path="url(#moonSurfaceClip)">
+                  <g clip-path="url(#moonLitClip)">
+                  <circle cx="80" cy="80" r="80" fill="url(#moonDay)"/>
+                  <circle cx="80" cy="80" r="80" fill="url(#moonAtmosphere)"/>
+
+                  </g>
+                </g>
+                <path id="moonLitPath" d="M80 0 A80 80 0 0 0 80 160 C0 140 0 20 80 0 Z" fill="url(#moonDay)" opacity=".42" filter="url(#moonEdgeSoft)"/>
+                
+              </svg>
+            </div>
+          </div>
+          <p id="moonCaption" class="moon-caption">달이 차오를수록 집중도 쌓여요</p>
+          <p id="breathMessage" class="breath-message" hidden></p>
+        </div>
+        <div id="timerDisplay" class="timer-display" role="timer" aria-live="off">25:00</div>
+        <div class="timer-controls">
+          <button id="resetBtn" class="icon-btn" type="button" aria-label="시간 초기화">↺</button>
+          <button id="startBtn" class="start-btn" type="button"><span id="startIcon">▶</span> <span id="startText">집중 시작</span></button>
+          <button id="skipBtn" class="icon-btn" type="button" aria-label="세션 종료 및 기록">■</button>
+        </div>
+        <div class="duration-total" id="durationTotal" aria-live="polite">선택한 시간 · 0분</div>
+        <div id="durationRow" class="duration-row" aria-label="집중 시간 선택">
+          <button class="duration-btn" data-preset-minutes="5" type="button">5분</button>
+          <button class="duration-btn" data-preset-minutes="10" type="button">10분</button>
+          <button class="duration-btn" data-preset-minutes="30" type="button">30분</button>
+          <button class="duration-btn" data-preset-minutes="60" type="button">60분</button>
+          <button id="addDurationPresetBtn" class="duration-add-btn" type="button" aria-label="사용자 지정 시간 추가">＋</button>
+        </div>
+        <form id="customDurationForm" class="custom-duration-form" hidden>
+          <input id="presetNameInput" type="text" maxlength="20" placeholder="시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요." aria-label="시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요.">
+          <input id="presetMinutesInput" type="number" min="1" max="600" placeholder="분" aria-label="시간(분)" required>
+          <button class="subject-add-btn" type="submit">버튼 만들기</button>
+        </form>
+        <div id="customPresetRow" class="duration-row custom-preset-row" aria-label="사용자 지정 시간"></div>
+        <p id="modeHint" class="mode-hint">타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요.</p>
       </div>
-      <div class="duration-total" id="durationTotal" aria-live="polite">선택한 시간 · 0분</div>
-      <div id="durationRow" class="duration-row" aria-label="집중 시간 선택">
-        <button class="duration-btn" data-preset-minutes="5" type="button">5분</button>
-        <button class="duration-btn" data-preset-minutes="10" type="button">10분</button>
-        <button class="duration-btn" data-preset-minutes="30" type="button">30분</button>
-        <button class="duration-btn" data-preset-minutes="60" type="button">60분</button>
-        <button id="addDurationPresetBtn" class="duration-add-btn" type="button" aria-label="사용자 지정 시간 추가">＋</button>
-      </div>
-      <form id="customDurationForm" class="custom-duration-form" hidden>
-        <input id="presetNameInput" type="text" maxlength="20" placeholder="시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요." aria-label="시간 버튼 이름│아무것도 적지 않으면 설정한 시간이 이름이 돼요.">
-        <input id="presetMinutesInput" type="number" min="1" max="600" placeholder="분" aria-label="시간(분)" required>
-        <button class="subject-add-btn" type="submit">버튼 만들기</button>
-      </form>
-      <div id="customPresetRow" class="duration-row custom-preset-row" aria-label="사용자 지정 시간"></div>
-      <p id="modeHint" class="mode-hint">타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요.</p>
     </section>
 
     </div>
@@ -157,13 +201,17 @@
 
     <div class="app-screen" data-screen="footprint">
       <section class="footprint-section">
-        <div class="section-heading"><div><p class="eyebrow">YOUR DAILY PROGRESS, YOUR ART</p><h3>FOCUS FOOTPRINT</h3></div><span class="tiny muted" id="footprintProgress">0 / 9</span></div>
+        <div class="section-heading"><div><p class="eyebrow" data-ko="매일의 작은 기록이 작품이 됩니다." data-en="YOUR DAILY PROGRESS, YOUR ART">YOUR DAILY PROGRESS, YOUR ART</p><h3>FOCUS FOOTPRINT</h3></div><span class="tiny muted" id="footprintProgress">0 / 9</span></div>
         <p class="muted footprint-intro">매일의 공부 기록을 모아 나만의 9일 작품을 완성해 보세요.</p>
         <div class="panel footprint-panel">
-          <label class="footprint-label" for="footprintPhoto">작품 배경 사진</label>
-          <input id="footprintPhoto" type="file" accept="image/*">
+          <label class="footprint-label" for="footprintPhotoBtn">작품 배경 사진</label>
+          <div class="footprint-file-picker">
+            <input id="footprintPhoto" class="sr-only" type="file" accept="image/*">
+            <button id="footprintPhotoBtn" class="footprint-file-btn" type="button">사진 선택</button>
+            <span id="footprintPhotoName" class="footprint-file-name muted">선택된 파일 없음</span>
+          </div>
           <div class="footprint-presets">
-            <button type="button" data-footprint-bg="sage">SAGE</button><button type="button" data-footprint-bg="night">NIGHT</button><button type="button" data-footprint-bg="ocean">OCEAN</button><button type="button" data-footprint-bg="sand">SAND</button>
+            <button type="button" data-footprint-bg="sage" data-ko="세이지" data-en="Sage">SAGE</button><button type="button" data-footprint-bg="night" data-ko="나이트" data-en="Night">NIGHT</button><button type="button" data-footprint-bg="ocean" data-ko="오션" data-en="Ocean">OCEAN</button><button type="button" data-footprint-bg="sand" data-ko="샌드" data-en="Sand">SAND</button>
           </div>
           <label class="footprint-label" for="footprintStart">작품 시작일</label>
           <input id="footprintStart" type="date">
@@ -223,7 +271,7 @@
     <button id="premiumOkayBtn" class="start-btn full-width" type="button">알겠어요</button>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
-  <script src="footprint.js"></script>
+  <script src="app.js?v=20261207"></script>
+  <script src="footprint.js?v=20261207"></script>
 </body>
 </html>
