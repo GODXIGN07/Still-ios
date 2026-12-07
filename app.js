@@ -3,19 +3,23 @@
   const APP_MAKER_CREDIT = "made by still.";
   const LANGUAGE_KEY = "still-language-v1";
   const translations = {
-    "지금 이 순간에 집중하세요.":"Focus on this moment", "오늘의 집중 시간을":"Your focus time for today", "만들어 볼까요?":"Shall we make it?", "오늘 공부할 과목":"Today's subjects", "과목별로 시간을 모아요":"Track time by subject", "과목 추가":"Add subject", "과목 만들기":"Add subject", "집중할 준비가 됐어요":"Ready to focus", "타이머":"Timer", "스톱워치":"Stopwatch", "집중 시작":"Start focusing", "집중 시간 선택":"Choose focus time", "시간 버튼 이름":"Preset name", "시간(분)":"Time (minutes)", "버튼 만들기":"Create preset", "집중 사운드":"Focus sounds", "소리는 기기에서 생성돼요":"Sounds are generated on your device", "빗소리":"Rain", "차분한 빗방울":"Gentle raindrops", "비행기":"Airplane", "일정한 저음":"Steady low hum", "도서관":"Library", "부드러운 룸 노이즈":"Soft room noise", "화이트 노이즈":"White noise", "사운드 재생":"Play sound", "볼륨":"Volume", "오늘의 기록":"Today's records", "과목별 누적":"Subject totals", "오늘 기록":"Today", "오늘 집중":"Focused today", "완료 세션":"Completed sessions", "연속 기록":"Day streak", "아직 기록이 없어요. 첫 집중을 시작해 보세요.":"No records yet. Start your first focus session.", "분위기 테마":"Appearance theme", "편안한 색으로 집중해요":"Choose a calming color", "세이지":"Sage", "나이트":"Night", "오션":"Ocean", "샌드":"Sand", "집중":"Focus", "사운드":"Sounds", "기록":"Records", "설정":"Settings", "기록 초기화":"Reset records", "언어 / Language":"Language", "앱 표시 언어":"App language", "기록 관리":"Record management", "저장된 공부 기록 관리":"Manage saved study records", "과목 설정":"Subject settings", "기록할 과목":"Subject to track", "새 과목 이름":"New subject name", "타이머 및 스톱워치":"Timer and stopwatch", "시간 측정 방식":"Time mode", "달이 차오를수록 집중도 쌓여요":"As the moon fills, your focus grows", "타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요.":"When the timer ends, your focus time is saved to the selected subject.", "집중은 작은 선택에서 시작돼요.":"Focus starts with a small choice.", "새로운 집중을 시작해요":"Start a new focus session", "초승달처럼 집중이 차오르고 있어요":"Focus is growing like a crescent moon", "반달을 지나고 있어요":"You are halfway there", "보름달을 향해 가고 있어요":"Moving toward a full moon", "보름달처럼 꽉 채웠어요":"Fully focused, like a full moon", "집중 세션":"FOCUS SESSION", "기타":"Other", "25분":"25 min", "50분":"50 min", "90분":"90 min", "25분 집중 세션":"25 min focus session", "50분 집중 세션":"50 min focus session", "90분 집중 세션":"90 min focus session" 
+    "지금 이 순간에 집중하세요.":"Focus on this moment", "오늘의 집중 시간을":"Your focus time for today", "만들어 볼까요?":"Shall we make it?", "오늘 공부할 과목":"Today's subjects", "과목별로 시간을 모아요":"Track time by subject", "과목 추가":"Add subject", "과목 만들기":"Add subject", "집중할 준비가 됐어요":"Ready to focus", "타이머":"Timer", "스톱워치":"Stopwatch", "집중 시작":"Start focusing", "집중 시간 선택":"Choose focus time", "시간 버튼 이름":"Preset name", "시간(분)":"Time (minutes)", "버튼 만들기":"Create preset", "집중 사운드":"Focus sounds", "자연 녹음 · 기기 생성":"Field recording · Device audio", "소리는 기기에서 생성돼요":"Sounds are generated on your device", "빗소리":"Rain", "차분한 빗방울":"Gentle raindrops", "비행기":"Airplane", "일정한 저음":"Steady low hum", "도서관":"Library", "부드러운 룸 노이즈":"Soft room noise", "화이트 노이즈":"White noise", "사운드 재생":"Play sound", "볼륨":"Volume", "오늘의 기록":"Today's records", "과목별 누적":"Subject totals", "오늘 기록":"Today", "오늘 집중":"Focused today", "완료 세션":"Completed sessions", "연속 기록":"Day streak", "아직 기록이 없어요. 첫 집중을 시작해 보세요.":"No records yet. Start your first focus session.", "분위기 테마":"Appearance theme", "편안한 색으로 집중해요":"Choose a calming color", "세이지":"Sage", "나이트":"Night", "오션":"Ocean", "샌드":"Sand", "집중":"Focus", "사운드":"Sounds", "기록":"Records", "설정":"Settings", "기록 초기화":"Reset records", "언어 / Language":"Language", "앱 표시 언어":"App language", "기록 관리":"Record management", "저장된 공부 기록 관리":"Manage saved study records", "과목 설정":"Subject settings", "기록할 과목":"Subject to track", "새 과목 이름":"New subject name", "타이머 및 스톱워치":"Timer and stopwatch", "시간 측정 방식":"Time mode", "달이 차오를수록 집중도 쌓여요":"As the moon fills, your focus grows", "타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요.":"When the timer ends, your focus time is saved to the selected subject.", "집중은 작은 선택에서 시작돼요.":"Focus starts with a small choice.", "새로운 집중을 시작해요":"Start a new focus session", "초승달처럼 집중이 차오르고 있어요":"Focus is growing like a crescent moon", "반달을 지나고 있어요":"You are halfway there", "보름달을 향해 가고 있어요":"Moving toward a full moon", "보름달처럼 꽉 채웠어요":"Fully focused, like a full moon", "집중 세션":"FOCUS SESSION", "기타":"Other", "25분":"25 min", "50분":"50 min", "90분":"90 min", "25분 집중 세션":"25 min focus session", "50분 집중 세션":"50 min focus session", "90분 집중 세션":"90 min focus session" 
   };
   Object.assign(translations, {"선택한 시간":"Selected time", "시간":"h", "분":"min", "1시간":"1 hour", "시간 초기화":"Reset time"});
   const englishToKorean = Object.fromEntries(Object.entries(translations).map(([ko,en])=>[en,ko]));
   const extraTranslations = {
-    ja: {"지금 이 순간에 집중하세요.":"今この瞬間に集中しましょう。","오늘의 집중 시간을":"今日の集中時間を","만들어 볼까요?":"始めてみましょうか？","오늘 공부할 과목":"今日勉強する科目","과목별로 시간을 모아요":"科目ごとに時間を記録します","과목 추가":"科目を追加","과목 만들기":"科目を追加","집중할 준비가 됐어요":"集中する準備ができました","타이머":"タイマー","스톱워치":"ストップウォッチ","집중 시작":"集中を始める","집중 시간 선택":"集中時間を選択","시간 버튼 이름":"プリセット名","시간(분)":"時間（分）","버튼 만들기":"作成","집중 사운드":"集中サウンド","소리는 기기에서 생성돼요":"サウンドは端末上で生成されます","빗소리":"雨音","차분한 빗방울":"穏やかな雨音","비행기":"飛行機","일정한 저음":"一定の低い音","도서관":"図書館","부드러운 룸 노이즈":"穏やかな環境音","화이트 노이즈":"ホワイトノイズ","사운드 재생":"サウンドを再生","볼륨":"音量","오늘의 기록":"今日の記録","과목별 누적":"科目別の合計","오늘 기록":"今日の記録","오늘 집중":"今日の集中時間","완료 세션":"完了したセッション","연속 기록":"連続記録","아직 기록이 없어요. 첫 집중을 시작해 보세요.":"記録はまだありません。最初の集中セッションを始めましょう。","분위기 테마":"カラーテーマ","편안한 색으로 집중해요":"落ち着く色を選びましょう","세이지":"セージ","나이트":"ナイト","오션":"オーシャン","샌드":"サンド","집중":"集中","사운드":"サウンド","기록":"記録","설정":"設定","기록 초기화":"記録をリセット","언어":"言語","앱 표시 언어":"アプリの表示言語","기록 관리":"記録管理","저장된 공부 기록 관리":"保存した学習記録を管理","과목 설정":"科目設定","기록할 과목":"記録する科目","새 과목 이름":"新しい科目名","타이머 및 스톱워치":"タイマーとストップウォッチ","시간 측정 방식":"時間の計測方法","달이 차오를수록 집중도 쌓여요":"月が満ちるように集中も積み重なります","타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요.":"タイマーが終了すると、選択した科目に集中時間が記録されます。","집중은 작은 선택에서 시작돼요.":"集中は小さな選択から始まります。", "새로운 집중을 시작해요":"新しい集中を始めましょう", "초승달처럼 집중이 차오르고 있어요":"三日月のように集中が満ちていきます", "반달을 지나고 있어요":"半月を過ぎました", "보름달을 향해 가고 있어요":"満月に向かって集中しています", "보름달처럼 꽉 채웠어요":"満月のように集中できました", "집중 세션":"集中セッション", "기타":"その他", "25분":"25分", "50분":"50分", "90분":"90分", "25분 집중 세션":"25分の集中セッション", "50분 집중 세션":"50分の集中セッション", "90분 집중 세션":"90分の集中セッション"},
-    zh: {"지금 이 순간에 집중하세요.":"专注于此刻。","오늘의 집중 시간을":"今天的专注时长","만들어 볼까요?":"开始吧？","오늘 공부할 과목":"今天学习的科目","과목별로 시간을 모아요":"按科目记录时间","과목 추가":"添加科目","과목 만들기":"添加科目","집중할 준비가 됐어요":"已准备好专注","타이머":"计时器","스톱워치":"秒表","집중 시작":"开始专注","집중 시간 선택":"选择专注时长","시간 버튼 이름":"预设名称","시간(분)":"时间（分钟）","버튼 만들기":"创建","집중 사운드":"专注音效","소리는 기기에서 생성돼요":"声音由设备生成","빗소리":"雨声","차분한 빗방울":"轻柔雨滴声","비행기":"飞机","일정한 저음":"平稳低频声","도서관":"图书馆","부드러운 룸 노이즈":"柔和环境音","화이트 노이즈":"白噪音","사운드 재생":"播放声音","볼륨":"音量","오늘의 기록":"今日记录","과목별 누적":"各科目累计","오늘 기록":"今日记录","오늘 집중":"今日专注","완료 세션":"完成次数","연속 기록":"连续记录","아직 기록이 없어요. 첫 집중을 시작해 보세요.":"还没有记录。开始你的第一次专注吧。","분위기 테마":"主题颜色","편안한 색으로 집중해요":"选择舒适的颜色","세이지":"鼠尾草绿","나이트":"夜色","오션":"海洋蓝","샌드":"沙色","집중":"专注","사운드":"音效","기록":"记录","설정":"设置","기록 초기화":"清除记录","언어":"语言","앱 표시 언어":"应用显示语言","기록 관리":"记录管理","저장된 공부 기록 관리":"管理已保存的学习记录","과목 설정":"科目设置","기록할 과목":"要记录的科目","새 과목 이름":"新科目名称","타이머 및 스톱워치":"计时器和秒表","시간 측정 방식":"计时方式","달이 차오를수록 집중도 쌓여요":"专注如月光般逐渐累积","타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요.":"计时结束后，专注时长将记录到所选科目。","집중은 작은 선택에서 시작돼요.":"专注始于一个小小的选择。", "새로운 집중을 시작해요":"开始新的专注", "초승달처럼 집중이 차오르고 있어요":"专注如新月般逐渐增长", "반달을 지나고 있어요":"专注已过半", "보름달을 향해 가고 있어요":"正朝满月迈进", "보름달처럼 꽉 채웠어요":"像满月一样充满专注", "집중 세션":"专注时段", "기타":"其他", "25분":"25分钟", "50분":"50分钟", "90분":"90分钟", "25분 집중 세션":"25分钟专注时段", "50분 집중 세션":"50分钟专注时段", "90분 집중 세션":"90分钟专注时段"}
+    ja: {"지금 이 순간에 집중하세요.":"今この瞬間に集中しましょう。","오늘의 집중 시간을":"今日の集中時間を","만들어 볼까요?":"始めてみましょうか？","오늘 공부할 과목":"今日勉強する科目","과목별로 시간을 모아요":"科目ごとに時間を記録します","과목 추가":"科目を追加","과목 만들기":"科目を追加","집중할 준비가 됐어요":"集中する準備ができました","타이머":"タイマー","스톱워치":"ストップウォッチ","집중 시작":"集中を始める","집중 시간 선택":"集中時間を選択","시간 버튼 이름":"プリセット名","시간(분)":"時間（分）","버튼 만들기":"作成","집중 사운드":"集中サウンド","자연 녹음 · 기기 생성":"自然録音・端末生成","소리는 기기에서 생성돼요":"サウンドは端末上で生成されます","빗소리":"雨音","차분한 빗방울":"穏やかな雨音","비행기":"飛行機","일정한 저음":"一定の低い音","도서관":"図書館","부드러운 룸 노이즈":"穏やかな環境音","화이트 노이즈":"ホワイトノイズ","사운드 재생":"サウンドを再生","볼륨":"音量","오늘의 기록":"今日の記録","과목별 누적":"科目別の合計","오늘 기록":"今日の記録","오늘 집중":"今日の集中時間","완료 세션":"完了したセッション","연속 기록":"連続記録","아직 기록이 없어요. 첫 집중을 시작해 보세요.":"記録はまだありません。最初の集中セッションを始めましょう。","분위기 테마":"カラーテーマ","편안한 색으로 집중해요":"落ち着く色を選びましょう","세이지":"セージ","나이트":"ナイト","오션":"オーシャン","샌드":"サンド","집중":"集中","사운드":"サウンド","기록":"記録","설정":"設定","기록 초기화":"記録をリセット","언어":"言語","앱 표시 언어":"アプリの表示言語","기록 관리":"記録管理","저장된 공부 기록 관리":"保存した学習記録を管理","과목 설정":"科目設定","기록할 과목":"記録する科目","새 과목 이름":"新しい科目名","타이머 및 스톱워치":"タイマーとストップウォッチ","시간 측정 방식":"時間の計測方法","달이 차오를수록 집중도 쌓여요":"月が満ちるように集中も積み重なります","타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요.":"タイマーが終了すると、選択した科目に集中時間が記録されます。","집중은 작은 선택에서 시작돼요.":"集中は小さな選択から始まります。", "새로운 집중을 시작해요":"新しい集中を始めましょう", "초승달처럼 집중이 차오르고 있어요":"三日月のように集中が満ちていきます", "반달을 지나고 있어요":"半月を過ぎました", "보름달을 향해 가고 있어요":"満月に向かって集中しています", "보름달처럼 꽉 채웠어요":"満月のように集中できました", "집중 세션":"集中セッション", "기타":"その他", "25분":"25分", "50분":"50分", "90분":"90分", "25분 집중 세션":"25分の集中セッション", "50분 집중 세션":"50分の集中セッション", "90분 집중 세션":"90分の集中セッション"},
+    zh: {"지금 이 순간에 집중하세요.":"专注于此刻。","오늘의 집중 시간을":"今天的专注时长","만들어 볼까요?":"开始吧？","오늘 공부할 과목":"今天学习的科目","과목별로 시간을 모아요":"按科目记录时间","과목 추가":"添加科目","과목 만들기":"添加科目","집중할 준비가 됐어요":"已准备好专注","타이머":"计时器","스톱워치":"秒表","집중 시작":"开始专注","집중 시간 선택":"选择专注时长","시간 버튼 이름":"预设名称","시간(분)":"时间（分钟）","버튼 만들기":"创建","집중 사운드":"专注音效","자연 녹음 · 기기 생성":"实景录音 · 设备生成","소리는 기기에서 생성돼요":"声音由设备生成","빗소리":"雨声","차분한 빗방울":"轻柔雨滴声","비행기":"飞机","일정한 저음":"平稳低频声","도서관":"图书馆","부드러운 룸 노이즈":"柔和环境音","화이트 노이즈":"白噪音","사운드 재생":"播放声音","볼륨":"音量","오늘의 기록":"今日记录","과목별 누적":"各科目累计","오늘 기록":"今日记录","오늘 집중":"今日专注","완료 세션":"完成次数","연속 기록":"连续记录","아직 기록이 없어요. 첫 집중을 시작해 보세요.":"还没有记录。开始你的第一次专注吧。","분위기 테마":"主题颜色","편안한 색으로 집중해요":"选择舒适的颜色","세이지":"鼠尾草绿","나이트":"夜色","오션":"海洋蓝","샌드":"沙色","집중":"专注","사운드":"音效","기록":"记录","설정":"设置","기록 초기화":"清除记录","언어":"语言","앱 표시 언어":"应用显示语言","기록 관리":"记录管理","저장된 공부 기록 관리":"管理已保存的学习记录","과목 설정":"科目设置","기록할 과목":"要记录的科目","새 과목 이름":"新科目名称","타이머 및 스톱워치":"计时器和秒表","시간 측정 방식":"计时方式","달이 차오를수록 집중도 쌓여요":"专注如月光般逐渐累积","타이머가 끝나면 선택한 과목에 집중 시간이 기록돼요.":"计时结束后，专注时长将记录到所选科目。","집중은 작은 선택에서 시작돼요.":"专注始于一个小小的选择。", "새로운 집중을 시작해요":"开始新的专注", "초승달처럼 집중이 차오르고 있어요":"专注如新月般逐渐增长", "반달을 지나고 있어요":"专注已过半", "보름달을 향해 가고 있어요":"正朝满月迈进", "보름달처럼 꽉 채웠어요":"像满月一样充满专注", "집중 세션":"专注时段", "기타":"其他", "25분":"25分钟", "50분":"50分钟", "90분":"90分钟", "25분 집중 세션":"25分钟专注时段", "50분 집중 세션":"50分钟专注时段", "90분 집중 세션":"90分钟专注时段"}
   };
   // Complete the translations for interface copy that was previously left in Korean.
   const missingTranslations = {
     en: {
       "당신만의 방식으로 집중하세요.": "Focus in your own way.",
       "당신만의 분위기를 만들어 보세요.": "Create your own atmosphere.",
+      "빗소리는 자연 녹음(오프라인 시 기기 생성), 나머지는 기기에서 직접 생성돼요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "Rain uses a real recording (with generated fallback offline); other sounds are generated on your device. Start at a low volume with headphones.",
+      "대기 중": "Standby", "불러오는 중...": "Loading...", "재생 중": "Playing", "재생 중 (기기 생성)": "Playing (generated)",
+      "음소거 전환": "Toggle mute", "집중 시작 시 자동 재생": "Auto-play on focus start", "켜짐": "On", "꺼짐": "Off",
+      "네트워크 연결이 불안정해 기기에서 생성한 빗소리로 재생해요.": "Using device-generated rain due to connection.",
       "실제 녹음 음원이 아닌 생성형 사운드 효과예요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "These are generated sound effects, not actual recordings. Start at a low volume when using headphones.",
       "작은 걸음들이 모여 큰 변화를 만듭니다.": "Small steps add up to big changes.",
       "사운드 정지": "Stop sound", "집중 사운드": "Focus sounds", "일정한 배경음": "Steady background noise",
@@ -28,6 +32,10 @@
     ja: {
       "당신만의 방식으로 집중하세요.": "自分らしい方法で集中しましょう。",
       "당신만의 분위기를 만들어 보세요.": "自分だけの雰囲気を作りましょう。",
+      "빗소리는 자연 녹음(오프라인 시 기기 생성), 나머지는 기기에서 직접 생성돼요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "雨音は自然録音（オフライン時は端末生成）、その他は端末で直接生成されます。イヤホン使用時は小さい音量から始めてください。",
+      "대기 중": "待機中", "불러오는 중...": "読み込み中...", "재생 중": "再生中", "재생 중 (기기 생성)": "再生中（端末生成）",
+      "음소거 전환": "ミュート切替", "집중 시작 시 자동 재생": "集中開始時に自動再生", "켜짐": "オン", "꺼짐": "オフ",
+      "네트워크 연결이 불안정해 기기에서 생성한 빗소리로 재생해요.": "接続が不安定なため、端末で生成した雨音を再生します。",
       "실제 녹음 음원이 아닌 생성형 사운드 효과예요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "実際の録音ではなく、生成されたサウンドエフェクトです。イヤホン使用時は音量を小さくして始めてください。",
       "작은 걸음들이 모여 큰 변화를 만듭니다.": "小さな一歩が集まって大きな変化になります。",
       "사운드 정지": "サウンドを停止", "집중 사운드": "集中サウンド", "일정한 배경음": "一定の環境音",
@@ -40,6 +48,10 @@
     zh: {
       "당신만의 방식으로 집중하세요.": "用自己的方式专注。",
       "당신만의 분위기를 만들어 보세요.": "营造属于自己的氛围。",
+      "빗소리는 자연 녹음(오프라인 시 기기 생성), 나머지는 기기에서 직접 생성돼요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "雨声采用实景录音（离线时由设备生成），其余音效均由设备直接生成。使用耳机时请从较低音量开始。",
+      "대기 중": "待机中", "불러오는 중...": "加载中...", "재생 중": "播放中", "재생 중 (기기 생성)": "播放中（设备生成）",
+      "음소거 전환": "切换静音", "집중 시작 시 자동 재생": "开始专注时自动播放", "켜짐": "开启", "꺼짐": "关闭",
+      "네트워크 연결이 불안정해 기기에서 생성한 빗소리로 재생해요.": "网络连接不稳定，已切换为设备生成的雨声。",
       "실제 녹음 음원이 아닌 생성형 사운드 효과예요. 이어폰 사용 시 볼륨을 낮게 시작하세요.": "这些是生成式音效，并非真实录音。使用耳机时请从较低音量开始。",
       "작은 걸음들이 모여 큰 변화를 만듭니다.": "点滴积累，成就巨大改变。",
       "사운드 정지": "停止播放", "집중 사운드": "专注音效", "일정한 배경음": "稳定背景音",
@@ -569,9 +581,36 @@
   let lastTrackedElapsed = 0;
   let sessionLedger = [];
   let segmentSequence = 0;
+  const SOUND_KEY = "still-focus-sound-v1";
   let audioCtx = null, sourceNode = null, filterNode = null, gainNode = null;
   let soundOn = false;
-  let selectedSound = "rain";
+  let soundLoading = false;
+  let rainUsingFallback = false;
+  let soundRequestId = 0;
+  function loadSoundPrefs() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(SOUND_KEY) || "{}");
+      const sound = Object.prototype.hasOwnProperty.call(soundNames, parsed.sound) ? parsed.sound : "rain";
+      const rawVolume = Number(parsed.volume);
+      const volume = Number.isFinite(rawVolume) ? Math.min(100, Math.max(0, Math.round(rawVolume))) : 35;
+      const autoPlayWithTimer = typeof parsed.autoPlayWithTimer === "boolean" ? parsed.autoPlayWithTimer : true;
+      return { sound, volume, autoPlayWithTimer };
+    } catch {
+      return { sound: "rain", volume: 35, autoPlayWithTimer: true };
+    }
+  }
+  let soundPrefs = loadSoundPrefs();
+  let selectedSound = soundPrefs.sound;
+  let lastNonZeroVolume = soundPrefs.volume > 0 ? soundPrefs.volume : 35;
+  function saveSoundPrefs() {
+    try {
+      localStorage.setItem(SOUND_KEY, JSON.stringify({
+        sound: selectedSound,
+        volume: soundPrefs.volume,
+        autoPlayWithTimer: soundPrefs.autoPlayWithTimer
+      }));
+    } catch {}
+  }
   // Real field-recorded rain. Instead of replaying the same short clip in order,
   // stitch randomized sections together with overlap fades. A rolling look-ahead
   // keeps the audio timeline filled even when browser timers are briefly delayed.
@@ -583,16 +622,23 @@
   async function loadRainBuffer() {
     if (rainBuffer) return rainBuffer;
     if (!rainBufferPromise) rainBufferPromise = (async () => {
-      const response = await fetch(rainRecordingUrl);
-      if (!response.ok) throw new Error("빗소리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.");
-      rainBuffer = await audioCtx.decodeAudioData(await response.arrayBuffer());
-      return rainBuffer;
+      const controller = typeof AbortController === "function" ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 9000) : null;
+      try {
+        const response = await fetch(rainRecordingUrl, controller ? { signal: controller.signal } : undefined);
+        if (!response.ok) throw new Error("빗소리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.");
+        rainBuffer = await audioCtx.decodeAudioData(await response.arrayBuffer());
+        return rainBuffer;
+      } finally {
+        if (timeoutId !== null) clearTimeout(timeoutId);
+      }
     })();
     try { return await rainBufferPromise; } catch (err) { rainBufferPromise = null; throw err; }
   }
   function scheduleRainSections() {
-    if (!audioCtx || !rainBuffer || !rainGain || !soundOn || selectedSound !== "rain") return;
+    if (!audioCtx || !rainBuffer || !rainGain || !soundOn || selectedSound !== "rain" || rainUsingFallback) return;
     const now = audioCtx.currentTime;
+    if (rainScheduledUntil < now) rainScheduledUntil = now + 0.04;
     const duration = rainBuffer.duration;
     const overlap = Math.min(rainCrossfadeSeconds, Math.max(0.25, duration / 8));
     // Fill a rolling window with differently chosen portions of the real recording.
@@ -804,9 +850,41 @@
   }
   function updateSoundUi() {
     const button = $("soundToggleBtn");
-    button.textContent = soundOn ? `Ⅱ ${translateText("사운드 정지")}` : `▶ ${translateText("사운드 재생")}`;
-    button.style.color = soundOn ? "var(--theme-accent)" : "";
+    if (button) {
+      button.disabled = soundLoading;
+      button.textContent = soundLoading
+        ? translateText("불러오는 중...")
+        : soundOn ? `Ⅱ ${translateText("사운드 정지")}` : `▶ ${translateText("사운드 재생")}`;
+      button.style.color = soundOn ? "var(--theme-accent)" : "";
+    }
     if ($("selectedSoundTitle")) $("selectedSoundTitle").textContent = translateText(soundNames[selectedSound]);
+    const badge = $("soundStateBadge");
+    if (badge) {
+      badge.textContent = soundLoading
+        ? translateText("불러오는 중...")
+        : soundOn
+          ? translateText(selectedSound === "rain" && rainUsingFallback ? "재생 중 (기기 생성)" : "재생 중")
+          : translateText("대기 중");
+      badge.classList.toggle("is-playing", soundOn && !soundLoading);
+    }
+    $("soundEqualizer")?.classList.toggle("is-playing", soundOn && !soundLoading);
+    document.querySelectorAll(".sound-card").forEach(card => card.classList.toggle("selected", card.dataset.sound === selectedSound));
+    const slider = $("volumeSlider");
+    if (slider && Number(slider.value) !== soundPrefs.volume) slider.value = String(soundPrefs.volume);
+    if ($("volumeValue")) $("volumeValue").textContent = `${soundPrefs.volume}%`;
+    const muteBtn = $("muteToggleBtn");
+    if (muteBtn) {
+      const muted = soundPrefs.volume === 0;
+      muteBtn.textContent = muted ? "🔇" : "🔊";
+      muteBtn.classList.toggle("is-muted", muted);
+      muteBtn.setAttribute("aria-pressed", String(muted));
+    }
+    const autoBtn = $("autoPlaySoundToggle");
+    if (autoBtn) {
+      autoBtn.classList.toggle("active", soundPrefs.autoPlayWithTimer);
+      autoBtn.setAttribute("aria-pressed", String(soundPrefs.autoPlayWithTimer));
+      autoBtn.textContent = translateText(soundPrefs.autoPlayWithTimer ? "켜짐" : "꺼짐");
+    }
   }
   function ensureDaySubject(day, subjectId) {
     if (!state.subjectDays[day]) state.subjectDays[day] = {};
@@ -1186,7 +1264,7 @@
     updateStatus(() => formatStudyingStatus(sessionSubjectId));
     timerInterval = setInterval(tick, 250);
     startProgressAnimation();
-    if (!soundOn) startSound();
+    if (!soundOn && soundPrefs.autoPlayWithTimer) startSound();
     tick();
   }
   function finishBreathingEarly() {
@@ -1288,28 +1366,37 @@
       startIdleCaptionRotation();
     }
   }
-  function makeNoiseBuffer(ctx, seconds = 8, color = "white") {
+  function makeNoiseBuffer(ctx, seconds = 9.7, color = "white") {
     const length = Math.floor(ctx.sampleRate * seconds);
-    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    let brown = 0, pink0 = 0, pink1 = 0, pink2 = 0;
-    for (let i = 0; i < length; i++) {
-      const w = Math.random() * 2 - 1;
-      brown = (brown + 0.018 * w) / 1.018;
-      pink0 = 0.99765 * pink0 + w * 0.0990460;
-      pink1 = 0.96300 * pink1 + w * 0.2965164;
-      pink2 = 0.57000 * pink2 + w * 1.0526913;
-      const pink = (pink0 + pink1 + pink2 + w * 0.1848) * 0.11;
-      data[i] = color === "brown" ? brown * 3.2 : color === "pink" ? pink : w * 0.72 + pink * 0.28;
+    const buffer = ctx.createBuffer(2, length, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = buffer.getChannelData(ch);
+      let brown = 0, pink0 = 0, pink1 = 0, pink2 = 0;
+      for (let i = 0; i < length; i++) {
+        const w = Math.random() * 2 - 1;
+        brown = (brown + 0.018 * w) / 1.018;
+        pink0 = 0.99765 * pink0 + w * 0.0990460;
+        pink1 = 0.96300 * pink1 + w * 0.2965164;
+        pink2 = 0.57000 * pink2 + w * 1.0526913;
+        const pink = (pink0 + pink1 + pink2 + w * 0.1848) * 0.11;
+        data[i] = color === "brown" ? brown * 3.2 : color === "pink" ? pink : w * 0.65 + pink * 0.35;
+      }
     }
     return buffer;
   }
-  function makeLayer(ctx, color, filterType, frequency, q = 0.7, level = 1) {
+  function makeLayer(ctx, color, filterType, frequency, q = 0.7, level = 1, loopSeconds = 9.7, extraHighCut = 0) {
     const source = ctx.createBufferSource();
-    source.buffer = makeNoiseBuffer(ctx, 8, color); source.loop = true;
+    source.buffer = makeNoiseBuffer(ctx, loopSeconds, color); source.loop = true;
     const filter = ctx.createBiquadFilter(); filter.type = filterType; filter.frequency.value = frequency; filter.Q.value = q;
+    let tail = filter;
+    if (extraHighCut > 0) {
+      const softCut = ctx.createBiquadFilter();
+      softCut.type = "lowpass"; softCut.frequency.value = extraHighCut; softCut.Q.value = 0.5;
+      filter.connect(softCut);
+      tail = softCut;
+    }
     const gain = ctx.createGain(); gain.gain.value = level;
-    source.connect(filter); filter.connect(gain);
+    source.connect(filter); tail.connect(gain);
     source.start(); return { source, filter, gain };
   }
   async function ensureAudio() {
@@ -1320,15 +1407,15 @@
       gainNode = audioCtx.createGain(); gainNode.gain.value = 0; gainNode.connect(audioCtx.destination);
       sourceNode = [];
       const add = (...args) => { const layer = makeLayer(audioCtx, ...args); layer.gain.connect(gainNode); sourceNode.push(layer); return layer; };
-      // Distinct, softly layered ambiences with slow motion to avoid a harsh, static hiss.
-      const rainBed = add("pink", "lowpass", 2100, 0.5, 0.60); // rain bed
-      const rainDrops = add("white", "bandpass", 3400, 0.8, 0.08); // fine droplets
-      const rainLow = add("brown", "lowpass", 420, 0.5, 0.22);
-      const planeLow = add("brown", "lowpass", 190, 0.65, 0.90); // cabin/engine rumble
-      const planeMid = add("pink", "lowpass", 620, 0.6, 0.26);
-      const libAir = add("pink", "lowpass", 1250, 0.5, 0.16); // distant room tone
-      const libHigh = add("white", "lowpass", 3600, 0.5, 0.025);
-      const whiteWide = add("white", "highpass", 140, 0.5, 0.70);
+      // Coprime buffer durations avoid synced 8-second loop seams; stereo channels add spaciousness.
+      const rainBed = add("pink", "lowpass", 1950, 0.5, 0.60, 7.3); // rain bed
+      const rainDrops = add("white", "bandpass", 3200, 0.8, 0.08, 11.1); // fine droplets
+      const rainLow = add("brown", "lowpass", 380, 0.5, 0.22, 13.7);
+      const planeLow = add("brown", "lowpass", 185, 0.65, 0.90, 9.7); // cabin/engine rumble
+      const planeMid = add("pink", "lowpass", 580, 0.6, 0.26, 11.3);
+      const libAir = add("pink", "lowpass", 1150, 0.5, 0.16, 10.9); // distant room tone
+      const libHigh = add("white", "lowpass", 3200, 0.5, 0.025, 7.9);
+      const whiteWide = add("white", "highpass", 150, 0.5, 0.70, 12.7, 4800);
       // Slow, subtle changes in texture make the loops feel less mechanical.
       const lfo = audioCtx.createOscillator(); const lfoGain = audioCtx.createGain();
       lfo.type = "sine"; lfo.frequency.value = 0.075; lfoGain.gain.value = 0.035;
@@ -1338,37 +1425,83 @@
     }
     if (audioCtx.state === "suspended") await audioCtx.resume();
   }
+  function applyLiveVolume(timeConstant = 0.08) {
+    if (!audioCtx || !soundOn) return;
+    const volume = soundPrefs.volume / 100;
+    if (selectedSound === "rain" && !rainUsingFallback && rainGain) {
+      rainGain.gain.setTargetAtTime(volume * soundConfig.rain.gain, audioCtx.currentTime, timeConstant);
+    } else if (gainNode) {
+      const cfg = soundConfig[selectedSound] || soundConfig.rain;
+      gainNode.gain.setTargetAtTime(volume * cfg.gain, audioCtx.currentTime, timeConstant);
+    }
+  }
+  function startSynthesizedScene(sceneKey, volume) {
+    if (rainGain && audioCtx) {
+      rainGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.12);
+      stopRainBuffer(0.7);
+    }
+    const layers = sourceNode.sceneLayers;
+    const scenes = {
+      rain: { rainBed: 0.58, rainDrops: 0.13, rainLow: 0.27 },
+      airplane: { planeLow: 0.75, planeMid: 0.30 },
+      library: { libAir: 0.40, libHigh: 0.055 },
+      white: { whiteWide: 0.72 }
+    };
+    const scene = scenes[sceneKey] || scenes.rain;
+    Object.entries(layers).forEach(([name, layer]) => {
+      layer.gain.gain.setTargetAtTime(scene[name] || 0, audioCtx.currentTime, 0.22);
+    });
+    gainNode.gain.setTargetAtTime(volume * (soundConfig[sceneKey] || soundConfig.rain).gain, audioCtx.currentTime, 0.22);
+  }
   async function startSound() {
+    const reqId = ++soundRequestId;
     try {
+      soundLoading = selectedSound === "rain" && !rainBuffer;
+      rainUsingFallback = false;
+      updateSoundUi();
       await ensureAudio();
-      const volume = Number($("volumeSlider").value) / 100;
+      if (reqId !== soundRequestId) return;
+      const volume = soundPrefs.volume / 100;
       if (selectedSound === "rain") {
-        // Decode once and play from memory; no short streaming chunks or end-of-file restart gap.
         gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.12);
-        await loadRainBuffer();
-        if (!rainGain || !rainSchedulerTimer) startRainBuffer();
-        else rainGain.gain.setTargetAtTime(volume * soundConfig.rain.gain, audioCtx.currentTime, 0.2);
-        soundOn = true; updateSoundUi();
-        return;
+        try {
+          await loadRainBuffer();
+          if (reqId !== soundRequestId || selectedSound !== "rain") return;
+          rainUsingFallback = false;
+          soundLoading = false;
+          soundOn = true;
+          if (!rainGain || !rainSchedulerTimer) startRainBuffer();
+          else rainGain.gain.setTargetAtTime(volume * soundConfig.rain.gain, audioCtx.currentTime, 0.2);
+          updateSoundUi();
+          return;
+        } catch {
+          if (reqId !== soundRequestId || selectedSound !== "rain") return;
+          rainUsingFallback = true;
+          soundLoading = false;
+          soundOn = true;
+          startSynthesizedScene("rain", volume);
+          updateSoundUi();
+          showToast(translateText("네트워크 연결이 불안정해 기기에서 생성한 빗소리로 재생해요."));
+          return;
+        }
       }
-      if (rainGain) rainGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.12);
-      if (rainGain) { rainGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.12); stopRainBuffer(0.7); }
-      const layers = sourceNode.sceneLayers;
-      const scenes = {
-        rain: { rainBed: 0.58, rainDrops: 0.13, rainLow: 0.27 },
-        airplane: { planeLow: 0.75, planeMid: 0.30 },
-        library: { libAir: 0.40, libHigh: 0.055 },
-        white: { whiteWide: 0.72 }
-      };
-      const scene = scenes[selectedSound] || scenes.rain;
-      Object.entries(layers).forEach(([name, layer]) => {
-        layer.gain.gain.setTargetAtTime(scene[name] || 0, audioCtx.currentTime, 0.22);
-      });
-      gainNode.gain.setTargetAtTime(volume * soundConfig[selectedSound].gain, audioCtx.currentTime, 0.22);
-      soundOn = true; updateSoundUi();
-    } catch (err) { soundOn = false; updateSoundUi(); showToast(translateText(err?.message || "사운드를 재생하지 못했어요. 다시 눌러 주세요.")); }
+      soundLoading = false;
+      rainUsingFallback = false;
+      soundOn = true;
+      startSynthesizedScene(selectedSound, volume);
+      updateSoundUi();
+    } catch (err) {
+      if (reqId !== soundRequestId) return;
+      soundLoading = false;
+      soundOn = false;
+      updateSoundUi();
+      showToast(translateText(err?.message || "사운드를 재생하지 못했어요. 다시 눌러 주세요."));
+    }
   }
   function stopSound() {
+    soundRequestId += 1;
+    soundLoading = false;
+    rainUsingFallback = false;
     if (audioCtx && gainNode) gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.16);
     if (rainGain && audioCtx) rainGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.16);
     if (audioCtx && rainGain) stopRainBuffer(0.7);
@@ -1571,10 +1704,11 @@
     if (notify) showToast(translateText("테마를 변경했어요."));
   }
   function chooseSound(sound) {
+    if (!Object.prototype.hasOwnProperty.call(soundNames, sound)) return;
     selectedSound = sound;
-    document.querySelectorAll(".sound-card").forEach(card => card.classList.toggle("selected", card.dataset.sound === sound));
-    $("selectedSoundTitle").textContent = translateText(soundNames[sound]);
-    if (soundOn) startSound(); else showToast(formatSoundSelectedToast(sound));
+    saveSoundPrefs();
+    updateSoundUi();
+    if (soundOn || soundLoading) startSound(); else showToast(formatSoundSelectedToast(sound));
   }
   function addSubject(name) {
     const clean = name.trim();
@@ -1824,9 +1958,28 @@
   $("soundToggleBtn").addEventListener("click", () => soundOn ? stopSound() : startSound());
   document.querySelectorAll("button[data-theme]").forEach(button => button.addEventListener("click", () => applyTheme(button.dataset.theme, true)));
   $("volumeSlider").addEventListener("input", () => {
-    const volume = Number($("volumeSlider").value); $("volumeValue").textContent = `${volume}%`;
-    if (selectedSound === "rain" && soundOn && rainGain && audioCtx) { rainGain.gain.setTargetAtTime((volume / 100) * soundConfig.rain.gain, audioCtx.currentTime, 0.08); }
-    else if (audioCtx && gainNode && soundOn) { const cfg = soundConfig[selectedSound]; gainNode.gain.setTargetAtTime((volume / 100) * cfg.gain, audioCtx.currentTime, 0.08); }
+    const volume = Math.min(100, Math.max(0, Math.round(Number($("volumeSlider").value))));
+    soundPrefs.volume = volume;
+    if (volume > 0) lastNonZeroVolume = volume;
+    saveSoundPrefs();
+    updateSoundUi();
+    applyLiveVolume(0.08);
+  });
+  $("muteToggleBtn")?.addEventListener("click", () => {
+    if (soundPrefs.volume > 0) {
+      lastNonZeroVolume = soundPrefs.volume;
+      soundPrefs.volume = 0;
+    } else {
+      soundPrefs.volume = lastNonZeroVolume || 35;
+    }
+    saveSoundPrefs();
+    updateSoundUi();
+    applyLiveVolume(0.06);
+  });
+  $("autoPlaySoundToggle")?.addEventListener("click", () => {
+    soundPrefs.autoPlayWithTimer = !soundPrefs.autoPlayWithTimer;
+    saveSoundPrefs();
+    updateSoundUi();
   });
   $("addSubjectBtn").addEventListener("click", () => {
     const form = $("subjectForm");
@@ -1854,7 +2007,16 @@
       showToast(translateText("기록과 과목을 초기화했어요."));
     }
   });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && timerInterval !== null) tick(); });
+  const resumeSoundIfActive = () => {
+    if (soundOn && audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().then(() => scheduleRainSections()).catch(() => {});
+    }
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && timerInterval !== null) tick();
+    if (!document.hidden) resumeSoundIfActive();
+  });
+  window.addEventListener("pageshow", resumeSoundIfActive);
   window.addEventListener("pagehide", () => { if (audioCtx && audioCtx.state === "running") audioCtx.suspend().catch(() => {}); });
   function updateFocusFit() {
     const subjectForm = $("subjectForm");
