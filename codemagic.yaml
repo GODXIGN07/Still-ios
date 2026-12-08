@@ -47,7 +47,7 @@ workflows:
   still-android-debug:
     name: STILL Android (debug APK for direct install)
     max_build_duration: 60
-    instance_type: windows_x2
+    instance_type: mac_mini_m2
     environment:
       node: latest
       java: 21
