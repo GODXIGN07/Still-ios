@@ -57,27 +57,22 @@ workflows:
 
       - name: Generate Android project and sync STILL
         script: |
-          if (Test-Path android) { Remove-Item android -Recurse -Force }
+          rm -rf android
           npm run build:android
 
       - name: Configure Android SDK location
         script: |
-          $SDK_DIR = $env:ANDROID_SDK_ROOT
-          if (-not $SDK_DIR) { $SDK_DIR = $env:ANDROID_HOME }
-          if (-not $SDK_DIR) { throw "Android SDK path was not found." }
-          "sdk.dir=$($SDK_DIR -replace '\\', '/')" | Set-Content android/local.properties
+          SDK_DIR="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "sdk.dir=$SDK_DIR" > android/local.properties
 
       - name: Build Android debug APK
         script: |
-          Push-Location android
-          try {
-            & .\gradlew.bat assembleDebug --stacktrace
-            if ($LASTEXITCODE -ne 0) { throw "Gradle build failed with exit code $LASTEXITCODE" }
-          } finally {
-            Pop-Location
-          }
-          New-Item -ItemType Directory -Force -Path build | Out-Null
-          Copy-Item android/app/build/outputs/apk/debug/app-debug.apk build/STILL-debug.apk
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+          cd ..
+          mkdir -p build
+          cp android/app/build/outputs/apk/debug/app-debug.apk build/STILL-debug.apk
 
     artifacts:
       - build/STILL-debug.apk
