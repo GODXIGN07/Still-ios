@@ -936,7 +936,7 @@ body.focus-compact .subject-add-round span[aria-hidden="true"]{
   user-select:none;
   -webkit-user-select:none;
   opacity:1;
-  transition:opacity .55s ease;
+  transition:opacity .52s ease;
 }
 .intro-screen[hidden]{
   display:none!important;

@@ -4539,20 +4539,20 @@
       };
       const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reducedMotion) finish();
-      else setTimeout(finish, 560);
+      else setTimeout(finish, 520);
     }
 
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) {
       updateIntroMoon(1);
       typedChars.forEach(ch => ch.classList.add("is-visible"));
-      setTimeout(dismissIntro, 700);
+      setTimeout(dismissIntro, 500);
     } else {
       updateIntroMoon(0);
       const animStart = performance.now();
-      const animDuration = 3500;
-      const typeDelay = 120;
-      const typeDuration = 2960;
+      const animDuration = 2320;
+      const typeDelay = 100;
+      const typeDuration = 1980;
       let revealed = 0;
       const animateIntroMoon = (now) => {
         if (intro.hidden || dismissed) return;
@@ -4572,7 +4572,7 @@
           requestAnimationFrame(animateIntroMoon);
         } else {
           syncIntroMoonPosition();
-          setTimeout(dismissIntro, 200);
+          setTimeout(dismissIntro, 160);
         }
       };
       requestAnimationFrame(animateIntroMoon);
