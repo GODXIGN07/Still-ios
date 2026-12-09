@@ -957,7 +957,7 @@
   }
   let immersionEnabled = loadImmersionEnabled();
   let immersionIdleTimer = null;
-  let lastImmersionMousePos = { x: -1, y: -1 };
+  let ignoreImmersionWakeUntil = 0;
   function canImmerseNow() {
     return immersionEnabled &&
       document.body.dataset.activeScreen === "focus" &&
@@ -965,6 +965,9 @@
   }
   function setImmersed(active) {
     const engaged = Boolean(active && canImmerseNow());
+    if (engaged && !document.body.classList.contains("is-immersed")) {
+      ignoreImmersionWakeUntil = Date.now() + 500;
+    }
     document.body.classList.toggle("is-immersed", engaged);
     const hint = $("immersionHint");
     if (hint) hint.setAttribute("aria-hidden", String(!engaged));
@@ -3394,6 +3397,7 @@
       holdTriggered = false;
       startPressHapticFired = false;
       armClickSuppression();
+      ignoreImmersionWakeUntil = Date.now() + 500;
       triggerHaptic("MEDIUM");
       return;
     }
@@ -4282,18 +4286,20 @@
   syncModeDurationVisibility();
   renderSubjectSelect(); applyTheme(savedTheme || "sand", false, true); updateStats(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요"); updateSoundUi();
   restoreOrCatchUpSession();
-  document.addEventListener("pointerdown", () => {
-    if (canImmerseNow() || document.body.classList.contains("is-immersed")) wakeImmersionControls();
+  document.addEventListener("pointerdown", (event) => {
+    if (Date.now() < ignoreImmersionWakeUntil) return;
+    if (event.target?.closest?.("#immersionToggleBtn, #dndToggleBtn")) return;
+    if (document.body.classList.contains("is-immersed") || canImmerseNow()) {
+      wakeImmersionControls();
+    }
   }, { passive: true });
-  document.addEventListener("keydown", () => {
-    if (canImmerseNow() || document.body.classList.contains("is-immersed")) wakeImmersionControls();
+  document.addEventListener("keydown", (event) => {
+    if (Date.now() < ignoreImmersionWakeUntil) return;
+    if (event.repeat) return;
+    if (document.body.classList.contains("is-immersed") || canImmerseNow()) {
+      wakeImmersionControls();
+    }
   });
-  document.addEventListener("mousemove", (event) => {
-    if (!canImmerseNow() && !document.body.classList.contains("is-immersed")) return;
-    if (lastImmersionMousePos.x >= 0 && Math.hypot(event.clientX - lastImmersionMousePos.x, event.clientY - lastImmersionMousePos.y) < 4) return;
-    lastImmersionMousePos = { x: event.clientX, y: event.clientY };
-    wakeImmersionControls();
-  }, { passive: true });
   window.addEventListener("still:screen-change", (event) => {
     if (event.detail?.target !== "focus") cancelImmersion();
     else if (canImmerseNow()) wakeImmersionControls();
