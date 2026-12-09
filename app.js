@@ -1786,7 +1786,8 @@
     displayEl.classList.toggle("is-editable", editable);
     if (editable) {
       displayEl.setAttribute("role", "button");
-      displayEl.setAttribute("tabindex", "0");
+      if (isSystemPickerDevice) displayEl.removeAttribute("tabindex");
+      else displayEl.setAttribute("tabindex", "0");
       displayEl.setAttribute("aria-label", translateText("타이머 시간 직접 설정"));
     } else {
       displayEl.setAttribute("role", "timer");
@@ -4100,6 +4101,7 @@
     const minSelect = $("timerEditMinutesSelect");
     const secSelect = $("timerEditSecondsSelect");
     if (!dialog || !minSelect || !secSelect || !canEditTimerDirectly()) return;
+    $("timerDisplay")?.blur();
     renderTimerEditSelectOptions();
     const mins = Math.min(600, Math.floor(selectedTotalSeconds / 60));
     const secs = selectedTotalSeconds % 60;
@@ -4174,6 +4176,9 @@
   });
   $("closeTimerEditBtn")?.addEventListener("click", () => $("timerEditDialog")?.close());
   $("timerEditCancelBtn")?.addEventListener("click", () => $("timerEditDialog")?.close());
+  $("timerEditDialog")?.addEventListener("close", () => {
+    requestAnimationFrame(() => $("timerDisplay")?.blur());
+  });
   $("timerEditApplyBtn")?.addEventListener("click", () => {
     const mins = Number($("timerEditMinutesSelect")?.value || 0);
     const secs = Number($("timerEditSecondsSelect")?.value || 0);

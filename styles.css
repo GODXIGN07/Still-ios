@@ -515,6 +515,29 @@ body.is-immersed .focus-card .breathing-session-title:not([hidden]){
   font-size:13.5px;
   font-weight:700;
 }
+.focus-card .timer-display,
+.focus-card .timer-display:focus,
+.focus-card .timer-display:focus-visible{
+  outline:none!important;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+@media (hover: hover) and (pointer: fine){
+  .focus-card .timer-display.is-editable:focus-visible{
+    outline:2px solid color-mix(in srgb,var(--theme-accent) 45%,transparent)!important;
+    outline-offset:6px;
+    border-radius:18px;
+  }
+}
+.timer-wheel-select:focus,
+.timer-wheel-select:focus-visible,
+.custom-duration-form select:focus,
+.custom-duration-form select:focus-visible{
+  outline:none;
+  border-color:var(--theme-accent);
+}
 .focus-card .timer-display.is-editable{
   cursor:pointer;
 }
