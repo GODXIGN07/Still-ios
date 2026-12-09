@@ -975,17 +975,23 @@ body.focus-compact .subject-add-round span[aria-hidden="true"]{
   .focus-card .subject-block {
     grid-column: 2;
     grid-row: 2;
-    margin: 0;
+    width: min(352px, 100%);
+    margin: 0 auto;
     min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
   .focus-card .subject-block .section-heading {
-    justify-content: center;
+    width: 100%;
+    justify-content: space-between;
   }
   .focus-card .subject-row {
+    width: 100%;
     justify-content: center;
+  }
+  .focus-card .subject-form {
+    width: 100%;
   }
   .focus-card .mode-switch {
     grid-column: 2;
@@ -1015,7 +1021,19 @@ body.focus-compact .subject-add-round span[aria-hidden="true"]{
   .focus-card .duration-block {
     grid-column: 2;
     grid-row: 6;
+    width: min(352px, 100%);
+    margin: 0 auto;
     min-width: 0;
+  }
+  .focus-card .duration-strip,
+  .focus-card .pomodoro-strip,
+  .focus-card .stopwatch-lap-strip {
+    width: 100%;
+  }
+  .focus-card .custom-duration-form,
+  .focus-card .pomodoro-custom-form {
+    width: 100%;
+    max-width: 100%;
   }
   .focus-card .subject-row .subject-choices {
     flex: 0 1 auto;
@@ -1311,7 +1329,7 @@ body.focus-compact .subject-add-round span[aria-hidden="true"]{
     font-size: 17px;
   }
   .focus-card .mode-switch {
-    width: min(304px, 100%);
+    width: min(352px, 100%);
     padding: 3px;
   }
   .focus-card .mode-btn {
