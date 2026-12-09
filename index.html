@@ -7,7 +7,7 @@
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20261212b">
+  <link rel="stylesheet" href="styles.css?v=20261212c">
 </head>
 <body data-theme="sand" data-active-screen="focus">
   <section id="introScreen" class="intro-screen" aria-label="시작 화면">
@@ -64,7 +64,7 @@
     <div class="app-screen active" data-screen="focus">
     <section id="focusCard" class="focus-card" aria-label="집중 설정 및 타이머">
       <div class="subject-block" aria-label="과목 설정">
-        <div class="section-heading"><div><h3 data-ko="지금 공부할 과목" data-en="Studying now">지금 공부할 과목</h3></div><div class="focus-mode-pills"><button id="dndToggleBtn" class="immersion-pill dnd-pill" type="button" aria-pressed="false" aria-label="방해금지 모드"><span class="immersion-dot" aria-hidden="true"></span><span id="dndToggleLabel">방해금지</span></button><button id="immersionToggleBtn" class="immersion-pill active" type="button" aria-pressed="true"><span class="immersion-dot" aria-hidden="true"></span><span id="immersionToggleLabel">몰입</span></button></div></div>
+        <div class="section-heading"><div><h3 data-ko="지금 공부할 과목" data-en="Studying now">지금 공부할 과목</h3></div><div class="focus-mode-pills"><button id="dndToggleBtn" class="immersion-pill dnd-pill" type="button" aria-pressed="false" aria-label="방해차단모드"><span class="immersion-dot" aria-hidden="true"></span><span id="dndToggleLabel">방해차단모드</span></button><button id="immersionToggleBtn" class="immersion-pill active" type="button" aria-pressed="true"><span class="immersion-dot" aria-hidden="true"></span><span id="immersionToggleLabel">몰입</span></button></div></div>
         <div class="subject-row">
           <div id="subjectChoices" class="subject-choices" role="group" aria-label="기록할 과목"></div>
           <button id="addSubjectBtn" class="subject-add-round" type="button" aria-expanded="false" aria-controls="subjectForm" title="과목 추가"><span aria-hidden="true">＋</span><span class="sr-only">과목 추가</span></button>
@@ -317,11 +317,11 @@
     <p class="eyebrow">STILL PREMIUM</p>
     <h2>나만의 집중 루틴을<br><em>더 깊게</em></h2>
     <p class="dialog-copy">이 MVP에서는 결제 기능이 아직 연결되지 않았어요. 먼저 무료 버전으로 사용성을 확인하고, 실제 구독 결제는 사용자 검증 후 추가하세요.</p>
-    <ul><li>나만의 사운드 프리셋 저장</li><li>주간·월간 집중 리포트</li><li>추가 환경 사운드 팩</li></ul>
+    <ul><li>나만의 사운드 프리셋 저장</li><li>주간·월간 집중 리포트</li><li>추가 환경 사운드 팩</li><li>집중 중 방해 앱 차단 모드</li></ul>
     <button id="premiumOkayBtn" class="start-btn full-width" type="button">알겠어요</button>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261212b"></script>
-  <script src="footprint.js?v=20261212b"></script>
+  <script src="app.js?v=20261212c"></script>
+  <script src="footprint.js?v=20261212c"></script>
 </body>
 </html>

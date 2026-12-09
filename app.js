@@ -480,9 +480,10 @@
       "이 날의 집중 기록이 아직 없어요.": "No focus sessions recorded on this day.",
       "포모도로": "Pomodoro",
       "몰입": "Immerse",
-      "방해금지": "DND",
-      "방해금지 모드": "Do Not Disturb",
       "시작 즉시 몰입 화면으로 전환해요.": "Immersion now engages immediately when you start.",
+      "방해차단모드": "Block Apps",
+      "방해차단모드는 추후 Premium 기능으로 제공될 예정이에요.": "Distraction Blocker will be available in STILL Premium.",
+      "집중 중 방해 앱 차단 모드": "Distraction app blocker during focus",
       "몰입 모드를 껐어요.": "Immersion mode turned off.",
       "폰의 방해금지 모드를 켰어요.": "Phone Do Not Disturb enabled.",
       "방해금지 모드를 껐어요.": "Phone Do Not Disturb disabled.",
@@ -519,8 +520,9 @@
       "이 기간에는 기록이 없어요. 첫 집중을 시작해 보세요.": "この期間の記録はまだありません。最初の集中を始めましょう。",
       "이 날의 집중 기록이 아직 없어요.": "この日の集中記録はまだありません。",
       "몰입": "没入",
-      "방해금지": "おやすみ",
-      "방해금지 모드": "おやすみモード",
+      "방해차단모드": "アプリ制限",
+      "방해차단모드는 추후 Premium 기능으로 제공될 예정이에요.": "集中ブロック機能は今後Premiumで提供予定です。",
+      "집중 중 방해 앱 차단 모드": "集中中のアプリ制限モード",
       "시작 즉시 몰입 화면으로 전환해요.": "開始と同時に没入モードへ切り替わります。",
       "몰입 모드를 껐어요.": "没入モードをオフにしました。",
       "폰의 방해금지 모드를 켰어요.": "端末のおやすみモードをオンにしました。",
@@ -558,8 +560,9 @@
       "이 기간에는 기록이 없어요. 첫 집중을 시작해 보세요.": "该时段还没有记录，开始你的第一次专注吧。",
       "이 날의 집중 기록이 아직 없어요.": "这一天还没有专注记录。",
       "몰입": "沉浸",
-      "방해금지": "勿扰",
-      "방해금지 모드": "勿扰模式",
+      "방해차단모드": "屏蔽干扰",
+      "방해차단모드는 추후 Premium 기능으로 제공될 예정이에요.": "干扰屏蔽模式将在后续 Premium 版本中上线。",
+      "집중 중 방해 앱 차단 모드": "专注期间屏蔽干扰应用",
       "시작 즉시 몰입 화면으로 전환해요.": "开始专注时将立即进入沉浸模式。",
       "몰입 모드를 껐어요.": "已关闭沉浸模式。",
       "폰의 방해금지 모드를 켰어요.": "已开启手机勿扰模式。",
@@ -1017,71 +1020,19 @@
   function getLocalNotificationsPlugin() {
     return window.Capacitor?.Plugins?.LocalNotifications || null;
   }
-  let dndState = { active: false, supported: false, granted: false, platform: getCapacitorPlatform() };
   function syncDndUi() {
     const btn = $("dndToggleBtn");
     const label = $("dndToggleLabel");
     if (btn) {
-      btn.classList.toggle("active", Boolean(dndState.active));
-      btn.setAttribute("aria-pressed", String(Boolean(dndState.active)));
-      btn.setAttribute("aria-label", translateText("방해금지 모드"));
+      btn.classList.remove("active");
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", translateText("방해차단모드"));
     }
-    if (label) label.textContent = translateText("방해금지");
+    if (label) label.textContent = translateText("방해차단모드");
   }
-  async function refreshDndStatus() {
-    const plugin = getStillSystemPlugin();
-    const platform = getCapacitorPlatform();
-    if (!plugin || typeof plugin.getDndStatus !== "function") {
-      dndState = { active: false, supported: false, granted: false, platform };
-      syncDndUi();
-      return;
-    }
-    try {
-      const res = await plugin.getDndStatus();
-      if (res && typeof res === "object") {
-        dndState = {
-          active: Boolean(res.active),
-          supported: Boolean(res.supported),
-          granted: Boolean(res.granted),
-          platform: res.platform || platform
-        };
-        syncDndUi();
-      }
-    } catch {}
-  }
-  async function toggleDndMode() {
-    const plugin = getStillSystemPlugin();
-    const platform = getCapacitorPlatform();
-    if (platform === "ios") {
-      showToast(translateText("iOS 정책상 앱에서 방해금지 모드를 직접 켜고 끌 수 없어, 아이폰 설정 → 집중 모드에서 연결해 주세요."));
-      syncDndUi();
-      return;
-    }
-    if (!plugin || typeof plugin.setDndEnabled !== "function") {
-      showToast(translateText("웹 브라우저에서는 기기의 방해금지 모드를 직접 제어할 수 없어요."));
-      syncDndUi();
-      return;
-    }
-    try {
-      const next = !dndState.active;
-      const res = await plugin.setDndEnabled({ enabled: next });
-      dndState = {
-        active: Boolean(res?.active),
-        supported: Boolean(res?.supported),
-        granted: Boolean(res?.granted),
-        platform: res?.platform || platform
-      };
-      syncDndUi();
-      if (!dndState.supported) {
-        showToast(translateText("웹 브라우저에서는 기기의 방해금지 모드를 직접 제어할 수 없어요."));
-      } else if (!dndState.granted) {
-        showToast(translateText("방해금지 권한을 허용한 뒤 다시 눌러 주세요."));
-      } else {
-        showToast(translateText(dndState.active ? "폰의 방해금지 모드를 켰어요." : "방해금지 모드를 껐어요."));
-      }
-    } catch {
-      showToast(translateText("방해금지 권한을 허용한 뒤 다시 눌러 주세요."));
-    }
+  function toggleDndMode() {
+    triggerHaptic("LIGHT");
+    showToast(translateText("방해차단모드는 추후 Premium 기능으로 제공될 예정이에요."));
   }
 
   let notifPermChecked = false;
@@ -3951,7 +3902,6 @@
       if (timerInterval !== null) tick();
       syncBackgroundNotifications(false);
       resumeSoundIfActive();
-      refreshDndStatus();
     }
   });
   if (window.Capacitor?.Plugins?.App?.addListener) {
@@ -3964,7 +3914,6 @@
           if (timerInterval !== null) tick();
           syncBackgroundNotifications(false);
           resumeSoundIfActive();
-          refreshDndStatus();
         }
       });
     } catch {}
@@ -4329,7 +4278,6 @@
   }
   syncImmersionUi();
   syncDndUi();
-  refreshDndStatus();
   renderPomodoroPresets();
   syncModeDurationVisibility();
   renderSubjectSelect(); applyTheme(savedTheme || "sand", false, true); updateStats(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요"); updateSoundUi();
