@@ -25,6 +25,10 @@
       showErr: '저장한 사진을 표시하지 못했습니다.',
       storageErr: '사진 저장 공간이 부족합니다. 더 작은 사진을 선택해 주세요.',
       newConfirm: '새 작품을 시작할까요? 공부 시간 기록은 유지됩니다.',
+      savedCover: '표지 이미지를 저장했어요.',
+      savedReport: '리포트 이미지를 저장했어요.',
+      savedBoth: '두 이미지를 모두 저장했어요.',
+      saveErr: '이미지를 저장하지 못했어요. 권한을 확인해 주세요.',
       bgNames: { sage: '세이지', night: '나이트', ocean: '오션', sand: '샌드' }
     },
     en: {
@@ -42,6 +46,10 @@
       showErr: 'Could not display the saved photo.',
       storageErr: 'Not enough storage space for this photo. Please choose a smaller image.',
       newConfirm: 'Start a new artwork? Your study records will be kept.',
+      savedCover: 'Cover image saved.',
+      savedReport: 'Report image saved.',
+      savedBoth: 'Both images saved.',
+      saveErr: 'Could not save images. Please check permissions.',
       bgNames: { sage: 'Sage', night: 'Night', ocean: 'Ocean', sand: 'Sand' }
     },
     ja: {
@@ -59,6 +67,10 @@
       showErr: '保存した写真を表示できませんでした。',
       storageErr: '保存容量が不足しています。より小さい写真を選択してください。',
       newConfirm: '新しい作品を始めますか？学習記録は保持されます。',
+      savedCover: '表紙画像を保存しました。',
+      savedReport: 'レポート画像を保存しました。',
+      savedBoth: '2枚の画像を保存しました。',
+      saveErr: '画像を保存できませんでした。権限をご確認ください。',
       bgNames: { sage: 'セージ', night: 'ナイト', ocean: 'オーシャン', sand: 'サンド' }
     },
     zh: {
@@ -76,6 +88,10 @@
       showErr: '无法显示已保存的照片。',
       storageErr: '照片存储空间不足，请选择更小的图片。',
       newConfirm: '要开始新作品吗？学习时间记录将会保留。',
+      savedCover: '已保存封面图片。',
+      savedReport: '已保存报告图片。',
+      savedBoth: '已保存两张图片。',
+      saveErr: '无法保存图片，请检查权限设置。',
       bgNames: { sage: '鼠尾草绿', night: '夜色', ocean: '海洋蓝', sand: '沙色' }
     }
   };
@@ -98,7 +114,7 @@
     const rows = Object.entries(by).map(([id, v]) => {
       const subj = subjects.find(x => x.id === id);
       const name = !subj || subj.id === 'other' ? 'Other' : subj.name;
-      return { name, seconds: Number(v.timer || 0) + Number(v.stopwatch || 0) };
+      return { name, seconds: Number(v.timer || 0) + Number(v.pomodoro || 0) + Number(v.stopwatch || 0) };
     }).filter(x => x.seconds > 0).sort((a, b) => b.seconds - a.seconds);
     const segments = (s.timeSegments || []).filter(x => {
       const t = new Date(x.start);
@@ -301,11 +317,96 @@
     }
   }
 
-  function download(canvas, name) {
+  function notifyUser(message) {
+    const toast = $('toast');
+    if (toast) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(notifyUser.timeout);
+      notifyUser.timeout = setTimeout(() => toast.classList.remove('show'), 2400);
+    } else {
+      alert(message);
+    }
+  }
+  function canvasToBlob(canvas) {
+    return new Promise((resolve, reject) => {
+      if (typeof canvas.toBlob === 'function') {
+        canvas.toBlob(blob => {
+          if (blob) resolve(blob);
+          else reject(new Error('Canvas export failed'));
+        }, 'image/png');
+        return;
+      }
+      try {
+        const dataUrl = canvas.toDataURL('image/png');
+        const parts = dataUrl.split(',');
+        const bin = atob(parts[1]);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        resolve(new Blob([arr], { type: 'image/png' }));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+  function triggerBlobDownload(blob, name) {
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.download = name;
-    a.href = canvas.toDataURL('image/png');
+    a.href = url;
+    a.style.display = 'none';
+    document.body.appendChild(a);
     a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+  async function downloadImages(items, successKey) {
+    const copy = uiCopy();
+    const stillSys = window.Capacitor?.Plugins?.StillSystem;
+    if (stillSys && typeof stillSys.saveImages === 'function') {
+      try {
+        const payload = items.map(({ canvas, name }) => ({
+          fileName: name,
+          base64: canvas.toDataURL('image/png')
+        }));
+        const res = await stillSys.saveImages({ images: payload });
+        markSelectedPosted();
+        if (res?.destination !== 'share') {
+          notifyUser(copy[successKey]);
+        }
+        return;
+      } catch (err) {
+        notifyUser(copy.saveErr);
+        return;
+      }
+    }
+
+    try {
+      const blobs = await Promise.all(items.map(item => canvasToBlob(item.canvas)));
+      const isMobileTouch = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+        /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+      if (isMobileTouch && typeof navigator.canShare === 'function' && typeof File === 'function') {
+        const files = blobs.map((blob, i) => new File([blob], items[i].name, { type: 'image/png' }));
+        if (navigator.canShare({ files })) {
+          try {
+            await navigator.share({ files, title: 'STILL · Focus Footprint' });
+            markSelectedPosted();
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+      }
+
+      blobs.forEach((blob, idx) => {
+        if (idx === 0) triggerBlobDownload(blob, items[idx].name);
+        else setTimeout(() => triggerBlobDownload(blob, items[idx].name), idx * 350);
+      });
+      markSelectedPosted();
+      notifyUser(copy[successKey]);
+    } catch {
+      notifyUser(copy.saveErr);
+    }
   }
 
   $('footprintPhoto').addEventListener('change', e => {
@@ -371,17 +472,16 @@
     }
   }
   $('downloadCover').addEventListener('click', () => {
-    download($('footprintCover'), `still-footprint-${dayAt(selected)}-cover.png`);
-    markSelectedPosted();
+    downloadImages([{ canvas: $('footprintCover'), name: `still-footprint-${dayAt(selected)}-cover.png` }], 'savedCover');
   });
   $('downloadReport').addEventListener('click', () => {
-    download($('footprintReport'), `still-footprint-${dayAt(selected)}-report.png`);
-    markSelectedPosted();
+    downloadImages([{ canvas: $('footprintReport'), name: `still-footprint-${dayAt(selected)}-report.png` }], 'savedReport');
   });
   $('downloadBoth').addEventListener('click', () => {
-    download($('footprintCover'), `still-footprint-${dayAt(selected)}-cover.png`);
-    setTimeout(() => download($('footprintReport'), `still-footprint-${dayAt(selected)}-report.png`), 350);
-    markSelectedPosted();
+    downloadImages([
+      { canvas: $('footprintCover'), name: `still-footprint-${dayAt(selected)}-cover.png` },
+      { canvas: $('footprintReport'), name: `still-footprint-${dayAt(selected)}-report.png` }
+    ], 'savedBoth');
   });
 
   window.addEventListener('still:language-change', () => render());

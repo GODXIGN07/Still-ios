@@ -71,6 +71,12 @@ function configureAndroid() {
         `    <uses-permission android:name="${perm}" />`
       );
     }
+    manifest = ensureContains(
+      manifest,
+      'WRITE_EXTERNAL_STORAGE',
+      '</manifest>',
+      '    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />'
+    );
     const serviceDeclaration = `        <service
             android:name=".StillTimerService"
             android:exported="false"
@@ -252,21 +258,35 @@ public class StillTimerService extends Service {
 
 import android.app.Activity;
 import android.app.NotificationManager;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.media.MediaScannerConnection;
+import android.net.Uri;
 import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.provider.Settings;
+import android.util.Base64;
 
 import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
+import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+
+import org.json.JSONObject;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 
 @CapacitorPlugin(name = "StillSystem")
 public class StillSystemPlugin extends Plugin {
@@ -370,6 +390,66 @@ public class StillSystemPlugin extends Plugin {
         call.resolve();
     }
 
+    @PluginMethod
+    public void saveImages(PluginCall call) {
+        JSArray images = call.getArray("images");
+        if (images == null || images.length() == 0) {
+            call.reject("No images provided");
+            return;
+        }
+        Context context = getContext();
+        int savedCount = 0;
+        try {
+            for (int i = 0; i < images.length(); i++) {
+                JSONObject item = images.getJSONObject(i);
+                String rawBase64 = item.optString("base64", "");
+                String fileName = item.optString("fileName", "still-footprint-" + System.currentTimeMillis() + ".png");
+                int commaIdx = rawBase64.indexOf(',');
+                if (commaIdx >= 0) {
+                    rawBase64 = rawBase64.substring(commaIdx + 1);
+                }
+                byte[] bytes = Base64.decode(rawBase64, Base64.DEFAULT);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentResolver resolver = context.getContentResolver();
+                    ContentValues values = new ContentValues();
+                    values.put(MediaStore.Images.Media.DISPLAY_NAME, fileName);
+                    values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                    values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/STILL");
+                    values.put(MediaStore.Images.Media.IS_PENDING, 1);
+                    Uri uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+                    if (uri == null) {
+                        throw new IllegalStateException("Failed to create MediaStore entry");
+                    }
+                    try (OutputStream out = resolver.openOutputStream(uri)) {
+                        if (out == null) throw new IllegalStateException("Failed to open output stream");
+                        out.write(bytes);
+                        out.flush();
+                    }
+                    values.clear();
+                    values.put(MediaStore.Images.Media.IS_PENDING, 0);
+                    resolver.update(uri, values, null, null);
+                } else {
+                    File picturesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
+                    File stillDir = new File(picturesDir, "STILL");
+                    if (!stillDir.exists()) stillDir.mkdirs();
+                    File outFile = new File(stillDir, fileName);
+                    try (FileOutputStream out = new FileOutputStream(outFile)) {
+                        out.write(bytes);
+                        out.flush();
+                    }
+                    MediaScannerConnection.scanFile(context, new String[]{outFile.getAbsolutePath()}, new String[]{"image/png"}, null);
+                }
+                savedCount += 1;
+            }
+            JSObject ret = new JSObject();
+            ret.put("savedCount", savedCount);
+            ret.put("destination", "gallery");
+            call.resolve(ret);
+        } catch (Exception ex) {
+            call.reject("Could not save images", ex);
+        }
+    }
+
     public static void applyImmersiveMode(Activity activity, boolean enabled) {
         if (activity == null || activity.getWindow() == null) return;
         WindowCompat.setDecorFitsSystemWindows(activity.getWindow(), !enabled);
@@ -427,6 +507,18 @@ public class MainActivity extends BridgeActivity {
 }
 
 function configureIos() {
+  const iosPlistPath = path.join(root, 'ios', 'App', 'App', 'Info.plist');
+  if (fs.existsSync(iosPlistPath)) {
+    let plist = fs.readFileSync(iosPlistPath, 'utf8').replace(/\r\n/g, '\n');
+    plist = ensureContains(
+      plist,
+      'NSPhotoLibraryAddUsageDescription',
+      '</dict>',
+      `\t<key>NSPhotoLibraryAddUsageDescription</key>\n\t<string>작품 표지와 공부 리포트 이미지를 사진 앱에 저장하기 위해 접근 권한이 필요합니다.</string>`
+    );
+    fs.writeFileSync(iosPlistPath, plist, 'utf8');
+  }
+
   const iosAppDelegatePath = path.join(root, 'ios', 'App', 'App', 'AppDelegate.swift');
   if (!fs.existsSync(iosAppDelegatePath)) {
     console.log('ios/App/App/AppDelegate.swift not found; skipping iOS native setup.');
@@ -443,7 +535,7 @@ function configureIos() {
     appDelegate,
     'import UserNotifications',
     'import Capacitor',
-    'import UserNotifications'
+    'import Photos\nimport UserNotifications'
   );
 
   appDelegate = appDelegate.replace(
@@ -488,7 +580,8 @@ public class StillSystemPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "stopOngoingTimer", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getDndStatus", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setDndEnabled", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "openAppSettings", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "openAppSettings", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "saveImages", returnType: CAPPluginReturnPromise)
     ]
 
     private let ongoingIdentifier = "still_ongoing_timer"
@@ -548,6 +641,64 @@ public class StillSystemPlugin: CAPPlugin, CAPBridgedPlugin {
                 UIApplication.shared.open(url)
             }
             call.resolve()
+        }
+    }
+
+    @objc public func saveImages(_ call: CAPPluginCall) {
+        guard let rawItems = call.getArray("images") as? [[String: Any]], !rawItems.isEmpty else {
+            call.reject("No images provided")
+            return
+        }
+        var decodedImages: [UIImage] = []
+        for item in rawItems {
+            guard var raw = item["base64"] as? String else { continue }
+            if let comma = raw.firstIndex(of: ",") {
+                raw = String(raw[raw.index(after: comma)...])
+            }
+            if let data = Data(base64Encoded: raw, options: .ignoreUnknownCharacters),
+               let img = UIImage(data: data) {
+                decodedImages.append(img)
+            }
+        }
+        guard !decodedImages.isEmpty else {
+            call.reject("Invalid image data")
+            return
+        }
+
+        let presentShareSheet: () -> Void = {
+            DispatchQueue.main.async {
+                guard let vc = self.bridge?.viewController else {
+                    call.reject("No view controller available")
+                    return
+                }
+                let activity = UIActivityViewController(activityItems: decodedImages, applicationActivities: nil)
+                if let pop = activity.popoverPresentationController {
+                    pop.sourceView = vc.view
+                    pop.sourceRect = CGRect(x: vc.view.bounds.midX, y: vc.view.bounds.midY, width: 1, height: 1)
+                    pop.permittedArrowDirections = []
+                }
+                vc.present(activity, animated: true) {
+                    call.resolve(["savedCount": decodedImages.count, "destination": "share"])
+                }
+            }
+        }
+
+        PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
+            if status == .authorized || status == .limited {
+                PHPhotoLibrary.shared().performChanges({
+                    for img in decodedImages {
+                        PHAssetChangeRequest.creationRequestForAsset(from: img)
+                    }
+                }) { success, error in
+                    if success {
+                        call.resolve(["savedCount": decodedImages.count, "destination": "photos"])
+                    } else {
+                        presentShareSheet()
+                    }
+                }
+            } else {
+                presentShareSheet()
+            }
         }
     }
 }
