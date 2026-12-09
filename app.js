@@ -959,9 +959,9 @@
   let immersionIdleTimer = null;
   let ignoreImmersionWakeUntil = 0;
   function canImmerseNow() {
-    return immersionEnabled &&
-      document.body.dataset.activeScreen === "focus" &&
-      (timerInterval !== null || breathingStartedAt !== null);
+    if (document.body.dataset.activeScreen !== "focus") return false;
+    if (breathingStartedAt !== null) return true;
+    return immersionEnabled && timerInterval !== null;
   }
   function setImmersed(active) {
     const engaged = Boolean(active && canImmerseNow());
@@ -3472,7 +3472,7 @@
     try { localStorage.setItem(IMMERSION_KEY, immersionEnabled ? "1" : "0"); } catch {}
     syncImmersionUi();
     if (!immersionEnabled) {
-      cancelImmersion();
+      if (breathingStartedAt === null) cancelImmersion();
       showToast(translateText("몰입 모드를 껐어요."));
     } else if (canImmerseNow()) {
       scheduleImmersion(true);
@@ -4302,7 +4302,7 @@
   });
   window.addEventListener("still:screen-change", (event) => {
     if (event.detail?.target !== "focus") cancelImmersion();
-    else if (canImmerseNow()) wakeImmersionControls();
+    else if (canImmerseNow()) scheduleImmersion(true);
   });
   if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
   requestAnimationFrame(updateFocusFit);
