@@ -1054,32 +1054,34 @@
     if (!labelEl) return;
     const isBreak = mode === "pomodoro" && pomodoroPhase === "break";
     const isBreathing = breathingStartedAt !== null || breathingPaused;
-    if (isBreak || isBreathing) {
+    if (isBreak || isBreathing || timerInterval === null) {
       labelEl.hidden = true;
       labelEl.textContent = "";
+      labelEl.style.top = "";
       return;
     }
     const subject = state.subjects.find(s => s.id === (sessionSubjectId || selectedSubjectId));
     labelEl.textContent = getSubjectDisplayName(subject);
     labelEl.hidden = false;
   }
-  function syncBreathingTitlePosition() {
-    const titleEl = $("breathingTitle");
-    if (!titleEl) return;
-    const isBreathing = breathingStartedAt !== null || breathingPaused;
-    if (!isBreathing || isWideSplitViewport()) {
-      titleEl.style.top = "";
+  function syncTopCuePosition() {
+    const cues = [$("breathingTitle"), $("immersedSubjectLabel")].filter(Boolean);
+    if (!cues.length) return;
+    const hasActiveCue = breathingStartedAt !== null || breathingPaused || timerInterval !== null;
+    if (!hasActiveCue || isWideSplitViewport() || document.body.dataset.activeScreen !== "focus") {
+      cues.forEach(el => { el.style.top = ""; });
       return;
     }
     const appShell = document.querySelector(".app-shell");
     const safeTop = appShell ? (parseFloat(getComputedStyle(appShell).paddingTop) || 14) : 14;
     const moonRect = document.querySelector("#moonStage .moon-orbit")?.getBoundingClientRect();
     if (!moonRect || moonRect.top <= safeTop) {
-      titleEl.style.top = "";
+      cues.forEach(el => { el.style.top = ""; });
       return;
     }
     const midY = safeTop + (moonRect.top - safeTop) / 2;
-    titleEl.style.top = `${Math.round(midY)}px`;
+    const topPx = `${Math.round(midY)}px`;
+    cues.forEach(el => { el.style.top = topPx; });
   }
   function setImmersed(active) {
     const engaged = Boolean(active && canImmerseNow());
@@ -1090,8 +1092,8 @@
     const hint = $("immersionHint");
     if (hint) hint.setAttribute("aria-hidden", String(!engaged));
     syncImmersedSubjectLabel();
-    if (engaged && (breathingStartedAt !== null || breathingPaused)) {
-      syncBreathingTitlePosition();
+    if (engaged) {
+      syncTopCuePosition();
     }
   }
   function cancelImmersion() {
@@ -3033,8 +3035,8 @@
     startBreathingAnimation();
     breathingInterval = setInterval(updateBreathing, 100);
     scheduleImmersion(true);
-    syncBreathingTitlePosition();
-    requestAnimationFrame(syncBreathingTitlePosition);
+    syncTopCuePosition();
+    requestAnimationFrame(syncTopCuePosition);
     updateStatus("편안한 속도로 호흡해 보세요.");
   }
   function startTimer() {
@@ -4380,7 +4382,7 @@
     if (isWideSplitViewport()) {
       document.body.classList.remove("focus-compact");
       syncAllChipRowFades();
-      syncBreathingTitlePosition();
+      syncTopCuePosition();
       if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
       return;
     }
@@ -4390,7 +4392,7 @@
       document.body.classList.add("focus-compact");
     }
     syncAllChipRowFades();
-    syncBreathingTitlePosition();
+    syncTopCuePosition();
     if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
   }
   ["subjectChoices", "durationRow", "pomodoroRow", "stopwatchLapRow"].forEach(id => {
