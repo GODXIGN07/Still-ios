@@ -7,7 +7,7 @@
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20261212i">
+  <link rel="stylesheet" href="styles.css?v=20261212j">
 </head>
 <body data-theme="sand" data-active-screen="focus">
   <section id="introScreen" class="intro-screen" aria-label="시작 화면">
@@ -84,6 +84,7 @@
           <button id="stopwatchModeBtn" class="mode-btn" type="button" aria-pressed="false">스톱워치</button>
         </div>
         <div id="moonStage" class="moon-stage" aria-label="달을 둘러싼 원형 집중 진행 표시">
+          <div id="breathingTitle" class="breathing-session-title" hidden>심호흡 세션</div>
           <div class="moon-orbit">
             <svg class="moon-ring" viewBox="0 0 160 160" aria-hidden="true">
               <circle class="moon-ring-track" cx="80" cy="80" r="73" />
@@ -320,8 +321,29 @@
     <ul><li>나만의 사운드 프리셋 저장</li><li>주간·월간 집중 리포트</li><li>추가 환경 사운드 팩</li><li>집중 중 방해 앱 차단 모드</li></ul>
     <button id="premiumOkayBtn" class="start-btn full-width" type="button">알겠어요</button>
   </dialog>
+  <dialog id="notificationDialog" class="premium-dialog notification-dialog" tabindex="-1">
+    <button id="closeNotifBtn" class="dialog-close" type="button" aria-label="닫기">×</button>
+    <div class="notif-symbol" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+    </div>
+    <p class="eyebrow">NOTIFICATION</p>
+    <h2>집중 흐름을 놓치지 않도록<br><em>알림을 켜둘까요?</em></h2>
+    <p class="dialog-copy">앱을 닫거나 다른 화면을 보는 동안에도 타이머가 멈추지 않고 제때 알려드릴 수 있어요.</p>
+    <ul>
+      <li>알림창과 잠금화면에서 남은 집중 시간 확인</li>
+      <li>앱을 꺼도 타이머·포모도로 종료 알림 수신</li>
+      <li>휴식 전환 시점을 놓치지 않고 이어서 집중</li>
+    </ul>
+    <div class="dialog-actions">
+      <button id="notifAllowBtn" class="start-btn full-width" type="button">알림 허용하기</button>
+      <button id="notifLaterBtn" class="dialog-secondary-btn full-width" type="button">나중에</button>
+    </div>
+  </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261212i"></script>
-  <script src="footprint.js?v=20261212i"></script>
+  <script src="app.js?v=20261212j"></script>
+  <script src="footprint.js?v=20261212j"></script>
 </body>
 </html>

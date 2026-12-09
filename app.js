@@ -494,7 +494,18 @@
       "휴식 중": "On a break",
       "종료 예정": "Ends",
       "백그라운드 집중 시간이 기록되었어요!": "Background study time saved!",
-      "휴식 시간이 끝났어요. 다음 집중을 시작해요!": "Break finished. Time for the next focus round!"
+      "휴식 시간이 끝났어요. 다음 집중을 시작해요!": "Break finished. Time for the next focus round!",
+      "심호흡 세션": "Breathing session",
+      "집중 흐름을 놓치지 않도록": "Stay on track without",
+      "알림을 켜둘까요?": "missing a finish",
+      "앱을 닫거나 다른 화면을 보는 동안에도 타이머가 멈추지 않고 제때 알려드릴 수 있어요.": "Even when you switch apps or lock your screen, STILL keeps track and notifies you right on time.",
+      "알림창과 잠금화면에서 남은 집중 시간 확인": "See your running timer in the notification shade",
+      "앱을 꺼도 타이머·포모도로 종료 알림 수신": "Get timer & Pomodoro end alerts in the background",
+      "휴식 전환 시점을 놓치지 않고 이어서 집중": "Never miss break transitions between focus rounds",
+      "알림 허용하기": "Allow notifications",
+      "나중에": "Not now",
+      "알림을 허용했어요. 타이머가 끝나면 바로 알려드릴게요.": "Notifications enabled. We'll alert you when your session ends.",
+      "알림이 허용되지 않았어요. 기기나 브라우저 설정에서 언제든 켤 수 있어요.": "Notifications weren't allowed. You can enable them anytime in Settings."
     },
     ja: {
       "학습 리포트": "学習レポート",
@@ -534,7 +545,18 @@
       "휴식 중": "休憩中",
       "종료 예정": "終了予定",
       "백그라운드 집중 시간이 기록되었어요!": "バックグラウンド中の集中時間を記録しました！",
-      "휴식 시간이 끝났어요. 다음 집중을 시작해요!": "休憩が終了しました。次の集中を始めましょう！"
+      "휴식 시간이 끝났어요. 다음 집중을 시작해요!": "休憩が終了しました。次の集中を始めましょう！",
+      "심호흡 세션": "深呼吸セッション",
+      "집중 흐름을 놓치지 않도록": "集中が切れないように",
+      "알림을 켜둘까요?": "通知をオンにしますか？",
+      "앱을 닫거나 다른 화면을 보는 동안에도 타이머가 멈추지 않고 제때 알려드릴 수 있어요.": "アプリを閉じたり画面を切り替えたりしても、タイマーの進行や終了を逃さずお知らせできます。",
+      "알림창과 잠금화면에서 남은 집중 시간 확인": "通知センターやロック画面で残り時間を確認",
+      "앱을 꺼도 타이머·포모도로 종료 알림 수신": "アプリを閉じてもタイマー・ポモドーロ終了通知を受信",
+      "휴식 전환 시점을 놓치지 않고 이어서 집중": "休憩への切り替えタイミングを逃さず集中",
+      "알림 허용하기": "通知を許可する",
+      "나중에": "あとで",
+      "알림을 허용했어요. 타이머가 끝나면 바로 알려드릴게요.": "通知を許可しました。タイマー終了時にお知らせします。",
+      "알림이 허용되지 않았어요. 기기나 브라우저 설정에서 언제든 켤 수 있어요.": "通知は許可されませんでした。端末やブラウザの設定からいつでも変更できます。"
     },
     zh: {
       "학습 리포트": "学习报告",
@@ -574,7 +596,18 @@
       "휴식 중": "休息中",
       "종료 예정": "预计结束",
       "백그라운드 집중 시간이 기록되었어요!": "已保存后台专注时长！",
-      "휴식 시간이 끝났어요. 다음 집중을 시작해요!": "休息结束，准备开始下一轮专注！"
+      "휴식 시간이 끝났어요. 다음 집중을 시작해요!": "休息结束，准备开始下一轮专注！",
+      "심호흡 세션": "深呼吸专注",
+      "집중 흐름을 놓치지 않도록": "不错过每一次专注",
+      "알림을 켜둘까요?": "开启完成提醒吗？",
+      "앱을 닫거나 다른 화면을 보는 동안에도 타이머가 멈추지 않고 제때 알려드릴 수 있어요.": "即使切换应用或关闭屏幕，STILL 也能帮你盯住计时并在结束时准时提醒。",
+      "알림창과 잠금화면에서 남은 집중 시간 확인": "在通知栏和锁屏界面查看剩余专注时间",
+      "앱을 꺼도 타이머·포모도로 종료 알림 수신": "退出应用后也能收到计时和番茄钟结束提醒",
+      "휴식 전환 시점을 놓치지 않고 이어서 집중": "不错过专注与休息切换的每一个节点",
+      "알림 허용하기": "允许通知",
+      "나중에": "稍后再说",
+      "알림을 허용했어요. 타이머가 끝나면 바로 알려드릴게요.": "已允许通知，计时结束时会准时提醒你。",
+      "알림이 허용되지 않았어요. 기기나 브라우저 설정에서 언제든 켤 수 있어요.": "未开启通知权限，可随时在设备或浏览器设置中打开。"
     }
   };
   Object.assign(translations, dynamicCopy.en, completeTranslations.en, pomodoroImmersionTranslations.en, recordsRedesignTranslations.en);
@@ -1038,27 +1071,81 @@
     showToast(translateText("방해차단모드는 추후 Premium 기능으로 제공될 예정이에요."));
   }
 
-  let notifPermChecked = false;
-  async function ensureNotificationPermission() {
+  const NOTIF_PREPROMPT_KEY = "still-notif-preprompt-v1";
+  let notifPrePromptHandled = (() => {
+    try { return localStorage.getItem(NOTIF_PREPROMPT_KEY) === "1"; } catch { return false; }
+  })();
+  let notifRequestInFlight = false;
+  function markNotifPrePromptHandled(value = true) {
+    notifPrePromptHandled = Boolean(value);
+    try {
+      if (notifPrePromptHandled) localStorage.setItem(NOTIF_PREPROMPT_KEY, "1");
+      else localStorage.removeItem(NOTIF_PREPROMPT_KEY);
+    } catch {}
+  }
+  async function getNotificationPermissionState() {
     const ln = getLocalNotificationsPlugin();
     if (ln && typeof ln.checkPermissions === "function") {
       try {
         const status = await ln.checkPermissions();
-        if (status?.display === "granted") { notifPermChecked = true; return true; }
-        if (!notifPermChecked && status?.display !== "denied" && typeof ln.requestPermissions === "function") {
-          notifPermChecked = true;
-          const req = await ln.requestPermissions();
-          return req?.display === "granted";
-        }
-        return status?.display === "granted";
-      } catch { return false; }
+        if (status?.display === "granted") return "granted";
+        if (status?.display === "denied") return "denied";
+        return "prompt";
+      } catch {
+        return "unsupported";
+      }
     }
     if (typeof Notification !== "undefined") {
-      if (Notification.permission === "granted") return true;
-      if (!notifPermChecked && Notification.permission === "default") {
-        notifPermChecked = true;
-        try { return (await Notification.requestPermission()) === "granted"; } catch { return false; }
+      if (Notification.permission === "granted") return "granted";
+      if (Notification.permission === "denied") return "denied";
+      return "prompt";
+    }
+    return "unsupported";
+  }
+  async function requestSystemNotificationPermission() {
+    if (notifRequestInFlight) return false;
+    notifRequestInFlight = true;
+    try {
+      const ln = getLocalNotificationsPlugin();
+      if (ln && typeof ln.requestPermissions === "function") {
+        const req = await ln.requestPermissions();
+        return req?.display === "granted";
       }
+      if (typeof Notification !== "undefined" && typeof Notification.requestPermission === "function") {
+        return (await Notification.requestPermission()) === "granted";
+      }
+      return false;
+    } catch {
+      return false;
+    } finally {
+      notifRequestInFlight = false;
+    }
+  }
+  function openNotificationPrePrompt() {
+    const dialog = $("notificationDialog");
+    if (!dialog || dialog.open || document.hidden) return false;
+    const premiumDialog = $("premiumDialog");
+    if (premiumDialog && premiumDialog.open) return false;
+    try {
+      dialog.showModal();
+      $("closeNotifBtn")?.blur();
+      dialog.focus({ preventScroll: true });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  async function ensureNotificationPermission(allowPrePrompt = true) {
+    const permState = await getNotificationPermissionState();
+    if (permState === "granted") {
+      markNotifPrePromptHandled(true);
+      return true;
+    }
+    if (permState === "denied" || permState === "unsupported") {
+      return false;
+    }
+    if (allowPrePrompt && !notifPrePromptHandled && !document.hidden) {
+      openNotificationPrePrompt();
     }
     return false;
   }
@@ -1093,7 +1180,7 @@
       return;
     }
 
-    const granted = await ensureNotificationPermission();
+    const granted = await ensureNotificationPermission(!backgroundTransition);
     const copy = buildOngoingNotificationCopy();
 
     if (stillSys && typeof stillSys.startOngoingTimer === "function") {
@@ -2317,6 +2404,7 @@
     breathingMessageTimeout = null;
     $("moonStage").classList.remove("breathing-active");
     $("timerDisplay").classList.remove("breathing-countdown");
+    if ($("breathingTitle")) $("breathingTitle").hidden = true;
     $("breathMessage").hidden = true;
     $("startText").textContent = translateText(
       mode === "stopwatch"
@@ -2815,6 +2903,7 @@
     breathingPaused = false;
     breathingStartedAt = Date.now();
     $("moonStage").classList.add("breathing-active");
+    if ($("breathingTitle")) $("breathingTitle").hidden = false;
     $("breathMessage").hidden = false;
     $("timerDisplay").classList.remove("is-wide", "is-hours");
     $("timerDisplay").classList.add("breathing-countdown");
@@ -2849,6 +2938,7 @@
       remainingSeconds = selectedMinutes * 60;
       syncPomodoroPhaseUi();
       clearActiveSessionSnapshot();
+      markNotifPrePromptHandled(false);
       syncBackgroundNotifications(false);
       lastMoonCaption = "";
       updateTimerDisplay(); updateStatus("휴식을 멈추고 준비 상태로 돌아왔어요");
@@ -2872,6 +2962,7 @@
         stopwatchBaseSeconds = 0; stopwatchLaps = []; renderStopwatchLaps();
       }
       clearActiveSessionSnapshot();
+      markNotifPrePromptHandled(false);
       syncBackgroundNotifications(false);
       lastMoonCaption = "";
       updateTimerDisplay(); updateStopwatchLapUi(); updateStatus("세션을 종료했어요");
@@ -3867,6 +3958,26 @@
   });
   $("closePremiumBtn").addEventListener("click", () => $("premiumDialog").close());
   $("premiumOkayBtn").addEventListener("click", () => $("premiumDialog").close());
+  function dismissNotificationDialog() {
+    markNotifPrePromptHandled(true);
+    const dialog = $("notificationDialog");
+    if (dialog && dialog.open) dialog.close();
+  }
+  $("closeNotifBtn")?.addEventListener("click", dismissNotificationDialog);
+  $("notifLaterBtn")?.addEventListener("click", dismissNotificationDialog);
+  $("notificationDialog")?.addEventListener("cancel", () => { markNotifPrePromptHandled(true); });
+  $("notifAllowBtn")?.addEventListener("click", async () => {
+    markNotifPrePromptHandled(true);
+    const dialog = $("notificationDialog");
+    if (dialog && dialog.open) dialog.close();
+    const granted = await requestSystemNotificationPermission();
+    if (granted) {
+      showToast(translateText("알림을 허용했어요. 타이머가 끝나면 바로 알려드릴게요."));
+      if (timerInterval !== null) syncBackgroundNotifications(false);
+    } else {
+      showToast(translateText("알림이 허용되지 않았어요. 기기나 브라우저 설정에서 언제든 켤 수 있어요."));
+    }
+  });
   $("clearDataBtn").addEventListener("click", () => {
     if (confirm(translateText("이 기기에 저장된 집중 기록과 과목을 모두 초기화할까요?"))) {
       state = defaultState(); selectedSubjectId = state.subjects[0].id; sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; sessionLedger = [];
@@ -3886,6 +3997,7 @@
       saveSubjectPresetsMap();
       try { localStorage.removeItem("still-focus-footprint-v1"); } catch {}
       clearActiveSessionSnapshot();
+      markNotifPrePromptHandled(false);
       syncBackgroundNotifications(false);
       recordsView = "today"; recordsOffset = 0; recordsSelectedKey = null;
       saveState(); renderSubjectSelect(); renderDurationPresets(); renderPomodoroPresets(); syncPomodoroPhaseUi(); updateStats(); updateTimerDisplay(); updateStatus(mode === "pomodoro" ? "포모도로 준비 완료" : "집중할 준비가 됐어요");
@@ -4288,7 +4400,7 @@
   restoreOrCatchUpSession();
   document.addEventListener("pointerdown", (event) => {
     if (Date.now() < ignoreImmersionWakeUntil) return;
-    if (event.target?.closest?.("#immersionToggleBtn, #dndToggleBtn")) return;
+    if (event.target?.closest?.("#immersionToggleBtn, #dndToggleBtn, dialog")) return;
     if (document.body.classList.contains("is-immersed") || canImmerseNow()) {
       wakeImmersionControls();
     }
@@ -4296,6 +4408,7 @@
   document.addEventListener("keydown", (event) => {
     if (Date.now() < ignoreImmersionWakeUntil) return;
     if (event.repeat) return;
+    if ($("notificationDialog")?.open || $("premiumDialog")?.open) return;
     if (document.body.classList.contains("is-immersed") || canImmerseNow()) {
       wakeImmersionControls();
     }
@@ -4373,8 +4486,9 @@
   function canStartSwipe(targetEl) {
     const intro = document.getElementById('introScreen');
     if (intro && !intro.hidden) return false;
-    const dialog = document.getElementById('premiumDialog');
-    if (dialog && dialog.open) return false;
+    const premiumDialog = document.getElementById('premiumDialog');
+    const notifDialog = document.getElementById('notificationDialog');
+    if ((premiumDialog && premiumDialog.open) || (notifDialog && notifDialog.open)) return false;
     if (!targetEl) return true;
     const scrollStrip = targetEl.closest('.subject-choices, .duration-row, .pomodoro-row, .stopwatch-lap-row');
     if (scrollStrip && scrollStrip.scrollWidth > scrollStrip.clientWidth + 1) return false;
