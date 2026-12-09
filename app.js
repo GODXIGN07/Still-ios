@@ -1213,6 +1213,8 @@
     }
   }
   function openNotificationPrePrompt() {
+    const intro = $("introScreen");
+    if (intro && !intro.hidden) return false;
     const dialog = $("notificationDialog");
     if (!dialog || dialog.open || document.hidden) return false;
     const premiumDialog = $("premiumDialog");
@@ -1271,7 +1273,7 @@
       return;
     }
 
-    const granted = await ensureNotificationPermission(!backgroundTransition);
+    const granted = await ensureNotificationPermission(false);
     const copy = buildOngoingNotificationCopy();
 
     if (stillSys && typeof stillSys.startOngoingTimer === "function") {
@@ -4453,7 +4455,10 @@
 
   function initIntroScreen() {
     const intro = $("introScreen");
-    if (!intro) return;
+    if (!intro || intro.hidden) {
+      ensureNotificationPermission(true);
+      return;
+    }
     const creditEl = $("introMakerCredit");
     if (creditEl) creditEl.textContent = APP_MAKER_CREDIT;
     const typedChars = buildTypedGreeting();
@@ -4543,6 +4548,7 @@
         intro.setAttribute("aria-hidden", "true");
         window.stillSyncIntroMoon = null;
         updateFocusFit();
+        ensureNotificationPermission(true);
       };
       const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reducedMotion) finish();
