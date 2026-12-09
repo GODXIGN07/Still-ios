@@ -7,7 +7,7 @@
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20261212j">
+  <link rel="stylesheet" href="styles.css?v=20261212k">
 </head>
 <body data-theme="sand" data-active-screen="focus">
   <section id="introScreen" class="intro-screen" aria-label="시작 화면">
@@ -83,9 +83,10 @@
           <button id="pomodoroModeBtn" class="mode-btn" type="button" aria-pressed="false">포모도로</button>
           <button id="stopwatchModeBtn" class="mode-btn" type="button" aria-pressed="false">스톱워치</button>
         </div>
+        <div id="breathingTitle" class="breathing-session-title" hidden>들이마시세요.</div>
         <div id="moonStage" class="moon-stage" aria-label="달을 둘러싼 원형 집중 진행 표시">
-          <div id="breathingTitle" class="breathing-session-title" hidden>심호흡 세션</div>
           <div class="moon-orbit">
+            <p id="immersedSubjectLabel" class="immersed-subject-label" hidden></p>
             <svg class="moon-ring" viewBox="0 0 160 160" aria-hidden="true">
               <circle class="moon-ring-track" cx="80" cy="80" r="73" />
               <circle id="timerProgress" class="moon-ring-progress" cx="80" cy="80" r="73" />
@@ -343,7 +344,7 @@
     </div>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261212j"></script>
-  <script src="footprint.js?v=20261212j"></script>
+  <script src="app.js?v=20261212k"></script>
+  <script src="footprint.js?v=20261212k"></script>
 </body>
 </html>

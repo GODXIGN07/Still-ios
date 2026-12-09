@@ -496,6 +496,8 @@
       "백그라운드 집중 시간이 기록되었어요!": "Background study time saved!",
       "휴식 시간이 끝났어요. 다음 집중을 시작해요!": "Break finished. Time for the next focus round!",
       "심호흡 세션": "Breathing session",
+      "들이마시세요.": "Breathe in.",
+      "내쉬세요.": "Breathe out.",
       "집중 흐름을 놓치지 않도록": "Stay on track without",
       "알림을 켜둘까요?": "missing a finish",
       "앱을 닫거나 다른 화면을 보는 동안에도 타이머가 멈추지 않고 제때 알려드릴 수 있어요.": "Even when you switch apps or lock your screen, STILL keeps track and notifies you right on time.",
@@ -547,6 +549,8 @@
       "백그라운드 집중 시간이 기록되었어요!": "バックグラウンド中の集中時間を記録しました！",
       "휴식 시간이 끝났어요. 다음 집중을 시작해요!": "休憩が終了しました。次の集中を始めましょう！",
       "심호흡 세션": "深呼吸セッション",
+      "들이마시세요.": "息を吸ってください。",
+      "내쉬세요.": "息を吐いてください。",
       "집중 흐름을 놓치지 않도록": "集中が切れないように",
       "알림을 켜둘까요?": "通知をオンにしますか？",
       "앱을 닫거나 다른 화면을 보는 동안에도 타이머가 멈추지 않고 제때 알려드릴 수 있어요.": "アプリを閉じたり画面を切り替えたりしても、タイマーの進行や終了を逃さずお知らせできます。",
@@ -598,6 +602,8 @@
       "백그라운드 집중 시간이 기록되었어요!": "已保存后台专注时长！",
       "휴식 시간이 끝났어요. 다음 집중을 시작해요!": "休息结束，准备开始下一轮专注！",
       "심호흡 세션": "深呼吸专注",
+      "들이마시세요.": "请深吸气。",
+      "내쉬세요.": "请慢慢呼气。",
       "집중 흐름을 놓치지 않도록": "不错过每一次专注",
       "알림을 켜둘까요?": "开启完成提醒吗？",
       "앱을 닫거나 다른 화면을 보는 동안에도 타이머가 멈추지 않고 제때 알려드릴 수 있어요.": "即使切换应用或关闭屏幕，STILL 也能帮你盯住计时并在结束时准时提醒。",
@@ -996,6 +1002,38 @@
     if (breathingStartedAt !== null) return true;
     return immersionEnabled && timerInterval !== null;
   }
+  function syncImmersedSubjectLabel() {
+    const labelEl = $("immersedSubjectLabel");
+    if (!labelEl) return;
+    const isBreak = mode === "pomodoro" && pomodoroPhase === "break";
+    const isBreathing = breathingStartedAt !== null || breathingPaused;
+    if (isBreak || isBreathing) {
+      labelEl.hidden = true;
+      labelEl.textContent = "";
+      return;
+    }
+    const subject = state.subjects.find(s => s.id === (sessionSubjectId || selectedSubjectId));
+    labelEl.textContent = getSubjectDisplayName(subject);
+    labelEl.hidden = false;
+  }
+  function syncBreathingTitlePosition() {
+    const titleEl = $("breathingTitle");
+    if (!titleEl) return;
+    const isBreathing = breathingStartedAt !== null || breathingPaused;
+    if (!isBreathing || isWideSplitViewport()) {
+      titleEl.style.top = "";
+      return;
+    }
+    const appShell = document.querySelector(".app-shell");
+    const safeTop = appShell ? (parseFloat(getComputedStyle(appShell).paddingTop) || 14) : 14;
+    const moonRect = document.querySelector("#moonStage .moon-orbit")?.getBoundingClientRect();
+    if (!moonRect || moonRect.top <= safeTop) {
+      titleEl.style.top = "";
+      return;
+    }
+    const midY = safeTop + (moonRect.top - safeTop) / 2;
+    titleEl.style.top = `${Math.round(midY)}px`;
+  }
   function setImmersed(active) {
     const engaged = Boolean(active && canImmerseNow());
     if (engaged && !document.body.classList.contains("is-immersed")) {
@@ -1004,6 +1042,10 @@
     document.body.classList.toggle("is-immersed", engaged);
     const hint = $("immersionHint");
     if (hint) hint.setAttribute("aria-hidden", String(!engaged));
+    syncImmersedSubjectLabel();
+    if (engaged && (breathingStartedAt !== null || breathingPaused)) {
+      syncBreathingTitlePosition();
+    }
   }
   function cancelImmersion() {
     if (immersionIdleTimer !== null) {
@@ -2280,6 +2322,7 @@
     select.disabled = false;
     $("addSubjectBtn").disabled = false;
     requestAnimationFrame(() => syncChipRowFade(choices));
+    syncImmersedSubjectLabel();
     if (typeof window.stillUpdateFocusFit === "function") requestAnimationFrame(window.stillUpdateFocusFit);
   }
   function renderSubjectRecords(keys = getRecordsPeriodInfo().keys) {
@@ -2404,8 +2447,12 @@
     breathingMessageTimeout = null;
     $("moonStage").classList.remove("breathing-active");
     $("timerDisplay").classList.remove("breathing-countdown");
-    if ($("breathingTitle")) $("breathingTitle").hidden = true;
+    if ($("breathingTitle")) {
+      $("breathingTitle").hidden = true;
+      $("breathingTitle").style.top = "";
+    }
     $("breathMessage").hidden = true;
+    syncImmersedSubjectLabel();
     $("startText").textContent = translateText(
       mode === "stopwatch"
         ? "스톱워치 시작"
@@ -2719,6 +2766,7 @@
     const focusCard = $("focusCard");
     if (focusCard) focusCard.classList.toggle("is-break", isBreak);
     document.body.classList.toggle("pomodoro-break", isBreak);
+    syncImmersedSubjectLabel();
   }
 
   function advancePomodoroToNextFocus(natural = true) {
@@ -2891,6 +2939,9 @@
     const phaseRemaining = Math.max(1, Math.ceil(((inhale ? 4000 : 6000) - phaseElapsed) / 1000));
     $("timerDisplay").textContent = `0${phaseRemaining}`;
     $("timerDisplay").classList.add("breathing-countdown");
+    if ($("breathingTitle")) {
+      $("breathingTitle").textContent = translateText(inhale ? "들이마시세요." : "내쉬세요.");
+    }
     $("breathMessage").textContent = `${cycle + 1} / 3 · ${translateText(inhale ? "천천히 4초 동안 숨을 들이마셔 보세요." : "부드럽게 6초 동안 숨을 내쉬어 보세요.")}`;
     document.title = `${phaseRemaining}${translateText("초")} · ${translateText(inhale ? "들이마시기" : "내쉬기")} · still.`;
   }
@@ -2914,6 +2965,8 @@
     startBreathingAnimation();
     breathingInterval = setInterval(updateBreathing, 100);
     scheduleImmersion(true);
+    syncBreathingTitlePosition();
+    requestAnimationFrame(syncBreathingTitlePosition);
     updateStatus("편안한 속도로 호흡해 보세요.");
   }
   function startTimer() {
@@ -2938,7 +2991,6 @@
       remainingSeconds = selectedMinutes * 60;
       syncPomodoroPhaseUi();
       clearActiveSessionSnapshot();
-      markNotifPrePromptHandled(false);
       syncBackgroundNotifications(false);
       lastMoonCaption = "";
       updateTimerDisplay(); updateStatus("휴식을 멈추고 준비 상태로 돌아왔어요");
@@ -2962,7 +3014,6 @@
         stopwatchBaseSeconds = 0; stopwatchLaps = []; renderStopwatchLaps();
       }
       clearActiveSessionSnapshot();
-      markNotifPrePromptHandled(false);
       syncBackgroundNotifications(false);
       lastMoonCaption = "";
       updateTimerDisplay(); updateStopwatchLapUi(); updateStatus("세션을 종료했어요");
@@ -4051,6 +4102,7 @@
     if (isWideSplitViewport()) {
       document.body.classList.remove("focus-compact");
       syncAllChipRowFades();
+      syncBreathingTitlePosition();
       if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
       return;
     }
@@ -4060,6 +4112,7 @@
       document.body.classList.add("focus-compact");
     }
     syncAllChipRowFades();
+    syncBreathingTitlePosition();
     if (typeof window.stillSyncIntroMoon === "function") window.stillSyncIntroMoon();
   }
   ["subjectChoices", "durationRow", "pomodoroRow", "stopwatchLapRow"].forEach(id => {

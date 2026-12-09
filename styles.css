@@ -426,14 +426,50 @@ body:not([data-active-screen="focus"]) .topbar .premium-chip{
   white-space:pre-line;
   overflow:hidden;
 }
+.immersed-subject-label{
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 16px);
+  transform:translateX(-50%);
+  margin:0;
+  max-width:min(82vw, 320px);
+  font-size:clamp(19px, 4.9vw, 25px);
+  font-weight:750;
+  letter-spacing:-0.4px;
+  line-height:1.2;
+  color:var(--theme-accent);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .6s ease;
+}
+body.is-immersed #moonStage:not(.breathing-active) .immersed-subject-label:not([hidden]){
+  opacity:0.96;
+}
 .breathing-session-title{
-  margin:0 auto -4px;
+  position:fixed;
+  left:50%;
+  top:120px;
+  transform:translate(-50%,-50%);
+  width:max-content;
+  max-width:calc(100% - 40px);
+  margin:0;
   font-size:clamp(26px, 7.2vw, 38px);
   font-weight:750;
   letter-spacing:-0.9px;
   line-height:1.15;
-  color:var(--theme-text);
+  color:var(--theme-accent);
   text-align:center;
+  opacity:0;
+  pointer-events:none;
+  z-index:25;
+  transition:opacity .35s ease;
+}
+body.is-immersed .focus-card .breathing-session-title:not([hidden]){
+  opacity:1;
 }
 .breathing-session-title[hidden]{
   display:none!important;
@@ -742,6 +778,10 @@ body.focus-compact .focus-card .timer-display.is-hours{
   font-size:clamp(39px,10.5vw,53px);
   letter-spacing:-2px;
 }
+body.focus-compact .focus-card .immersed-subject-label{
+  bottom:calc(100% + 10px);
+  font-size:clamp(16px, 4.3vw, 20px);
+}
 body.focus-compact .focus-card .breathing-session-title{
   font-size:clamp(21px, 5.6vw, 28px);
 }
@@ -1019,9 +1059,22 @@ body.focus-compact .subject-add-round span[aria-hidden="true"]{
   .focus-card .moon-orbit {
     width: clamp(234px, 34dvh, 326px);
   }
+  .focus-card .immersed-subject-label {
+    bottom: calc(100% + 16px);
+    font-size: clamp(20px, 2.5vw, 28px);
+  }
   .focus-card .breathing-session-title {
+    position: static;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: auto;
+    max-width: 100%;
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
     font-size: clamp(28px, 3.6vw, 40px);
-    margin: 0 auto clamp(10px, 2dvh, 18px);
+    margin: 0 auto;
   }
   .focus-card .moon-caption {
     margin: 10px auto 0;
@@ -1342,9 +1395,13 @@ body.focus-compact .subject-add-round span[aria-hidden="true"]{
   .focus-card .moon-orbit {
     width: clamp(146px, 41dvh, 210px);
   }
+  .focus-card .immersed-subject-label {
+    bottom: calc(100% + 8px);
+    font-size: clamp(15px, 4.2dvh, 20px);
+  }
   .focus-card .breathing-session-title {
     font-size: clamp(20px, 5.4dvh, 26px);
-    margin: 0 auto 6px;
+    margin: 0 auto;
   }
   .focus-card .moon-caption {
     margin: 3px auto 0;
