@@ -7,7 +7,7 @@
   <meta name="description" content="집중 타이머와 앰비언트 사운드를 한 곳에서.">
   <title>Still — 집중 사운드</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=20261212k">
+  <link rel="stylesheet" href="styles.css?v=20261212l">
 </head>
 <body data-theme="sand" data-active-screen="focus">
   <section id="introScreen" class="intro-screen" aria-label="시작 화면">
@@ -117,6 +117,11 @@
           <p id="breathMessage" class="breath-message" hidden></p>
         </div>
         <div id="timerDisplay" class="timer-display" role="timer" aria-live="off">25:00</div>
+        <div id="inlineTimerEditor" class="timer-display timer-inline-editor" hidden>
+          <input id="inlineTimerMin" class="timer-inline-input timer-inline-min" type="text" inputmode="numeric" maxlength="3" aria-label="시간(분)">
+          <span class="timer-inline-colon" aria-hidden="true">:</span>
+          <input id="inlineTimerSec" class="timer-inline-input timer-inline-sec" type="text" inputmode="numeric" maxlength="2" aria-label="시간(초)">
+        </div>
         <div class="timer-controls">
           <button id="resetBtn" class="icon-btn" type="button" aria-label="시간 초기화">↺</button>
           <button id="startBtn" class="start-btn" type="button"><span id="startIcon">▶</span> <span id="startText">집중 시작</span></button>
@@ -130,9 +135,13 @@
             </div>
             <form id="customDurationForm" class="custom-duration-form" hidden>
               <input id="presetNameInput" type="text" maxlength="20" placeholder="버튼 이름 (미입력 시 시간 표시)" aria-label="버튼 이름 (미입력 시 시간 표시)">
-              <input id="presetMinutesInput" type="number" min="1" max="600" placeholder="분" aria-label="시간(분)" required>
-              <select id="presetMinutesSelect" class="preset-minutes-select is-placeholder" aria-label="시간(분)" hidden></select>
-              <button class="subject-add-btn" type="submit">버튼 만들기</button>
+              <div class="custom-duration-time-row">
+                <input id="presetMinutesInput" type="number" min="0" max="600" inputmode="numeric" placeholder="분" aria-label="시간(분)">
+                <input id="presetSecondsInput" type="number" min="0" max="59" inputmode="numeric" placeholder="초" aria-label="시간(초)">
+                <select id="presetMinutesSelect" class="preset-minutes-select is-placeholder" aria-label="시간(분)" hidden></select>
+                <select id="presetSecondsSelect" class="preset-seconds-select is-placeholder" aria-label="시간(초)" hidden></select>
+                <button class="subject-add-btn" type="submit">버튼 만들기</button>
+              </div>
             </form>
           </div>
           <div id="pomodoroWrap" class="pomodoro-wrap is-hidden" aria-hidden="true">
@@ -343,8 +352,29 @@
       <button id="notifLaterBtn" class="dialog-secondary-btn full-width" type="button">나중에</button>
     </div>
   </dialog>
+  <dialog id="timerEditDialog" class="premium-dialog timer-edit-dialog" tabindex="-1">
+    <button id="closeTimerEditBtn" class="dialog-close" type="button" aria-label="닫기">×</button>
+    <p class="eyebrow">TIMER</p>
+    <h2>타이머 시간 설정</h2>
+    <p class="dialog-copy">원하는 분과 초를 선택하면 타이머에 바로 적용돼요.</p>
+    <div class="timer-wheel-pair">
+      <label class="timer-wheel-field">
+        <span class="timer-wheel-label">분</span>
+        <select id="timerEditMinutesSelect" class="timer-wheel-select" aria-label="시간(분)"></select>
+      </label>
+      <span class="timer-wheel-colon" aria-hidden="true">:</span>
+      <label class="timer-wheel-field">
+        <span class="timer-wheel-label">초</span>
+        <select id="timerEditSecondsSelect" class="timer-wheel-select" aria-label="시간(초)"></select>
+      </label>
+    </div>
+    <div class="dialog-actions">
+      <button id="timerEditApplyBtn" class="start-btn full-width" type="button">적용하기</button>
+      <button id="timerEditCancelBtn" class="dialog-secondary-btn full-width" type="button">취소</button>
+    </div>
+  </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261212k"></script>
-  <script src="footprint.js?v=20261212k"></script>
+  <script src="app.js?v=20261212l"></script>
+  <script src="footprint.js?v=20261212l"></script>
 </body>
 </html>

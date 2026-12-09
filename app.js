@@ -507,7 +507,14 @@
       "알림 허용하기": "Allow notifications",
       "나중에": "Not now",
       "알림을 허용했어요. 타이머가 끝나면 바로 알려드릴게요.": "Notifications enabled. We'll alert you when your session ends.",
-      "알림이 허용되지 않았어요. 기기나 브라우저 설정에서 언제든 켤 수 있어요.": "Notifications weren't allowed. You can enable them anytime in Settings."
+      "알림이 허용되지 않았어요. 기기나 브라우저 설정에서 언제든 켤 수 있어요.": "Notifications weren't allowed. You can enable them anytime in Settings.",
+      "취소": "Cancel",
+      "타이머 시간 설정": "Set timer duration",
+      "원하는 분과 초를 선택하면 타이머에 바로 적용돼요.": "Choose minutes and seconds to apply right away.",
+      "적용하기": "Apply",
+      "1초~600분 사이의 시간을 입력해 주세요.": "Enter a duration between 1 sec and 600 min.",
+      "타이머 시간 직접 설정": "Edit timer duration",
+      "시간(초)": "Seconds"
     },
     ja: {
       "학습 리포트": "学習レポート",
@@ -560,7 +567,14 @@
       "알림 허용하기": "通知を許可する",
       "나중에": "あとで",
       "알림을 허용했어요. 타이머가 끝나면 바로 알려드릴게요.": "通知を許可しました。タイマー終了時にお知らせします。",
-      "알림이 허용되지 않았어요. 기기나 브라우저 설정에서 언제든 켤 수 있어요.": "通知は許可されませんでした。端末やブラウザの設定からいつでも変更できます。"
+      "알림이 허용되지 않았어요. 기기나 브라우저 설정에서 언제든 켤 수 있어요.": "通知は許可されませんでした。端末やブラウザの設定からいつでも変更できます。",
+      "취소": "キャンセル",
+      "타이머 시간 설정": "タイマー時間を設定",
+      "원하는 분과 초를 선택하면 타이머에 바로 적용돼요.": "分と秒を選ぶとタイマーにすぐ反映されます。",
+      "적용하기": "適用する",
+      "1초~600분 사이의 시간을 입력해 주세요.": "1秒〜600分の間で入力してください。",
+      "타이머 시간 직접 설정": "タイマー時間を直接設定",
+      "시간(초)": "秒"
     },
     zh: {
       "학습 리포트": "学习报告",
@@ -613,7 +627,14 @@
       "알림 허용하기": "允许通知",
       "나중에": "稍后再说",
       "알림을 허용했어요. 타이머가 끝나면 바로 알려드릴게요.": "已允许通知，计时结束时会准时提醒你。",
-      "알림이 허용되지 않았어요. 기기나 브라우저 설정에서 언제든 켤 수 있어요.": "未开启通知权限，可随时在设备或浏览器设置中打开。"
+      "알림이 허용되지 않았어요. 기기나 브라우저 설정에서 언제든 켤 수 있어요.": "未开启通知权限，可随时在设备或浏览器设置中打开。",
+      "취소": "取消",
+      "타이머 시간 설정": "设置计时时长",
+      "원하는 분과 초를 선택하면 타이머에 바로 적용돼요.": "选择分钟和秒数后将立即应用到计时器。",
+      "적용하기": "应用",
+      "1초~600분 사이의 시간을 입력해 주세요.": "请输入 1 秒至 600 分钟之间的时长。",
+      "타이머 시간 직접 설정": "自定义计时时长",
+      "시간(초)": "秒"
     }
   };
   Object.assign(translations, dynamicCopy.en, completeTranslations.en, pomodoroImmersionTranslations.en, recordsRedesignTranslations.en);
@@ -711,7 +732,7 @@
     return `${label} 선택됨`;
   }
   function formatPresetSessionStatus() {
-    const label = selectedPresetCustomName || formatDurationLabel(selectedMinutes);
+    const label = selectedPresetCustomName || formatDurationLabelSeconds(selectedTotalSeconds);
     return `${label} ${translateText("집중 세션")}`;
   }
   function applyLanguage(lang, persist=true) {
@@ -727,7 +748,7 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(node => {
-      if(node.parentElement?.closest(".brand-mark, h1, .intro-title, #introGreeting, #introMakerCredit, script, style, [data-ko][data-en], #subjectChoices, #durationRow, #pomodoroRow, #presetMinutesSelect, #stopwatchLapRow, #subjectRecords, #timelineLegend, #recordsChartBody, #todayLabel, #recordsChartReadout, #todayMinutes, #sessionCount, #streakCount, #recordsSubjectMeta, #footprintPhotoName, #footprintSettingsSummary")) return;
+      if(node.parentElement?.closest(".brand-mark, h1, .intro-title, #introGreeting, #introMakerCredit, script, style, [data-ko][data-en], #subjectChoices, #durationRow, #pomodoroRow, #presetMinutesSelect, #presetSecondsSelect, #timerEditMinutesSelect, #timerEditSecondsSelect, #immersedSubjectLabel, #stopwatchLapRow, #subjectRecords, #timelineLegend, #recordsChartBody, #todayLabel, #recordsChartReadout, #todayMinutes, #sessionCount, #streakCount, #recordsSubjectMeta, #footprintPhotoName, #footprintSettingsSummary")) return;
       if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
       const source = originalTextNodes.get(node), trimmed = source.trim();
       if (!trimmed) return;
@@ -744,7 +765,8 @@
     const clearDurationBtn = $("clearDurationBtn");
     if (clearDurationBtn) clearDurationBtn.textContent = translateText("시간 초기화");
     updateDurationTotal();
-    if (typeof renderPresetMinutesSelectOptions === "function") renderPresetMinutesSelectOptions();
+    if (typeof renderPresetDurationSelectOptions === "function") renderPresetDurationSelectOptions();
+    if (typeof renderTimerEditSelectOptions === "function") renderTimerEditSelectOptions();
     if (typeof syncModeDurationVisibility === "function") syncModeDurationVisibility();
     if ($("sessionLabel")) $("sessionLabel").textContent = translateText(mode === "stopwatch" ? "스톱워치" : mode === "pomodoro" ? "포모도로" : "집중 세션");
     if ($("startText")) {
@@ -837,32 +859,57 @@
   let state = loadState();
   let mode = "timer";
   let selectedMinutes = 0;
+  let selectedTotalSeconds = 0;
   let selectedPresetLabel = "0분";
   let selectedPresetCustomName = "";
+  function setSelectedTargetSeconds(seconds) {
+    selectedTotalSeconds = Math.max(0, Math.min(36000, Math.round(Number(seconds) || 0)));
+    selectedMinutes = selectedTotalSeconds / 60;
+    return selectedTotalSeconds;
+  }
+  function getPresetSeconds(item) {
+    if (!item || typeof item !== "object") return 0;
+    if (item.seconds !== undefined && item.seconds !== null) {
+      return Math.round(Number(item.seconds));
+    }
+    if (item.minutes !== undefined && item.minutes !== null) {
+      return Math.round(Number(item.minutes) * 60);
+    }
+    return 0;
+  }
+  function formatPresetAutoName(totalSeconds) {
+    const clean = Math.max(0, Math.round(Number(totalSeconds) || 0));
+    if (clean <= 0) return "0분";
+    const mins = Math.floor(clean / 60);
+    const secs = clean % 60;
+    if (mins > 0 && secs > 0) return `${mins}분 ${secs}초`;
+    if (mins > 0) return `${mins}분`;
+    return `${secs}초`;
+  }
   function normalizeDurationPresets(list) {
     if (!Array.isArray(list)) return [];
     const seen = new Set();
     const cleaned = [];
     list.forEach(item => {
       if (!item || typeof item.name !== "string") return;
-      const mins = Number(item.minutes);
-      if (!Number.isInteger(mins) || mins < 1 || mins > 600) return;
-      const name = item.name.trim() || `${mins}분`;
-      const key = `${mins}::${name}`;
+      const secs = getPresetSeconds(item);
+      if (!Number.isInteger(secs) || secs < 1 || secs > 36000) return;
+      const name = item.name.trim() || formatPresetAutoName(secs);
+      const key = `${secs}::${name}`;
       if (seen.has(key)) return;
       seen.add(key);
-      cleaned.push({ name, minutes: mins });
+      cleaned.push({ name, seconds: secs });
     });
     return cleaned.sort((a, b) => {
-      if (a.minutes !== b.minutes) return a.minutes - b.minutes;
-      const aUnnamed = a.name === `${a.minutes}분`;
-      const bUnnamed = b.name === `${b.minutes}분`;
+      if (a.seconds !== b.seconds) return a.seconds - b.seconds;
+      const aUnnamed = a.name === formatPresetAutoName(a.seconds);
+      const bUnnamed = b.name === formatPresetAutoName(b.seconds);
       if (aUnnamed !== bUnnamed) return aUnnamed ? -1 : 1;
       return a.name.localeCompare(b.name, "ko");
     });
   }
   function defaultDurationPresets() {
-    return DEFAULT_PRESET_MINUTES.map(minutes => ({ name: `${minutes}분`, minutes }));
+    return DEFAULT_PRESET_MINUTES.map(minutes => ({ name: `${minutes}분`, seconds: minutes * 60 }));
   }
   function loadLegacyOrDefaultPresets() {
     try {
@@ -1290,6 +1337,7 @@
         sessionSubjectId: sessionSubjectId || selectedSubjectId,
         selectedSubjectId,
         selectedMinutes,
+        selectedTotalSeconds,
         selectedPresetLabel,
         selectedPresetCustomName,
         remainingSeconds,
@@ -1331,7 +1379,7 @@
     return totalCreditedSec;
   }
   const modeStates = {
-    timer: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: 0, timerMinutes: 0 },
+    timer: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: 0, timerMinutes: 0, timerSeconds: 0 },
     pomodoro: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: pomodoroConfig.focusMinutes * 60, pomodoroPhase: "focus", pomodoroRound: 1 },
     stopwatch: { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: 0 }
   };
@@ -1344,6 +1392,7 @@
       stopwatchLaps: [...stopwatchLaps],
       remainingSeconds,
       timerMinutes: selectedMinutes,
+      timerSeconds: selectedTotalSeconds,
       pomodoroPhase,
       pomodoroRound
     };
@@ -1359,7 +1408,7 @@
       pomodoroPhase = saved.pomodoroPhase === "break" ? "break" : "focus";
       pomodoroRound = Math.max(1, Number(saved.pomodoroRound || 1));
       const targetMins = pomodoroPhase === "break" ? pomodoroConfig.breakMinutes : pomodoroConfig.focusMinutes;
-      selectedMinutes = targetMins;
+      setSelectedTargetSeconds(targetMins * 60);
       remainingSeconds = (saved.sessionActive || pomodoroPhase === "break" || Number(saved.remainingSeconds) > 0)
         ? Math.max(0, Number(saved.remainingSeconds))
         : targetMins * 60;
@@ -1369,8 +1418,9 @@
     } else if (targetMode === "timer") {
       pomodoroPhase = "focus";
       syncDurationForSelectedSubject();
-      if (saved.sessionActive && Number(saved.timerMinutes) > 0) {
-        selectedMinutes = Number(saved.timerMinutes);
+      const savedTimerSecs = Number(saved.timerSeconds ?? Number(saved.timerMinutes || 0) * 60);
+      if (saved.sessionActive && savedTimerSecs > 0) {
+        setSelectedTargetSeconds(savedTimerSecs);
         remainingSeconds = Math.max(0, Number(saved.remainingSeconds || 0));
       }
     }
@@ -1538,7 +1588,7 @@
       if (pomodoroPhase === "break") return 0;
       return Math.max(0, pomodoroConfig.focusMinutes * 60 - remainingSeconds);
     }
-    if (mode === "timer") return Math.max(0, selectedMinutes * 60 - remainingSeconds);
+    if (mode === "timer") return Math.max(0, selectedTotalSeconds - remainingSeconds);
     if (stopwatchStartedAt !== null) return stopwatchBaseSeconds + Math.floor((Date.now() - stopwatchStartedAt) / 1000);
     return stopwatchBaseSeconds;
   }
@@ -1679,7 +1729,7 @@
       return pomodoroPhase === "break" ? ratio : 1 - ratio;
     }
     if (mode === "timer") {
-      const totalMs = Math.max(1, selectedMinutes * 60000);
+      const totalMs = Math.max(1, selectedTotalSeconds * 1000);
       const remainingMs = endAt !== null ? Math.max(0, endAt - Date.now()) : remainingSeconds * 1000;
       return 1 - Math.min(1, remainingMs / totalMs);
     }
@@ -1701,18 +1751,22 @@
     if (visualFrame !== null) cancelAnimationFrame(visualFrame);
     visualFrame = null;
   }
+  function canEditTimerDirectly() {
+    return mode === "timer" && timerInterval === null && !sessionActive && breathingStartedAt === null && !breathingPaused;
+  }
   function updateTimerDisplay() {
     let shown;
+    const displayEl = $("timerDisplay");
     if (mode === "timer" || mode === "pomodoro") {
       remainingSeconds = Math.max(0, remainingSeconds);
       shown = remainingSeconds;
       const mins = Math.floor(shown / 60), secs = shown % 60;
-      $("timerDisplay").classList.remove("is-hours");
-      $("timerDisplay").classList.toggle("is-wide", mins >= 100);
-      $("timerDisplay").textContent = `${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
+      displayEl.classList.remove("is-hours");
+      displayEl.classList.toggle("is-wide", mins >= 100);
+      displayEl.textContent = `${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
       const totalSecs = mode === "pomodoro"
         ? (pomodoroPhase === "break" ? pomodoroConfig.breakMinutes : pomodoroConfig.focusMinutes) * 60
-        : selectedMinutes * 60;
+        : selectedTotalSeconds;
       const isIdle = !sessionActive && timerInterval === null && breathingStartedAt === null && !breathingPaused && !(mode === "pomodoro" && pomodoroPhase === "break");
       const progress = isIdle
         ? 1
@@ -1723,12 +1777,23 @@
     } else {
       shown = currentElapsedSeconds();
       const hours = Math.floor(shown / 3600), mins = Math.floor((shown % 3600) / 60), secs = shown % 60;
-      $("timerDisplay").classList.remove("is-wide");
-      $("timerDisplay").classList.toggle("is-hours", hours > 0);
-      $("timerDisplay").textContent = hours > 0 ? `${String(hours).padStart(2,"0")}:${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}` : `${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
+      displayEl.classList.remove("is-wide");
+      displayEl.classList.toggle("is-hours", hours > 0);
+      displayEl.textContent = hours > 0 ? `${String(hours).padStart(2,"0")}:${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}` : `${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
       updateMoon(!sessionActive && timerInterval === null && breathingStartedAt === null && !breathingPaused ? 1 : (shown % 3600) / 3600);
     }
-    document.title = `${$("timerDisplay").textContent} · still.`;
+    const editable = canEditTimerDirectly();
+    displayEl.classList.toggle("is-editable", editable);
+    if (editable) {
+      displayEl.setAttribute("role", "button");
+      displayEl.setAttribute("tabindex", "0");
+      displayEl.setAttribute("aria-label", translateText("타이머 시간 직접 설정"));
+    } else {
+      displayEl.setAttribute("role", "timer");
+      displayEl.removeAttribute("tabindex");
+      displayEl.removeAttribute("aria-label");
+    }
+    document.title = `${displayEl.textContent} · still.`;
   }
   let lastStatusText = "집중할 준비가 됐어요";
   let lastStatusFormatter = () => translateText("집중할 준비가 됐어요");
@@ -2483,6 +2548,7 @@
     saveActiveSessionSnapshot();
   }
   function resetTimer() {
+    if (typeof closeInlineTimerEditor === "function") closeInlineTimerEditor(false);
     if (breathingStartedAt !== null || breathingPaused) stopBreathing();
     if (timerInterval !== null) { tick(); stopClockOnly(); }
     cancelImmersion();
@@ -2491,11 +2557,11 @@
       pomodoroPhase = "focus";
       pomodoroRound = 1;
       pomodoroSoundPausedForBreak = false;
-      selectedMinutes = pomodoroConfig.focusMinutes;
-      remainingSeconds = selectedMinutes * 60;
+      setSelectedTargetSeconds(pomodoroConfig.focusMinutes * 60);
+      remainingSeconds = selectedTotalSeconds;
       syncPomodoroPhaseUi();
     } else if (mode === "timer") {
-      remainingSeconds = selectedMinutes * 60;
+      remainingSeconds = selectedTotalSeconds;
     } else {
       stopwatchBaseSeconds = 0;
       stopwatchLaps = [];
@@ -2775,8 +2841,8 @@
     playPomodoroChime("focus");
     pomodoroRound += 1;
     pomodoroPhase = "focus";
-    selectedMinutes = pomodoroConfig.focusMinutes;
-    remainingSeconds = selectedMinutes * 60;
+    setSelectedTargetSeconds(pomodoroConfig.focusMinutes * 60);
+    remainingSeconds = selectedTotalSeconds;
     syncPomodoroPhaseUi();
     lastMoonCaption = "";
     sessionActive = true;
@@ -2815,8 +2881,8 @@
           notifyWebIfHidden(false);
           pomodoroRound = 1;
           pomodoroPhase = "focus";
-          selectedMinutes = pomodoroConfig.focusMinutes;
-          remainingSeconds = selectedMinutes * 60;
+          setSelectedTargetSeconds(pomodoroConfig.focusMinutes * 60);
+          remainingSeconds = selectedTotalSeconds;
           syncPomodoroPhaseUi();
           lastMoonCaption = "";
           updateTimerDisplay();
@@ -2832,8 +2898,8 @@
         playPomodoroChime("break");
         notifyWebIfHidden(false);
         pomodoroPhase = "break";
-        selectedMinutes = pomodoroConfig.breakMinutes;
-        remainingSeconds = selectedMinutes * 60;
+        setSelectedTargetSeconds(pomodoroConfig.breakMinutes * 60);
+        remainingSeconds = selectedTotalSeconds;
         endAt = Date.now() + remainingSeconds * 1000;
         $("startText").textContent = translateText("일시정지");
         $("startIcon").textContent = "Ⅱ";
@@ -2885,8 +2951,8 @@
     lastMoonCaption = "";
     if (mode === "pomodoro" && pomodoroPhase === "break") {
       sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0;
-      selectedMinutes = pomodoroConfig.breakMinutes;
-      if (remainingSeconds <= 0) remainingSeconds = selectedMinutes * 60;
+      setSelectedTargetSeconds(pomodoroConfig.breakMinutes * 60);
+      if (remainingSeconds <= 0) remainingSeconds = selectedTotalSeconds;
       endAt = Date.now() + remainingSeconds * 1000;
       $("startText").textContent = translateText("일시정지"); $("startIcon").textContent = "Ⅱ";
       $("subjectSelect").disabled = false;
@@ -2903,12 +2969,12 @@
     if (!sessionActive) { sessionActive = true; sessionSubjectId = selectedSubjectId; lastTrackedElapsed = currentElapsedSeconds(); sessionLedger = []; }
     else lastTrackedElapsed = currentElapsedSeconds();
     if (mode === "pomodoro") {
-      selectedMinutes = pomodoroConfig.focusMinutes;
-      if (remainingSeconds <= 0) remainingSeconds = selectedMinutes * 60;
+      setSelectedTargetSeconds(pomodoroConfig.focusMinutes * 60);
+      if (remainingSeconds <= 0) remainingSeconds = selectedTotalSeconds;
       endAt = Date.now() + remainingSeconds * 1000;
       syncPomodoroPhaseUi();
     } else if (mode === "timer") {
-      if (remainingSeconds <= 0) remainingSeconds = selectedMinutes * 60;
+      if (remainingSeconds <= 0) remainingSeconds = selectedTotalSeconds;
       endAt = Date.now() + remainingSeconds * 1000;
     } else stopwatchStartedAt = Date.now();
     $("startText").textContent = translateText("일시정지"); $("startIcon").textContent = "Ⅱ";
@@ -2946,9 +3012,10 @@
     document.title = `${phaseRemaining}${translateText("초")} · ${translateText(inhale ? "들이마시기" : "내쉬기")} · still.`;
   }
   function startBreathingMode() {
+    if (typeof closeInlineTimerEditor === "function") closeInlineTimerEditor(false);
     const canBreathe = mode === "timer" || (mode === "pomodoro" && pomodoroPhase === "focus");
     if (!canBreathe || timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) return;
-    if (mode === "timer" && selectedMinutes <= 0) { showToast(translateText("먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요.")); return; }
+    if (mode === "timer" && selectedTotalSeconds <= 0) { showToast(translateText("먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요.")); return; }
     lastMoonCaption = "";
     breathingElapsedMs = 0;
     breathingPaused = false;
@@ -2977,7 +3044,7 @@
       stopClockOnly(); updateTimerDisplay(); if (mode === "stopwatch") updateStopwatchLapUi(); updateStatus("일시정지했어요");
       return;
     }
-    if (mode === "timer" && selectedMinutes <= 0) { showToast(translateText("먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요.")); return; }
+    if (mode === "timer" && selectedTotalSeconds <= 0) { showToast(translateText("먼저 시간 추가 버튼으로 집중 시간을 선택해 주세요.")); return; }
     startActualTimer();
   }
   function finishSession() {
@@ -2987,8 +3054,8 @@
       pomodoroSoundPausedForBreak = false;
       pomodoroPhase = "focus";
       pomodoroRound = 1;
-      selectedMinutes = pomodoroConfig.focusMinutes;
-      remainingSeconds = selectedMinutes * 60;
+      setSelectedTargetSeconds(pomodoroConfig.focusMinutes * 60);
+      remainingSeconds = selectedTotalSeconds;
       syncPomodoroPhaseUi();
       clearActiveSessionSnapshot();
       syncBackgroundNotifications(false);
@@ -3005,11 +3072,11 @@
       if (mode === "pomodoro") {
         pomodoroPhase = "focus";
         pomodoroRound = 1;
-        selectedMinutes = pomodoroConfig.focusMinutes;
-        remainingSeconds = selectedMinutes * 60;
+        setSelectedTargetSeconds(pomodoroConfig.focusMinutes * 60);
+        remainingSeconds = selectedTotalSeconds;
         syncPomodoroPhaseUi();
       } else if (mode === "timer") {
-        remainingSeconds = selectedMinutes * 60;
+        remainingSeconds = selectedTotalSeconds;
       } else {
         stopwatchBaseSeconds = 0; stopwatchLaps = []; renderStopwatchLaps();
       }
@@ -3026,11 +3093,11 @@
     if (mode === "pomodoro") {
       pomodoroPhase = "focus";
       pomodoroRound = 1;
-      selectedMinutes = pomodoroConfig.focusMinutes;
-      remainingSeconds = selectedMinutes * 60;
+      setSelectedTargetSeconds(pomodoroConfig.focusMinutes * 60);
+      remainingSeconds = selectedTotalSeconds;
       syncPomodoroPhaseUi();
     } else if (mode === "timer") {
-      remainingSeconds = selectedMinutes * 60;
+      remainingSeconds = selectedTotalSeconds;
     } else {
       stopwatchBaseSeconds = 0; stopwatchLaps = []; renderStopwatchLaps();
     }
@@ -3078,6 +3145,7 @@
     if (breathingStartedAt !== null || breathingPaused) { showToast(translateText("심호흡을 마치거나 건너뛴 뒤 모드를 바꿔 주세요.")); return; }
     if (timerInterval !== null) { showToast(translateText("모드를 바꾸려면 먼저 일시정지해 주세요.")); return; }
     if (nextMode === mode) return;
+    if (typeof closeInlineTimerEditor === "function") closeInlineTimerEditor(true);
     saveCurrentModeState();
     mode = nextMode;
     restoreModeState(mode);
@@ -3753,15 +3821,24 @@
   });
   bindButtonHaptic($("stopwatchLapBtn"), () => mode === "stopwatch" && canRecordStopwatchLap(), "LIGHT");
   $("stopwatchLapBtn")?.addEventListener("click", recordStopwatchLap);
-  function formatDurationLabel(minutes) {
-    const hours = Math.floor(minutes / 60), mins = minutes % 60;
+  function formatDurationLabelSeconds(totalSeconds) {
+    const clean = Math.max(0, Math.round(Number(totalSeconds) || 0));
+    const hours = Math.floor(clean / 3600);
+    const mins = Math.floor((clean % 3600) / 60);
+    const secs = clean % 60;
     const hUnit = currentLanguage === "en" ? " h" : translateText("시간");
     const mUnit = currentLanguage === "en" ? " min" : translateText("분");
-    return hours ? `${hours}${hUnit}${mins ? ` ${mins}${mUnit}` : ""}` : `${mins}${mUnit}`;
+    const sUnit = currentLanguage === "en" ? " s" : translateText("초");
+    if (clean <= 0) return `0${mUnit}`;
+    const parts = [];
+    if (hours) parts.push(`${hours}${hUnit}`);
+    if (mins) parts.push(`${mins}${mUnit}`);
+    if (secs) parts.push(`${secs}${sUnit}`);
+    return parts.join(" ");
   }
   function updateDurationTotal() {
     const el = $("durationTotal");
-    if (el) el.textContent = `${translateText("선택한 시간")} · ${formatDurationLabel(selectedMinutes)}`;
+    if (el) el.textContent = `${translateText("선택한 시간")} · ${formatDurationLabelSeconds(selectedTotalSeconds)}`;
   }
   function isTimerBusyForPresetSwitch() {
     if (mode === "timer") {
@@ -3774,38 +3851,60 @@
     if (!isTimerBusyForPresetSwitch()) {
       const remembered = subjectSelectedPresets[selectedSubjectId];
       const matched = remembered
-        ? presets.find(p => p.name === remembered.label && Number(p.minutes) === Number(remembered.minutes))
+        ? presets.find(p => p.name === remembered.label && getPresetSeconds(p) === Number(remembered.seconds))
         : null;
       if (matched) {
-        selectedMinutes = Number(matched.minutes);
+        const matchedSecs = getPresetSeconds(matched);
+        setSelectedTargetSeconds(matchedSecs);
         selectedPresetLabel = matched.name;
-        selectedPresetCustomName = matched.name === `${matched.minutes}분` ? "" : matched.name;
-        remainingSeconds = selectedMinutes * 60;
+        selectedPresetCustomName = matched.name === formatPresetAutoName(matchedSecs) ? "" : matched.name;
+        remainingSeconds = selectedTotalSeconds;
       } else {
-        selectedMinutes = 0;
+        setSelectedTargetSeconds(0);
         selectedPresetLabel = "0분";
         selectedPresetCustomName = "";
         remainingSeconds = 0;
       }
       if (mode === "timer") {
         updateTimerDisplay();
-        updateStatus(selectedMinutes > 0 ? () => formatPresetSessionStatus() : "집중할 준비가 됐어요");
+        updateStatus(selectedTotalSeconds > 0 ? () => formatPresetSessionStatus() : "집중할 준비가 됐어요");
       }
     }
     renderDurationPresets();
     updateDurationTotal();
   }
-  function selectDuration(minutes, label, isCustomName = false) {
+  function selectDuration(totalSeconds, label, isCustomName = false) {
     if (timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) { showToast(translateText("시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.")); return; }
-    selectedMinutes = Number(minutes);
+    if (typeof closeInlineTimerEditor === "function") closeInlineTimerEditor(false);
+    const cleanSecs = setSelectedTargetSeconds(totalSeconds);
     selectedPresetCustomName = isCustomName ? String(label || "") : "";
-    selectedPresetLabel = label || (selectedMinutes > 0 ? `${selectedMinutes}분` : "0분");
-    remainingSeconds = selectedMinutes * 60;
-    subjectSelectedPresets[selectedSubjectId] = selectedMinutes > 0
-      ? { minutes: selectedMinutes, label: selectedPresetLabel }
+    selectedPresetLabel = label || formatPresetAutoName(cleanSecs);
+    remainingSeconds = cleanSecs;
+    subjectSelectedPresets[selectedSubjectId] = cleanSecs > 0
+      ? { seconds: cleanSecs, label: selectedPresetLabel }
       : null;
-    updateDurationTotal(); updateTimerDisplay(); updateStatus(() => formatPresetSessionStatus());
-    document.querySelectorAll("#durationRow [data-preset-minutes]").forEach(button => button.classList.toggle("active", button.dataset.presetMinutes === String(selectedMinutes) && button.dataset.presetName === selectedPresetLabel));
+    updateDurationTotal(); updateTimerDisplay(); updateStatus(cleanSecs > 0 ? () => formatPresetSessionStatus() : "집중할 준비가 됐어요");
+    document.querySelectorAll("#durationRow [data-preset-seconds]").forEach(button => button.classList.toggle("active", button.dataset.presetSeconds === String(cleanSecs) && button.dataset.presetName === selectedPresetLabel));
+  }
+  function applyManualTimerSeconds(totalSeconds) {
+    if (!canEditTimerDirectly()) return;
+    const cleanSecs = setSelectedTargetSeconds(totalSeconds);
+    const autoName = formatPresetAutoName(cleanSecs);
+    selectedPresetLabel = autoName;
+    selectedPresetCustomName = "";
+    remainingSeconds = cleanSecs;
+    const matchedPreset = cleanSecs > 0
+      ? getSubjectPresets(selectedSubjectId).find(p => getPresetSeconds(p) === cleanSecs && p.name === autoName)
+      : null;
+    subjectSelectedPresets[selectedSubjectId] = cleanSecs > 0
+      ? { seconds: cleanSecs, label: selectedPresetLabel }
+      : null;
+    updateDurationTotal();
+    updateTimerDisplay();
+    updateStatus(cleanSecs > 0 ? () => formatPresetSessionStatus() : "집중할 준비가 됐어요");
+    document.querySelectorAll("#durationRow [data-preset-seconds]").forEach(button => {
+      button.classList.toggle("active", Boolean(matchedPreset) && button.dataset.presetSeconds === String(cleanSecs) && button.dataset.presetName === autoName);
+    });
   }
   function renderDurationPresets() {
     const row = $("durationRow");
@@ -3815,15 +3914,16 @@
     subjectPresetsMap[activeSubjectId] = customPresets;
     row.replaceChildren();
     customPresets.forEach((preset, index) => {
+      const presetSecs = getPresetSeconds(preset);
       const item = document.createElement("div");
       item.className = "duration-preset-item";
       const button = document.createElement("button");
       button.type = "button"; button.className = "duration-btn";
-      button.dataset.presetMinutes = String(preset.minutes); button.dataset.presetName = preset.name;
-      const isUnnamedPreset = preset.name === `${preset.minutes}분`;
-      const durationLabel = formatDurationLabel(Number(preset.minutes));
+      button.dataset.presetSeconds = String(presetSecs); button.dataset.presetName = preset.name;
+      const isUnnamedPreset = preset.name === formatPresetAutoName(presetSecs);
+      const durationLabel = formatDurationLabelSeconds(presetSecs);
       button.textContent = isUnnamedPreset ? durationLabel : `${preset.name} · ${durationLabel}`;
-      if (selectedMinutes === Number(preset.minutes) && selectedPresetLabel === preset.name) button.classList.add("active");
+      if (selectedTotalSeconds === presetSecs && selectedPresetLabel === preset.name) button.classList.add("active");
       let holdTimer = null;
       let holdTriggered = false;
       let pressX = 0;
@@ -3835,14 +3935,15 @@
         const list = getSubjectPresets(activeSubjectId);
         const removed = list[index];
         if (!removed) return;
-        const displayName = removed.name === `${removed.minutes}분` ? formatDurationLabel(Number(removed.minutes)) : removed.name;
+        const removedSecs = getPresetSeconds(removed);
+        const displayName = removed.name === formatPresetAutoName(removedSecs) ? formatDurationLabelSeconds(removedSecs) : removed.name;
         if (!window.confirm(formatDeletePresetConfirm(displayName))) return;
         list.splice(index, 1);
         subjectPresetsMap[activeSubjectId] = list;
         saveSubjectPresetsMap();
         const sessionRunning = isTimerBusyForPresetSwitch();
-        if (!sessionRunning && selectedPresetLabel === removed.name && selectedMinutes === Number(removed.minutes)) {
-          selectedMinutes = 0; selectedPresetLabel = "0분"; selectedPresetCustomName = ""; remainingSeconds = 0;
+        if (!sessionRunning && selectedPresetLabel === removed.name && selectedTotalSeconds === removedSecs) {
+          setSelectedTargetSeconds(0); selectedPresetLabel = "0분"; selectedPresetCustomName = ""; remainingSeconds = 0;
           delete subjectSelectedPresets[activeSubjectId];
           updateDurationTotal(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요");
         }
@@ -3869,7 +3970,7 @@
       button.addEventListener("contextmenu", event => event.preventDefault());
       button.addEventListener("click", event => {
         if (holdTriggered) { event.preventDefault(); event.stopPropagation(); holdTriggered = false; return; }
-        selectDuration(Number(preset.minutes), preset.name, !isUnnamedPreset);
+        selectDuration(presetSecs, preset.name, !isUnnamedPreset);
       });
       item.append(button);
       row.appendChild(item);
@@ -3877,57 +3978,207 @@
     requestAnimationFrame(() => syncChipRowFade(row));
     if (typeof window.stillUpdateFocusFit === "function") requestAnimationFrame(window.stillUpdateFocusFit);
   }
-  const isIosWheelDevice = (() => {
+  const isSystemPickerDevice = (() => {
+    const platform = getCapacitorPlatform();
+    if (platform === "ios" || platform === "android") return true;
     if (typeof navigator === "undefined") return false;
     const ua = navigator.userAgent || "";
-    if (/iPhone|iPad|iPod/i.test(ua)) return true;
+    if (/iPhone|iPad|iPod|Android/i.test(ua)) return true;
     return /Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
   })();
-  function renderPresetMinutesSelectOptions() {
-    const select = $("presetMinutesSelect");
+  function populateNumericSelect(select, max, unitKey, placeholderLabel = "") {
     if (!select) return;
     const currentValue = select.value;
-    const unit = translateText("분");
+    const unit = translateText(unitKey);
     const frag = document.createDocumentFragment();
-    const placeholder = document.createElement("option");
-    placeholder.value = "";
-    placeholder.textContent = unit;
-    frag.appendChild(placeholder);
-    for (let m = 1; m <= 600; m++) {
+    if (placeholderLabel) {
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = placeholderLabel;
+      frag.appendChild(placeholder);
+    }
+    for (let v = 0; v <= max; v++) {
       const opt = document.createElement("option");
-      opt.value = String(m);
-      opt.textContent = `${m}${unit}`;
+      opt.value = String(v);
+      opt.textContent = `${v}${unit}`;
       frag.appendChild(opt);
     }
     select.replaceChildren(frag);
-    select.value = currentValue;
-    select.classList.toggle("is-placeholder", !select.value);
+    if (currentValue !== "" && Number(currentValue) >= 0 && Number(currentValue) <= max) {
+      select.value = currentValue;
+    } else if (!placeholderLabel) {
+      select.value = "0";
+    } else {
+      select.value = "";
+    }
+    if (placeholderLabel) select.classList.toggle("is-placeholder", !select.value);
+  }
+  function renderPresetDurationSelectOptions() {
+    populateNumericSelect($("presetMinutesSelect"), 600, "분", translateText("분"));
+    populateNumericSelect($("presetSecondsSelect"), 59, "초", translateText("초"));
+  }
+  function renderTimerEditSelectOptions() {
+    populateNumericSelect($("timerEditMinutesSelect"), 600, "분");
+    populateNumericSelect($("timerEditSecondsSelect"), 59, "초");
   }
   function syncDurationInputControlMode() {
-    const numInput = $("presetMinutesInput");
-    const wheelSelect = $("presetMinutesSelect");
-    if (!numInput || !wheelSelect) return;
+    const minInput = $("presetMinutesInput");
+    const secInput = $("presetSecondsInput");
+    const minSelect = $("presetMinutesSelect");
+    const secSelect = $("presetSecondsSelect");
+    if (!minInput || !secInput || !minSelect || !secSelect) return;
     const timerControlsDisabled = mode !== "timer";
-    if (isIosWheelDevice) {
-      numInput.hidden = true;
-      numInput.required = false;
-      numInput.disabled = true;
-      wheelSelect.hidden = false;
-      wheelSelect.required = true;
-      wheelSelect.disabled = timerControlsDisabled;
+    if (isSystemPickerDevice) {
+      minInput.hidden = true; minInput.disabled = true;
+      secInput.hidden = true; secInput.disabled = true;
+      minSelect.hidden = false; minSelect.disabled = timerControlsDisabled;
+      secSelect.hidden = false; secSelect.disabled = timerControlsDisabled;
     } else {
-      wheelSelect.hidden = true;
-      wheelSelect.required = false;
-      wheelSelect.disabled = true;
-      numInput.hidden = false;
-      numInput.required = true;
-      numInput.disabled = timerControlsDisabled;
+      minSelect.hidden = true; minSelect.disabled = true;
+      secSelect.hidden = true; secSelect.disabled = true;
+      minInput.hidden = false; minInput.disabled = timerControlsDisabled;
+      secInput.hidden = false; secInput.disabled = timerControlsDisabled;
     }
   }
-  renderPresetMinutesSelectOptions();
+  renderPresetDurationSelectOptions();
+  renderTimerEditSelectOptions();
   syncDurationInputControlMode();
-  $("presetMinutesSelect")?.addEventListener("change", (event) => {
-    event.target.classList.toggle("is-placeholder", !event.target.value);
+  [$("presetMinutesSelect"), $("presetSecondsSelect")].forEach(sel => {
+    sel?.addEventListener("change", (event) => {
+      event.target.classList.toggle("is-placeholder", !event.target.value);
+    });
+  });
+  let inlineEditorOpening = false;
+  function closeInlineTimerEditor(commit = false) {
+    const editor = $("inlineTimerEditor");
+    const displayEl = $("timerDisplay");
+    const minInput = $("inlineTimerMin");
+    const secInput = $("inlineTimerSec");
+    if (!editor || editor.hidden) return;
+    let nextSeconds = null;
+    if (commit && minInput && secInput) {
+      const rawM = minInput.value.trim();
+      const rawS = secInput.value.trim();
+      const parsedM = rawM === "" ? 0 : Number(rawM);
+      const parsedS = rawS === "" ? 0 : Number(rawS);
+      if (Number.isFinite(parsedM) && Number.isFinite(parsedS) && parsedM >= 0 && parsedS >= 0) {
+        const combined = Math.round(parsedM) * 60 + Math.round(parsedS);
+        nextSeconds = Math.max(0, Math.min(36000, combined));
+        if (combined > 36000) showToast(translateText("1초~600분 사이의 시간을 입력해 주세요."));
+      }
+    }
+    editor.hidden = true;
+    if (displayEl) displayEl.hidden = false;
+    if (nextSeconds !== null) {
+      applyManualTimerSeconds(nextSeconds);
+    } else {
+      updateTimerDisplay();
+    }
+  }
+  function openInlineTimerEditor() {
+    const editor = $("inlineTimerEditor");
+    const displayEl = $("timerDisplay");
+    const minInput = $("inlineTimerMin");
+    const secInput = $("inlineTimerSec");
+    if (!editor || !displayEl || !minInput || !secInput || !canEditTimerDirectly()) return;
+    const mins = Math.floor(selectedTotalSeconds / 60);
+    const secs = selectedTotalSeconds % 60;
+    inlineEditorOpening = true;
+    minInput.value = String(mins).padStart(2, "0");
+    secInput.value = String(secs).padStart(2, "0");
+    editor.classList.toggle("is-wide", mins >= 100);
+    displayEl.hidden = true;
+    editor.hidden = false;
+    requestAnimationFrame(() => {
+      minInput.focus();
+      minInput.select();
+      inlineEditorOpening = false;
+    });
+  }
+  function openSystemTimerEditDialog() {
+    const dialog = $("timerEditDialog");
+    const minSelect = $("timerEditMinutesSelect");
+    const secSelect = $("timerEditSecondsSelect");
+    if (!dialog || !minSelect || !secSelect || !canEditTimerDirectly()) return;
+    renderTimerEditSelectOptions();
+    const mins = Math.min(600, Math.floor(selectedTotalSeconds / 60));
+    const secs = selectedTotalSeconds % 60;
+    minSelect.value = String(mins);
+    secSelect.value = String(secs);
+    dialog.showModal();
+    $("closeTimerEditBtn")?.blur();
+    dialog.focus({ preventScroll: true });
+  }
+  function openTimerDirectEditor() {
+    if (mode !== "timer") return;
+    if (!canEditTimerDirectly()) {
+      showToast(translateText("시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요."));
+      return;
+    }
+    if (isSystemPickerDevice) openSystemTimerEditDialog();
+    else openInlineTimerEditor();
+  }
+  $("timerDisplay")?.addEventListener("click", openTimerDirectEditor);
+  $("timerDisplay")?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      if (!canEditTimerDirectly()) return;
+      event.preventDefault();
+      openTimerDirectEditor();
+    }
+  });
+  [$("inlineTimerMin"), $("inlineTimerSec")].forEach((input, idx) => {
+    if (!input) return;
+    input.addEventListener("focus", () => {
+      requestAnimationFrame(() => { try { input.select(); } catch {} });
+    });
+    input.addEventListener("input", () => {
+      const cleaned = input.value.replace(/\D/g, "");
+      if (input.value !== cleaned) input.value = cleaned;
+      if (idx === 0) {
+        const val = Number(cleaned || 0);
+        $("inlineTimerEditor")?.classList.toggle("is-wide", val >= 100);
+      }
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        closeInlineTimerEditor(true);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        closeInlineTimerEditor(false);
+      } else if (idx === 0 && (event.key === ":" || (event.key === "ArrowRight" && input.selectionStart === input.value.length))) {
+        event.preventDefault();
+        $("inlineTimerSec")?.focus();
+      } else if (idx === 1 && event.key === "ArrowLeft" && input.selectionStart === 0) {
+        event.preventDefault();
+        $("inlineTimerMin")?.focus();
+      } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+        event.preventDefault();
+        const delta = event.key === "ArrowUp" ? 1 : -1;
+        const max = idx === 0 ? 600 : 59;
+        const current = Math.max(0, Math.min(max, Number(input.value || 0)));
+        const next = idx === 0
+          ? Math.max(0, Math.min(600, current + delta))
+          : (current + delta + 60) % 60;
+        input.value = String(next).padStart(2, "0");
+        input.select();
+        if (idx === 0) $("inlineTimerEditor")?.classList.toggle("is-wide", next >= 100);
+      }
+    });
+  });
+  $("inlineTimerEditor")?.addEventListener("focusout", (event) => {
+    if (inlineEditorOpening) return;
+    const editor = $("inlineTimerEditor");
+    if (event.relatedTarget && editor?.contains(event.relatedTarget)) return;
+    closeInlineTimerEditor(true);
+  });
+  $("closeTimerEditBtn")?.addEventListener("click", () => $("timerEditDialog")?.close());
+  $("timerEditCancelBtn")?.addEventListener("click", () => $("timerEditDialog")?.close());
+  $("timerEditApplyBtn")?.addEventListener("click", () => {
+    const mins = Number($("timerEditMinutesSelect")?.value || 0);
+    const secs = Number($("timerEditSecondsSelect")?.value || 0);
+    $("timerEditDialog")?.close();
+    applyManualTimerSeconds(mins * 60 + secs);
   });
   $("addDurationPresetBtn").addEventListener("click", () => {
     $("customDurationForm").hidden = !$("customDurationForm").hidden;
@@ -3936,33 +4187,54 @@
   $("customDurationForm").addEventListener("submit", event => {
     event.preventDefault();
     const enteredName = $("presetNameInput").value.trim();
-    const rawMinutes = isIosWheelDevice ? $("presetMinutesSelect")?.value : $("presetMinutesInput")?.value;
-    const minutes = Number(rawMinutes);
-    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 600) { showToast(translateText("1~600분 사이의 시간을 입력해 주세요.")); return; }
-    const name = enteredName || `${minutes}분`;
+    const rawMins = isSystemPickerDevice ? $("presetMinutesSelect")?.value : $("presetMinutesInput")?.value;
+    const rawSecs = isSystemPickerDevice ? $("presetSecondsSelect")?.value : $("presetSecondsInput")?.value;
+    const hasMins = rawMins !== undefined && rawMins !== null && String(rawMins).trim() !== "";
+    const hasSecs = rawSecs !== undefined && rawSecs !== null && String(rawSecs).trim() !== "";
+    if (!hasMins && !hasSecs) {
+      showToast(translateText("1초~600분 사이의 시간을 입력해 주세요."));
+      return;
+    }
+    const mins = hasMins ? Number(rawMins) : 0;
+    const secs = hasSecs ? Number(rawSecs) : 0;
+    if (!Number.isInteger(mins) || mins < 0 || mins > 600 || !Number.isInteger(secs) || secs < 0 || secs > 59) {
+      showToast(translateText("1초~600분 사이의 시간을 입력해 주세요."));
+      return;
+    }
+    const totalSecs = mins * 60 + secs;
+    if (totalSecs < 1 || totalSecs > 36000) {
+      showToast(translateText("1초~600분 사이의 시간을 입력해 주세요."));
+      return;
+    }
+    const name = enteredName || formatPresetAutoName(totalSecs);
     const list = getSubjectPresets(selectedSubjectId);
     const existing = list.findIndex(p => p.name === name);
-    const preset = { name, minutes };
+    const preset = { name, seconds: totalSecs };
     if (existing >= 0) list[existing] = preset; else list.push(preset);
     subjectPresetsMap[selectedSubjectId] = list;
     saveSubjectPresetsMap();
-    renderDurationPresets(); selectDuration(minutes, name, Boolean(enteredName));
+    renderDurationPresets(); selectDuration(totalSecs, name, Boolean(enteredName));
     const newlyAddedBtn = $("durationRow")?.querySelector(`.duration-btn[data-preset-name="${CSS.escape(name)}"]`);
     newlyAddedBtn?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
     $("presetNameInput").value = "";
     if ($("presetMinutesInput")) $("presetMinutesInput").value = "";
+    if ($("presetSecondsInput")) $("presetSecondsInput").value = "";
     if ($("presetMinutesSelect")) {
       $("presetMinutesSelect").value = "";
       $("presetMinutesSelect").classList.add("is-placeholder");
+    }
+    if ($("presetSecondsSelect")) {
+      $("presetSecondsSelect").value = "";
+      $("presetSecondsSelect").classList.add("is-placeholder");
     }
     $("customDurationForm").hidden = true;
   });
   renderDurationPresets();
   $("clearDurationBtn")?.addEventListener("click", () => {
     if (timerInterval !== null || sessionActive || breathingStartedAt !== null || breathingPaused) { showToast(translateText("시간을 바꾸려면 현재 세션을 먼저 초기화해 주세요.")); return; }
-    selectedMinutes = 0; selectedPresetLabel = "0분"; selectedPresetCustomName = ""; remainingSeconds = 0;
+    setSelectedTargetSeconds(0); selectedPresetLabel = "0분"; selectedPresetCustomName = ""; remainingSeconds = 0;
     delete subjectSelectedPresets[selectedSubjectId];
-    document.querySelectorAll("#durationRow [data-preset-minutes]").forEach(button => button.classList.remove("active"));
+    document.querySelectorAll("#durationRow [data-preset-seconds]").forEach(button => button.classList.remove("active"));
     updateDurationTotal(); updateTimerDisplay(); updateStatus("집중할 준비가 됐어요");
   });
   updateDurationTotal();
@@ -4032,7 +4304,7 @@
   $("clearDataBtn").addEventListener("click", () => {
     if (confirm(translateText("이 기기에 저장된 집중 기록과 과목을 모두 초기화할까요?"))) {
       state = defaultState(); selectedSubjectId = state.subjects[0].id; sessionActive = false; sessionSubjectId = null; lastTrackedElapsed = 0; sessionLedger = [];
-      modeStates.timer = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: 0, timerMinutes: 0 };
+      modeStates.timer = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: 0, timerMinutes: 0, timerSeconds: 0 };
       modeStates.pomodoro = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: pomodoroConfig.focusMinutes * 60, pomodoroPhase: "focus", pomodoroRound: 1 };
       modeStates.stopwatch = { sessionActive: false, sessionSubjectId: null, lastTrackedElapsed: 0, sessionLedger: [], stopwatchLaps: [], remainingSeconds: 0 };
       pomodoroPhase = "focus"; pomodoroRound = 1; pomodoroSoundPausedForBreak = false;
@@ -4041,7 +4313,8 @@
       try { localStorage.removeItem(POMODORO_PRESETS_KEY); localStorage.removeItem(POMODORO_ACTIVE_KEY); } catch {}
       stopwatchLaps = []; renderStopwatchLaps();
       stopClockOnly(); $("subjectSelect").disabled = false; stopSound();
-      selectedMinutes = mode === "pomodoro" ? pomodoroConfig.focusMinutes : 0; selectedPresetLabel = "0분"; selectedPresetCustomName = ""; remainingSeconds = mode === "pomodoro" ? selectedMinutes * 60 : 0; stopwatchBaseSeconds = 0;
+      if (typeof closeInlineTimerEditor === "function") closeInlineTimerEditor(false);
+      setSelectedTargetSeconds(mode === "pomodoro" ? pomodoroConfig.focusMinutes * 60 : 0); selectedPresetLabel = "0분"; selectedPresetCustomName = ""; remainingSeconds = selectedTotalSeconds; stopwatchBaseSeconds = 0;
       Object.keys(subjectSelectedPresets).forEach(k => delete subjectSelectedPresets[k]);
       subjectPresetsMap = { [selectedSubjectId]: defaultDurationPresets() };
       try { localStorage.removeItem(SUBJECT_PRESETS_KEY); localStorage.removeItem(PRESET_KEY); localStorage.removeItem(LEGACY_PRESET_KEY); } catch {}
@@ -4369,7 +4642,7 @@
       }
       sessionActive = Boolean(snap.sessionActive);
       sessionSubjectId = snap.sessionSubjectId || targetSubjectId;
-      selectedMinutes = Number(snap.selectedMinutes || 0);
+      setSelectedTargetSeconds(snap.selectedTotalSeconds ?? Number(snap.selectedMinutes || 0) * 60);
       remainingSeconds = Math.max(0, Number(snap.remainingSeconds || 0));
       stopwatchBaseSeconds = Math.max(0, Number(snap.stopwatchBaseSeconds || 0));
       lastTrackedElapsed = Math.max(0, Number(snap.lastTrackedElapsed || 0));
@@ -4401,29 +4674,29 @@
         if (mode === "pomodoro") {
           pomodoroPhase = "focus";
           pomodoroRound = 1;
-          selectedMinutes = pomodoroConfig.focusMinutes;
-          remainingSeconds = selectedMinutes * 60;
+          setSelectedTargetSeconds(pomodoroConfig.focusMinutes * 60);
+          remainingSeconds = selectedTotalSeconds;
           syncPomodoroPhaseUi();
         } else {
-          selectedMinutes = Number(snap.selectedMinutes || 0);
-          remainingSeconds = selectedMinutes * 60;
+          setSelectedTargetSeconds(snap.selectedTotalSeconds ?? Number(snap.selectedMinutes || 0) * 60);
+          remainingSeconds = selectedTotalSeconds;
         }
         renderSubjectSelect();
         updateStats();
         updateTimerDisplay();
         return;
       }
-      selectedMinutes = Number(snap.selectedMinutes || (pomodoroPhase === "break" ? pomodoroConfig.breakMinutes : pomodoroConfig.focusMinutes));
-      selectedPresetLabel = snap.selectedPresetLabel || (selectedMinutes > 0 ? `${selectedMinutes}분` : "0분");
+      setSelectedTargetSeconds(snap.selectedTotalSeconds ?? Number(snap.selectedMinutes || (pomodoroPhase === "break" ? pomodoroConfig.breakMinutes : pomodoroConfig.focusMinutes)) * 60);
+      selectedPresetLabel = snap.selectedPresetLabel || formatPresetAutoName(selectedTotalSeconds);
       selectedPresetCustomName = snap.selectedPresetCustomName || "";
-      if (mode === "timer" && selectedMinutes > 0) {
-        subjectSelectedPresets[selectedSubjectId] = { minutes: selectedMinutes, label: selectedPresetLabel };
+      if (mode === "timer" && selectedTotalSeconds > 0) {
+        subjectSelectedPresets[selectedSubjectId] = { seconds: selectedTotalSeconds, label: selectedPresetLabel };
       }
       remainingSeconds = Math.max(1, Math.ceil((snapEndAt - now) / 1000));
       endAt = snapEndAt;
       sessionActive = mode !== "pomodoro" || pomodoroPhase === "focus";
       sessionSubjectId = sessionActive ? targetSubjectId : null;
-      lastTrackedElapsed = sessionActive ? Math.max(0, selectedMinutes * 60 - remainingSeconds) : 0;
+      lastTrackedElapsed = sessionActive ? Math.max(0, selectedTotalSeconds - remainingSeconds) : 0;
       renderDurationPresets();
       renderSubjectSelect();
       updateStats();
@@ -4461,7 +4734,7 @@
   document.addEventListener("keydown", (event) => {
     if (Date.now() < ignoreImmersionWakeUntil) return;
     if (event.repeat) return;
-    if ($("notificationDialog")?.open || $("premiumDialog")?.open) return;
+    if ($("notificationDialog")?.open || $("premiumDialog")?.open || $("timerEditDialog")?.open) return;
     if (document.body.classList.contains("is-immersed") || canImmerseNow()) {
       wakeImmersionControls();
     }
@@ -4541,7 +4814,8 @@
     if (intro && !intro.hidden) return false;
     const premiumDialog = document.getElementById('premiumDialog');
     const notifDialog = document.getElementById('notificationDialog');
-    if ((premiumDialog && premiumDialog.open) || (notifDialog && notifDialog.open)) return false;
+    const timerEditDialog = document.getElementById('timerEditDialog');
+    if ((premiumDialog && premiumDialog.open) || (notifDialog && notifDialog.open) || (timerEditDialog && timerEditDialog.open)) return false;
     if (!targetEl) return true;
     const scrollStrip = targetEl.closest('.subject-choices, .duration-row, .pomodoro-row, .stopwatch-lap-row');
     if (scrollStrip && scrollStrip.scrollWidth > scrollStrip.clientWidth + 1) return false;
