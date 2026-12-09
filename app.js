@@ -481,7 +481,7 @@
       "포모도로": "Pomodoro",
       "몰입": "Immerse",
       "시작 즉시 몰입 화면으로 전환해요.": "Immersion now engages immediately when you start.",
-      "방해차단모드": "Block Apps",
+      "방해차단": "Block Apps",
       "방해차단모드는 추후 Premium 기능으로 제공될 예정이에요.": "Distraction Blocker will be available in STILL Premium.",
       "집중 중 방해 앱 차단 모드": "Distraction app blocker during focus",
       "몰입 모드를 껐어요.": "Immersion mode turned off.",
@@ -520,7 +520,7 @@
       "이 기간에는 기록이 없어요. 첫 집중을 시작해 보세요.": "この期間の記録はまだありません。最初の集中を始めましょう。",
       "이 날의 집중 기록이 아직 없어요.": "この日の集中記録はまだありません。",
       "몰입": "没入",
-      "방해차단모드": "アプリ制限",
+      "방해차단": "アプリ制限",
       "방해차단모드는 추후 Premium 기능으로 제공될 예정이에요.": "集中ブロック機能は今後Premiumで提供予定です。",
       "집중 중 방해 앱 차단 모드": "集中中のアプリ制限モード",
       "시작 즉시 몰입 화면으로 전환해요.": "開始と同時に没入モードへ切り替わります。",
@@ -560,7 +560,7 @@
       "이 기간에는 기록이 없어요. 첫 집중을 시작해 보세요.": "该时段还没有记录，开始你的第一次专注吧。",
       "이 날의 집중 기록이 아직 없어요.": "这一天还没有专注记录。",
       "몰입": "沉浸",
-      "방해차단모드": "屏蔽干扰",
+      "방해차단": "屏蔽干扰",
       "방해차단모드는 추후 Premium 기능으로 제공될 예정이에요.": "干扰屏蔽模式将在后续 Premium 版本中上线。",
       "집중 중 방해 앱 차단 모드": "专注期间屏蔽干扰应用",
       "시작 즉시 몰입 화면으로 전환해요.": "开始专注时将立即进入沉浸模式。",
@@ -1026,9 +1026,9 @@
     if (btn) {
       btn.classList.remove("active");
       btn.setAttribute("aria-pressed", "false");
-      btn.setAttribute("aria-label", translateText("방해차단모드"));
+      btn.setAttribute("aria-label", translateText("방해차단"));
     }
-    if (label) label.textContent = translateText("방해차단모드");
+    if (label) label.textContent = translateText("방해차단");
   }
   function toggleDndMode() {
     triggerHaptic("LIGHT");
