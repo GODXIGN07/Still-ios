@@ -3966,10 +3966,10 @@
     const line2El = $("introGreetingLine2");
     if (!line1El || !line2El) return [];
     const copyByLang = {
-      ko: { sub: "지금 이 순간에 집중하세요.", main: "오늘의 집중 시간을", accent: "만들어 볼까요?" },
-      en: { sub: "Focus on this moment.", main: "Your focus time for today,", accent: "shall we make it?" },
-      ja: { sub: "今この瞬間に集中しましょう。", main: "今日の集中時間を", accent: "始めてみましょうか？" },
-      zh: { sub: "专注于此刻。", main: "今天的专注时长，", accent: "开始吧？" }
+      ko: { sub: "집중해보세요.", main: "오로지 지금 이 순간에,", accent: "당신만의 방식으로." },
+      en: { sub: "Take a moment to focus.", main: "Only in this moment,", accent: "in your own way." },
+      ja: { sub: "集中してみましょう。", main: "ただ今この瞬間に、", accent: "あなただけの方法で。" },
+      zh: { sub: "试着专注吧。", main: "只在此刻，", accent: "用你自己的方式。" }
     };
     const copy = copyByLang[currentLanguage] || copyByLang.ko;
     const chars = [];
