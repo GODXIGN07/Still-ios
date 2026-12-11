@@ -114,7 +114,7 @@ body .brand-mark{background:radial-gradient(circle at 35% 25%,#07384A,#031322 78
 .brand-mark img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* Theme-aware moon brand mark and luminous phase colors */
-.brand-mark{overflow:hidden;padding:0;background:var(--theme-bg)!important;border:1px solid color-mix(in srgb,var(--theme-accent) 32%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--theme-accent) 20%,transparent)!important}
+.brand-mark{overflow:hidden;padding:0;background:var(--theme-bg)!important;border:1px solid color-mix(in srgb,var(--theme-accent) 32%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--theme-accent) 22%,transparent),0 0 38px color-mix(in srgb,var(--theme-accent) 10%,transparent)!important}
 
 /* v38: theme logo crossfade. Each theme has its own fixed-color layer; JS drives opacity cleanly between start and end themes. */
 .brand-mark{position:relative!important;isolation:isolate!important;overflow:hidden!important;padding:0!important}
@@ -1088,7 +1088,7 @@ body.focus-compact .subject-add-round span[aria-hidden="true"]{
     display: flex;
     flex-direction: column;
     padding: 18px 0 calc(72px + env(safe-area-inset-bottom, 0px));
-    overflow: hidden;
+    overflow: visible;
   }
   .topbar {
     padding: 0 2px 12px;
